@@ -12,8 +12,10 @@
 - **Record:** Status of the planning is **Draft**.
 - **Record:** **School** is filled on the **School** tab of the planning. When
   **Academic Year** is filled too, only the terms of that year can be imported.
-- **Data:** The school teaching assignments of the term exist, with lines for the
-  homerooms of the planning school (optional; nothing is imported without them).
+- **Data:** The school teaching assignments of the term exist with status **On
+  Progress** or **Done**, with lines for the homerooms of the planning school (optional;
+  nothing is imported without them). Lines of assignments in any other status are
+  skipped.
 - **Module:** `ssi_hr_manpower_planning_school` is installed.
 - **Access:** user in group _Manpower Planning: User_.
 
@@ -44,6 +46,9 @@
   - **Teaching Assignment Lines** shows the main lines, and the assistant lines used,
     the plan line was imported from.
 - The added lines stay plan lines that can be edited like any other **Teaching** line.
+- Lines of teaching assignments that are not **On Progress** or **Done** (for example
+  **Draft**, **Waiting for Approval**, **Rejected**, **Terminated** or **Cancelled**)
+  are not imported and are not linked to any line of the planning.
 - Lines already linked to a line of the planning are skipped, so importing again adds
   nothing. Existing lines are never changed or removed.
 

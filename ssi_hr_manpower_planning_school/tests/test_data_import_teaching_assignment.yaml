@@ -245,8 +245,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "MPPI header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
       - step: "Create the line line_math_1"
@@ -274,8 +272,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_2"
         values:
-          name: "MPPI header_2"
-          code: "/"
           teacher_id: "REC: teacher_2.id"
           academic_term_id: "REC: term_1.id"
       - step: "Create the line line_physics"
@@ -293,8 +289,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_other_term"
         values:
-          name: "MPPI header_other_term"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_2.id"
       - step: "Create the line line_term_2"
@@ -312,8 +306,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_other_school"
         values:
-          name: "MPPI header_other_school"
-          code: "/"
           teacher_id: "REC: teacher_3.id"
           academic_term_id: "REC: term_1.id"
       - step: "Create the line line_other_school"
@@ -326,6 +318,78 @@ scenarios:
           subject_id: "REC: subject_math.id"
           role: "main"
           weekly_hours: 4
+      - step: "Confirm the teaching assignment header_1"
+        action: "call"
+        target: "header_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_1, which opens it"
+        action: "call"
+        target: "header_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Confirm the teaching assignment header_2"
+        action: "call"
+        target: "header_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_2, which opens it"
+        action: "call"
+        target: "header_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Confirm the teaching assignment header_other_term"
+        action: "call"
+        target: "header_other_term"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_other_term, which opens it"
+        action: "call"
+        target: "header_other_term"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Confirm the teaching assignment header_other_school"
+        action: "call"
+        target: "header_other_school"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_other_school, which opens it"
+        action: "call"
+        target: "header_other_school"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
       - step: "Open the import wizard and select the term"
         action: "form"
         model: "import_teaching_assignment"
@@ -411,8 +475,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "MPPI header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
       - step: "Create the line line_math_1"
@@ -425,6 +487,24 @@ scenarios:
           subject_id: "REC: subject_math.id"
           role: "main"
           weekly_hours: 4
+      - step: "Confirm the teaching assignment header_1"
+        action: "call"
+        target: "header_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_1, which opens it"
+        action: "call"
+        target: "header_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
       - step: "Open the import wizard and select the term"
         action: "form"
         model: "import_teaching_assignment"
@@ -465,16 +545,41 @@ scenarios:
           - ["planning_id", "=", "REC: planning.id"]
         save_as: "plan_lines_3"
         expect_count: 1
+      - step: "Create the teaching assignment header_2, a new source for the third run"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "header_2"
+        values:
+          teacher_id: "REC: teacher_2.id"
+          academic_term_id: "REC: term_1.id"
       - step: "A new source line is imported on the third run"
         action: "create"
         model: "school_teaching_assignment_line"
         save_as: "line_math_2"
         values:
-          assignment_id: "REC: header_1.id"
+          assignment_id: "REC: header_2.id"
           homeroom_id: "REC: hr_2.id"
           subject_id: "REC: subject_math.id"
           role: "main"
           weekly_hours: 4
+      - step: "Confirm the teaching assignment header_2"
+        action: "call"
+        target: "header_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_2, which opens it"
+        action: "call"
+        target: "header_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
       - step: "Open the import wizard and select the term"
         action: "form"
         model: "import_teaching_assignment"
@@ -503,8 +608,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "MPPI header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
       - step: "Create the line line_math_1"
@@ -532,8 +635,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_3"
         values:
-          name: "MPPI header_3"
-          code: "/"
           teacher_id: "REC: teacher_3.id"
           academic_term_id: "REC: term_1.id"
       - step: "Create the line assistant_1"
@@ -556,6 +657,42 @@ scenarios:
           subject_id: "REC: subject_math.id"
           role: "assistant"
           weekly_hours: 4
+      - step: "Confirm the teaching assignment header_1"
+        action: "call"
+        target: "header_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_1, which opens it"
+        action: "call"
+        target: "header_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Confirm the teaching assignment header_3"
+        action: "call"
+        target: "header_3"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_3, which opens it"
+        action: "call"
+        target: "header_3"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
       - step: "Open the import wizard and select the term"
         action: "form"
         model: "import_teaching_assignment"
@@ -600,8 +737,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "MPPI header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
       - step: "Create the line line_math_1"
@@ -629,8 +764,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_2"
         values:
-          name: "MPPI header_2"
-          code: "/"
           teacher_id: "REC: teacher_2.id"
           academic_term_id: "REC: term_1.id"
       - step: "Create the line assistant_1"
@@ -648,8 +781,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_3"
         values:
-          name: "MPPI header_3"
-          code: "/"
           teacher_id: "REC: teacher_3.id"
           academic_term_id: "REC: term_1.id"
       - step: "Create the line assistant_2"
@@ -662,6 +793,60 @@ scenarios:
           subject_id: "REC: subject_math.id"
           role: "assistant"
           weekly_hours: 4
+      - step: "Confirm the teaching assignment header_1"
+        action: "call"
+        target: "header_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_1, which opens it"
+        action: "call"
+        target: "header_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Confirm the teaching assignment header_2"
+        action: "call"
+        target: "header_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_2, which opens it"
+        action: "call"
+        target: "header_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Confirm the teaching assignment header_3"
+        action: "call"
+        target: "header_3"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_3, which opens it"
+        action: "call"
+        target: "header_3"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
       - step: "Open the import wizard and select the term"
         action: "form"
         model: "import_teaching_assignment"
@@ -696,6 +881,108 @@ scenarios:
             expected_records:
               - "REC: line_math_1"
               - "REC: line_math_2"
+
+  - name:
+      "Import Teaching - Only lines of an in progress or done assignment are imported"
+    steps:
+      - step: "Create the teaching assignment header_open"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "header_open"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "Create the line line_open"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_open"
+        values:
+          assignment_id: "REC: header_open.id"
+          homeroom_id: "REC: hr_1.id"
+          subject_id: "REC: subject_math.id"
+          role: "main"
+          weekly_hours: 4
+      - step: "Create the teaching assignment header_draft, left in draft"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "header_draft"
+        values:
+          teacher_id: "REC: teacher_2.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "Create the line line_draft"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_draft"
+        values:
+          assignment_id: "REC: header_draft.id"
+          homeroom_id: "REC: hr_1.id"
+          subject_id: "REC: subject_physics.id"
+          role: "main"
+          weekly_hours: 3
+      - step: "Confirm the teaching assignment header_open"
+        action: "call"
+        target: "header_open"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_open, which opens it"
+        action: "call"
+        target: "header_open"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "The other assignment is still a draft"
+        action: "assert"
+        target: "header_draft"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Open the import wizard and select the term"
+        action: "form"
+        model: "import_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the import"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "Only the plan line of the open assignment is created"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "plan_lines"
+        expect_count: 1
+      - step: "The plan line is the one of the open assignment"
+        action: "assert"
+        target: "plan_lines"
+        asserts:
+          subject_id:
+            type: "m2o"
+            expected: "REC: subject_math"
+          teaching_assignment_line_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: line_open"
+      - step: "The line of the draft assignment is not linked to any plan line"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - ["teaching_assignment_line_ids", "=", "REC: line_draft.id"]
+        save_as: "draft_plan_lines"
+        expect_count: 0
 
   - name: "Import Teaching - A term is required"
     steps:

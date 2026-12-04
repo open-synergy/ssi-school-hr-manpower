@@ -153,7 +153,8 @@ class TestUiManpowerPlanningImport(HttpSavepointCase):
 
         The Pre-Condition of the import work instruction asks for a draft
         planning with a school, and for a main teaching assignment line of
-        the selected term in a homeroom of that school. The planning gets
+        the selected term in a homeroom of that school, whose assignment
+        is in progress. The planning gets
         the academic year of the term and an explicit ``user_id`` so the
         internal user record rule cannot hide it from the tour session.
         """
@@ -232,8 +233,6 @@ class TestUiManpowerPlanningImport(HttpSavepointCase):
         )
         assignment = env["school_teaching_assignment"].create(
             {
-                "name": "Tour MPPI Assignment",
-                "code": "/",
                 "teacher_id": teacher.id,
                 "academic_term_id": term.id,
             }
@@ -247,6 +246,12 @@ class TestUiManpowerPlanningImport(HttpSavepointCase):
                 "weekly_hours": 3,
             }
         )
+        # The import reads only open or done assignments, so the
+        # assignment is taken through its approval, as a user does.
+        assignment.with_user(admin).action_confirm()
+        assignment.invalidate_cache()
+        assignment.with_user(admin).action_approve_approval()
+        cls.assertEqual(assignment.state, "open")
         department = env["hr.department"].create({"name": "Tour MPPI Dept"})
         cls.planning = (
             env["manpower_planning"]
