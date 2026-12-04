@@ -106,13 +106,16 @@ class ImportTeachingAssignment(models.TransientModel):
         Extension point: override to narrow or widen the source lines.
 
         :return: search domain of the lines of the selected term in the
-            school of the planning that no line of the planning links yet
+            school of the planning, taken from the teaching assignments
+            that are on progress or done, that no line of the planning
+            links yet
         """
         self.ensure_one()
         linked = self.planning_id.teaching_ids.mapped("teaching_assignment_line_ids")
         return [
             ("academic_term_id", "=", self.academic_term_id.id),
             ("homeroom_id.school_id", "=", self.planning_id.school_id.id),
+            ("assignment_id.state", "in", ["open", "done"]),
             ("id", "not in", linked.ids),
         ]
 
