@@ -251,7 +251,11 @@ class TestUiManpowerPlanningImport(HttpSavepointCase):
         assignment.with_user(admin).action_confirm()
         assignment.invalidate_cache()
         assignment.with_user(admin).action_approve_approval()
-        cls.assertEqual(assignment.state, "open")
+        assignment.invalidate_cache()
+        assert assignment.state == "open", (
+            "Tour Pre-Condition not met: teaching assignment state is %s, "
+            "not open" % assignment.state
+        )
         department = env["hr.department"].create({"name": "Tour MPPI Dept"})
         cls.planning = (
             env["manpower_planning"]
