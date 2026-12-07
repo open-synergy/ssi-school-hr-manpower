@@ -1,7 +1,7 @@
 odoo-yaml-test
 odoo14-addon-ssi-hr-manpower-planning
 odoo14-addon-ssi-school>=14.0.5.22.0
-odoo14-addon-ssi-school-academic>=14.0.1.25.1
+odoo14-addon-ssi-school-academic>=14.0.1.27.0
 odoo14-addon-ssi-decorator
 odoo14-addon-ssi-duration-mixin
 odoo14-addon-ssi-field-date-callable-attribute

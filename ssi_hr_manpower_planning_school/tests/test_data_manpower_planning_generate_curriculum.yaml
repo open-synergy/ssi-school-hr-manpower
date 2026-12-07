@@ -111,6 +111,17 @@ setup:
           - - 6
             - 0
             - - "REC: grade_xi.id"
+    - step: "Create guidance counseling taught on grade X"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_bk"
+      values:
+        name: "MPP Context Guidance Counseling"
+        code: "/"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
     - step: "Create department"
       action: "create"
       model: "hr.department"
@@ -136,7 +147,7 @@ setup:
         curriculum_id: "REC: curriculum.id"
         subject_id: "REC: subject_math.id"
         grade_id: "REC: grade_x.id"
-        weekly_hours: 4
+        intracurricular_yearly_hours: 144
         total_class: 2
     - step: "Curriculum line of history on grade XI, a grade without class"
       action: "create"
@@ -146,8 +157,18 @@ setup:
         curriculum_id: "REC: curriculum.id"
         subject_id: "REC: subject_history.id"
         grade_id: "REC: grade_xi.id"
-        weekly_hours: 3
+        intracurricular_yearly_hours: 108
         total_class: 1
+    - step: "Curriculum line of guidance counseling on grade X, 0 JP"
+      action: "create"
+      model: "school_curriculum_line"
+      save_as: "curriculum_line_bk"
+      values:
+        curriculum_id: "REC: curriculum.id"
+        subject_id: "REC: subject_bk.id"
+        grade_id: "REC: grade_x.id"
+        intracurricular_yearly_hours: 0
+        total_class: 2
     - step: "Confirm the curriculum"
       action: "call"
       target: "curriculum"
@@ -307,6 +328,46 @@ scenarios:
           employee_id:
             type: "m2o"
             expected: "REC: teacher"
+
+  - name: "Generate Teaching - A curriculum line of 0 JP is skipped"
+    steps:
+      - step: "Create a draft planning that follows the curriculum"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: department.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          school_id: "REC: school.id"
+          curriculum_id: "REC: curriculum.id"
+      - step: "Generate the teaching lines from the curriculum"
+        action: "call"
+        target: "planning"
+        method: "action_generate_teaching_from_curriculum"
+      - step: "Guidance counseling of 0 JP gets no line"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["subject_id", "=", "REC: subject_bk.id"]
+        save_as: "lines_bk"
+        expect_count: 0
+      - step: "Mathematics gets a line with the weekly hours of the curriculum"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+        save_as: "lines_math"
+        expect_count: 1
+      - step: "The mathematics line has 4 weekly hours"
+        action: "assert"
+        target: "lines_math"
+        asserts:
+          weekly_hours:
+            type: "value"
+            expected: 4
 
   - name: "Generate Teaching - Refused when the planning is not a draft"
     steps:
