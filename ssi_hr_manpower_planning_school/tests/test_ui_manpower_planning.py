@@ -42,7 +42,7 @@ def _create_open_curriculum(env, admin, school, year, grade, subject, title):
                         {
                             "subject_id": subject.id,
                             "grade_id": grade.id,
-                            "weekly_hours": 4,
+                            "intracurricular_yearly_hours": 144,
                             "total_class": 1,
                         },
                     )

@@ -12,7 +12,8 @@ per subject, grade and class with the weekly lesson hours, the teacher and the c
 and the additional assignments (structural, additional duty, non-teacher, picket,
 achievement coaching and extracurricular coach) with their hours. A workload analysis
 recaps the teaching and assignment hours per employee. The teaching lines can be
-generated from the open school curriculum of the school. All school fields are optional, so
+generated from the open school curriculum of the school; a curriculum line of 0 hours (JP)
+does not produce a teaching line. All school fields are optional, so
 plannings without school data keep working as before.
 
 

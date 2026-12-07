@@ -136,7 +136,7 @@ setup:
         curriculum_id: "REC: curriculum.id"
         subject_id: "REC: subject_math.id"
         grade_id: "REC: grade_x.id"
-        weekly_hours: 4
+        intracurricular_yearly_hours: 144
         total_class: 2
     - step: "Curriculum line of history on grade XI, a grade without class"
       action: "create"
@@ -146,7 +146,7 @@ setup:
         curriculum_id: "REC: curriculum.id"
         subject_id: "REC: subject_history.id"
         grade_id: "REC: grade_xi.id"
-        weekly_hours: 3
+        intracurricular_yearly_hours: 108
         total_class: 1
     - step: "Confirm the curriculum"
       action: "call"

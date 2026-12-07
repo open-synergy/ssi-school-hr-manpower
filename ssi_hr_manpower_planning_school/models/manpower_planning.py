@@ -198,7 +198,7 @@ class ManpowerPlanning(models.Model):
         Triggered by the **Generate from Curriculum** button of a draft
         planning that has a curriculum. Subjects of a grade that already
         have a teaching line are kept as they are, so the button can be
-        clicked again safely.
+        clicked again safely. Curriculum lines of 0 JP are skipped.
 
         :return: nothing; the new lines appear on the Teaching tab
         """
@@ -212,8 +212,9 @@ class ManpowerPlanning(models.Model):
         curriculum line, and the classes of the school with that grade.
         The teacher is left empty, so the new line is vacant. A subject
         and grade that already has a teaching line is skipped, and so is
-        a grade without a class in the school. Existing lines are never
-        changed or removed.
+        a grade without a class in the school and a curriculum line
+        without weekly hours (0 JP). Existing lines are never changed or
+        removed.
 
         :raises UserError: when the planning is not a draft or has no
             curriculum
@@ -234,6 +235,8 @@ generation
         teaching_model = self.env["manpower_planning_teaching"]
         done = {(x.subject_id.id, x.grade_id.id) for x in self.teaching_ids}
         for line in self.curriculum_id.line_ids:
+            if not self._check_generate_teaching_line_condition(line):
+                continue
             key = (line.subject_id.id, line.grade_id.id)
             if key in done:
                 continue
@@ -255,6 +258,18 @@ generation
         """
         self.ensure_one()
         return self.state == "draft" and bool(self.curriculum_id)
+
+    def _check_generate_teaching_line_condition(self, line):
+        """Tell whether a curriculum line gets a teaching line.
+
+        Extension point: override to skip more curriculum lines.
+
+        :param line: a ``school_curriculum_line`` record
+        :return: True when the curriculum line has weekly hours; a line
+            of 0 JP, such as guidance counseling, gives False
+        """
+        self.ensure_one()
+        return line.weekly_hours > 0
 
     def _get_curriculum_class_criteria(self, line):
         """Build the domain of the classes taught for a curriculum line.
