@@ -59,4 +59,17 @@
     <field name="perm_create" eval="0" />
     <field name="perm_unlink" eval="0" />
 </record>
+
+<record id="manpower_planning_subject_need_viewer_access" model="ir.model.access">
+    <field name="name">manpower_planning_subject_need - viewer</field>
+    <field name="model_id" ref="model_manpower_planning_subject_need" />
+    <field
+            name="group_id"
+            ref="ssi_hr_manpower_planning.manpower_planning_viewer_group"
+        />
+    <field name="perm_read" eval="1" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
 </odoo>

@@ -1313,3 +1313,77 @@ msgstr ""
 #~ "ID Basis Data: %s\n"
 #~ "Masalah: Jam per minggu per kelas minimal 1\n"
 #~ "Solusi: Atur jam per minggu per kelas menjadi 1 atau lebih\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_subject_need
+msgid "Manpower Planning Subject Need"
+msgstr "Kebutuhan Mata Pelajaran Perencanaan Tenaga Kerja"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__teacher_need
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Teacher Need"
+msgstr "Kebutuhan Guru"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__subject_need_ids
+msgid "Subject Needs"
+msgstr "Kebutuhan Mata Pelajaran"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.actions.act_window,name:ssi_hr_manpower_planning_school.manpower_planning_subject_need_action
+#: model:ir.ui.menu,name:ssi_hr_manpower_planning_school.manpower_planning_subject_need_menu
+msgid "Teacher Need per Subject"
+msgstr "Kebutuhan Guru per Mata Pelajaran"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__planning_id
+msgid "Manpower planning document the teacher need belongs to."
+msgstr "Dokumen perencanaan tenaga kerja yang memiliki kebutuhan guru ini."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__subject_id
+msgid "Subject the teacher need is recapped for."
+msgstr "Mata pelajaran yang kebutuhan gurunya direkap."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__mandatory_weekly_hours
+msgid "Mandatory Weekly Hours"
+msgstr "Jam Wajib per Minggu"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__academic_year_id
+msgid "Academic year of the manpower planning."
+msgstr "Tahun ajaran perencanaan tenaga kerja."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__total_weekly_hours
+msgid ""
+"Sum of the final weekly hours of the teaching lines of the subject in "
+"the planning. "
+msgstr ""
+"Jumlah jam final per minggu dari baris mengajar mata pelajaran ini "
+"dalam perencanaan. "
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__mandatory_weekly_hours
+msgid ""
+"Teacher mandatory weekly hours of the school of the planning. It is "
+"zero when the school has not set it. "
+msgstr ""
+"Jam wajib mengajar guru per minggu dari sekolah pada perencanaan. "
+"Nilainya nol bila sekolah belum mengaturnya. "
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__teacher_need
+msgid ""
+"Total weekly hours divided by the mandatory weekly hours. It is zero "
+"when the school has no mandatory weekly hours. "
+msgstr ""
+"Total jam per minggu dibagi jam wajib per minggu. Nilainya nol bila "
+"sekolah tidak memiliki jam wajib per minggu. "
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__subject_need_ids
+msgid "Teacher need recap per subject."
+msgstr "Rekap kebutuhan guru per mata pelajaran."

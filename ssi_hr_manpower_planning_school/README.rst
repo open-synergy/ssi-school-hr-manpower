@@ -11,7 +11,7 @@ planning gets the school unit, academic year and school curriculum, a teaching a
 per subject, grade and class with the weekly lesson hours, the teacher and the co-teacher,
 and the additional assignments (structural, additional duty, non-teacher, picket,
 achievement coaching and extracurricular coach) with their hours. A workload analysis
-recaps the teaching and assignment hours per employee. The teaching lines can be
+recaps the teaching and assignment hours per employee. A teacher need analysis recaps, per subject, the total final weekly hours of the teaching lines divided by the teacher mandatory weekly hours of the school (zero when the school has not set them). The teaching lines can be
 generated from the open school curriculum of the school; a curriculum line of 0 hours (JP)
 does not produce a teaching line. The school stores the MPP settings: the teacher job
 position, which the teaching lines of its plannings carry so the teaching rows of the summary
