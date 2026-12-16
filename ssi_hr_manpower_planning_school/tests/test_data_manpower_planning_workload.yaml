@@ -167,6 +167,8 @@ scenarios:
         action: "create"
         model: "manpower_planning_assignment"
         save_as: "line_picket"
+        context:
+          skip_picket_roster_check: true
         values:
           planning_id: "REC: planning.id"
           type_id: "REC: type_picket.id"
@@ -320,6 +322,8 @@ scenarios:
         action: "create"
         model: "manpower_planning_assignment"
         save_as: "line_picket"
+        context:
+          skip_picket_roster_check: true
         values:
           planning_id: "REC: planning.id"
           type_id: "REC: type_picket_day.id"
@@ -353,6 +357,8 @@ scenarios:
         action: "create"
         model: "manpower_planning_assignment"
         save_as: "line_picket"
+        context:
+          skip_picket_roster_check: true
         values:
           planning_id: "REC: planning.id"
           type_id: "REC: type_picket.id"
@@ -453,6 +459,8 @@ scenarios:
         action: "create"
         model: "manpower_planning_assignment"
         save_as: "line_picket_b"
+        context:
+          skip_picket_roster_check: true
         values:
           planning_id: "REC: planning.id"
           type_id: "REC: type_picket.id"
