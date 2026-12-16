@@ -1,0 +1,903 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "MPPX Grade Type"
+        code: "EVAL: 'MPPXGT%d' % env['school_grade_type'].search_count([])"
+        sequence: 10
+    - step: "Create the school of the planning"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "MPPX School"
+        code: "EVAL: 'MPPXSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create another school without an extracurricular type"
+      action: "create"
+      model: "school"
+      save_as: "school_other"
+      values:
+        name: "MPPX Other School"
+        code: "EVAL: 'MPPXSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year of the planning"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "MPPX Year"
+        code: "EVAL: 'MPPXAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create another academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year_other"
+      values:
+        name: "MPPX Other Year"
+        code: "EVAL: 'MPPXAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2027-07-01
+        date_end: 2028-06-30
+    - step: "Create the first term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_1"
+      values:
+        name: "MPPX Term 1"
+        code: "EVAL: 'MPPXTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: year.id"
+    - step: "Create the second term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_2"
+      values:
+        name: "MPPX Term 2"
+        code: "EVAL: 'MPPXTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-01-01
+        date_end: 2027-06-30
+        year_id: "REC: year.id"
+    - step: "Create the term of the other year"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_other"
+      values:
+        name: "MPPX Other Term"
+        code: "EVAL: 'MPPXTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-07-01
+        date_end: 2027-12-31
+        year_id: "REC: year_other.id"
+    - step: "Create the extracurricular category"
+      action: "create"
+      model: "school_extracurricular_category"
+      save_as: "category"
+      values:
+        name: "MPPX Category"
+        code:
+          "EVAL: 'MPPXCT%d' % env['school_extracurricular_category'].search_count([])"
+    - step: "Create the extracurricular futsal of the school"
+      action: "create"
+      model: "school_extracurricular"
+      save_as: "futsal"
+      values:
+        name: "MPPX Futsal"
+        code: "EVAL: 'MPPXEX%d' % env['school_extracurricular'].search_count([])"
+        category_id: "REC: category.id"
+        school_id: "REC: school.id"
+    - step: "Create the extracurricular basketball of the school"
+      action: "create"
+      model: "school_extracurricular"
+      save_as: "basket"
+      values:
+        name: "MPPX Basketball"
+        code: "EVAL: 'MPPXEX%d' % env['school_extracurricular'].search_count([])"
+        category_id: "REC: category.id"
+        school_id: "REC: school.id"
+    - step: "Create the extracurricular of the other school"
+      action: "create"
+      model: "school_extracurricular"
+      save_as: "futsal_other"
+      values:
+        name: "MPPX Other Futsal"
+        code: "EVAL: 'MPPXEX%d' % env['school_extracurricular'].search_count([])"
+        category_id: "REC: category.id"
+        school_id: "REC: school_other.id"
+    - step: "Create the home address of the first teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_1"
+      values:
+        name: "MPPX Teacher Home 1"
+    - step: "Create the employee of the first teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "MPPX Teacher Employee 1"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_1.id"
+    - step: "Create the first teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "MPPX Teacher 1"
+        code: "EVAL: 'MPPXTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+    - step: "Create the home address of the second teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_2"
+      values:
+        name: "MPPX Teacher Home 2"
+    - step: "Create the employee of the second teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "MPPX Teacher Employee 2"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_2.id"
+    - step: "Create the second teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_2"
+      values:
+        name: "MPPX Teacher 2"
+        code: "EVAL: 'MPPXTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_2.id"
+    - step: "Create the external coach"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_ext"
+      values:
+        name: "MPPX External Coach"
+    - step: "Create the fee product"
+      action: "create"
+      model: "product.product"
+      save_as: "product"
+      values:
+        name: "MPPX Extracurricular Fee"
+    - step: "Create the extracurricular coach assignment type"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_xcr"
+      values:
+        name: "MPPX Extracurricular Type"
+        code: "/"
+        category: "extracurricular"
+        hour_basis: "week"
+        default_hours: 1
+    - step: "Save the extracurricular type on the school"
+      action: "write"
+      target: "school"
+      values:
+        manpower_extracurricular_type_id: "REC: type_xcr.id"
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "MPPX Department"
+    - step: "Create the planning of 14 days, that is 2 weeks"
+      action: "create"
+      model: "manpower_planning"
+      save_as: "planning"
+      values:
+        department_id: "REC: department.id"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        date_start: 2026-08-03
+        date_end: 2026-08-16
+
+scenarios:
+  - name:
+      "Import Extracurricular - Head and assistant coach lines with the hours of the
+      sessions"
+    steps:
+      - step: "Create the offering off_1"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_1"
+        values:
+          extracurricular_id: "REC: futsal.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Add the head instructor ins_head to off_1"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_head"
+        values:
+          offering_id: "REC: off_1.id"
+          role: "head"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the assistant instructor ins_asst to off_1"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_asst"
+        values:
+          offering_id: "REC: off_1.id"
+          role: "assistant"
+          teacher_id: "REC: teacher_2.id"
+      - step: "Add the assistant instructor ins_ext to off_1"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_ext"
+        values:
+          offering_id: "REC: off_1.id"
+          role: "assistant"
+          partner_id: "REC: partner_ext.id"
+      - step: "Create the session ses_1 of off_1"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_1"
+        values:
+          offering_id: "REC: off_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-04
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the session ses_2 of off_1"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_2"
+        values:
+          offering_id: "REC: off_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-11
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the session ses_cancelled of off_1"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_cancelled"
+        values:
+          offering_id: "REC: off_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-05
+          time_start: 14.0
+          time_end: 16.0
+          state: "cancelled"
+      - step: "Create the session ses_outside of off_1"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_outside"
+        values:
+          offering_id: "REC: off_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-09-01
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the group grp_1 of off_1"
+        action: "create"
+        model: "school_extracurricular_offering_group"
+        save_as: "grp_1"
+        values:
+          offering_id: "REC: off_1.id"
+          name: "MPPX grp_1"
+      - step: "Create the group grp_2 of off_1"
+        action: "create"
+        model: "school_extracurricular_offering_group"
+        save_as: "grp_2"
+        values:
+          offering_id: "REC: off_1.id"
+          name: "MPPX grp_2"
+      - step: "Create the group grp_archived of off_1"
+        action: "create"
+        model: "school_extracurricular_offering_group"
+        save_as: "grp_archived"
+        values:
+          offering_id: "REC: off_1.id"
+          name: "MPPX grp_archived"
+          active: false
+      - step: "Confirm the offering off_1"
+        action: "call"
+        target: "off_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the offering off_1, which opens it"
+        action: "call"
+        target: "off_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Run the import"
+        action: "call"
+        target: "planning"
+        method: "action_import_extracurricular"
+      - step: "Two lines are created, the external instructor is not imported"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "lines"
+        expect_count: 2
+      - step: "Find the line of the head instructor"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+        save_as: "line_head"
+        expect_count: 1
+      - step: "The head line is a locked coach line with the hours of the sessions"
+        action: "assert"
+        target: "line_head"
+        asserts:
+          type_id:
+            type: "m2o"
+            expected: "REC: type_xcr"
+          position:
+            type: "value"
+            expected: "coach"
+          hours:
+            type: "value"
+            expected: 2
+          final_hours:
+            type: "value"
+            expected: 2
+          class_count:
+            type: "value"
+            expected: 2
+          is_imported:
+            type: "value"
+            expected: true
+          is_vacant:
+            type: "value"
+            expected: false
+          extracurricular_instructor_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: ins_head"
+      - step: "Find the line of the assistant instructor"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_2.id"]
+        save_as: "line_asst"
+        expect_count: 1
+      - step: "The assistant line has the assistant position"
+        action: "assert"
+        target: "line_asst"
+        asserts:
+          position:
+            type: "value"
+            expected: "assistant"
+          hours:
+            type: "value"
+            expected: 2
+          is_imported:
+            type: "value"
+            expected: true
+          extracurricular_instructor_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: ins_asst"
+
+  - name:
+      "Import Extracurricular - Offering without instructor gives a vacant line,
+      excluded sources are skipped"
+    steps:
+      - step: "Create the offering off_v"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_v"
+        values:
+          extracurricular_id: "REC: futsal.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Create the session ses_v1 of off_v"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_v1"
+        values:
+          offering_id: "REC: off_v.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-04
+          time_start: 14.0
+          time_end: 15.0
+      - step: "Create the session ses_v2 of off_v"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_v2"
+        values:
+          offering_id: "REC: off_v.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-12
+          time_start: 14.0
+          time_end: 15.0
+      - step: "Create the group grp_v of off_v"
+        action: "create"
+        model: "school_extracurricular_offering_group"
+        save_as: "grp_v"
+        values:
+          offering_id: "REC: off_v.id"
+          name: "MPPX grp_v"
+      - step: "Confirm the offering off_v"
+        action: "call"
+        target: "off_v"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the offering off_v, which opens it"
+        action: "call"
+        target: "off_v"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the offering off_draft"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_draft"
+        values:
+          extracurricular_id: "REC: basket.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Add the head instructor ins_draft to off_draft"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_draft"
+        values:
+          offering_id: "REC: off_draft.id"
+          role: "head"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Create the offering off_year"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_year"
+        values:
+          extracurricular_id: "REC: basket.id"
+          academic_year_id: "REC: year_other.id"
+          academic_term_id: "REC: term_other.id"
+          teacher_id: "REC: teacher_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Add the head instructor ins_year to off_year"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_year"
+        values:
+          offering_id: "REC: off_year.id"
+          role: "head"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Confirm the offering off_year"
+        action: "call"
+        target: "off_year"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the offering off_year, which opens it"
+        action: "call"
+        target: "off_year"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the offering off_school"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_school"
+        values:
+          extracurricular_id: "REC: futsal_other.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Add the head instructor ins_school to off_school"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_school"
+        values:
+          offering_id: "REC: off_school.id"
+          role: "head"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Confirm the offering off_school"
+        action: "call"
+        target: "off_school"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the offering off_school, which opens it"
+        action: "call"
+        target: "off_school"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the offering off_ext"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_ext"
+        values:
+          extracurricular_id: "REC: basket.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_2.id"
+          teacher_id: "REC: teacher_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Add the head instructor ins_only_ext to off_ext"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_only_ext"
+        values:
+          offering_id: "REC: off_ext.id"
+          role: "head"
+          partner_id: "REC: partner_ext.id"
+      - step: "Confirm the offering off_ext"
+        action: "call"
+        target: "off_ext"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the offering off_ext, which opens it"
+        action: "call"
+        target: "off_ext"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Run the import"
+        action: "call"
+        target: "planning"
+        method: "action_import_extracurricular"
+      - step: "Only the offering without instructor gives a line"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "lines"
+        expect_count: 1
+      - step: "The line is vacant, typed and linked to the offering"
+        action: "assert"
+        target: "lines"
+        asserts:
+          type_id:
+            type: "m2o"
+            expected: "REC: type_xcr"
+          employee_id:
+            type: "value"
+            operator: "is_falsy"
+          is_vacant:
+            type: "value"
+            expected: true
+          position:
+            type: "value"
+            expected: "coach"
+          hours:
+            type: "value"
+            expected: 1
+          class_count:
+            type: "value"
+            expected: 1
+          is_imported:
+            type: "value"
+            expected: true
+          extracurricular_offering_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: off_v"
+
+  - name:
+      "Import Extracurricular - Importing again adds nothing and an offering of another
+      term joins the line"
+    steps:
+      - step: "Create the offering off_t1"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_t1"
+        values:
+          extracurricular_id: "REC: futsal.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Add the head instructor ins_t1 to off_t1"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_t1"
+        values:
+          offering_id: "REC: off_t1.id"
+          role: "head"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Create the session ses_t1a of off_t1"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_t1a"
+        values:
+          offering_id: "REC: off_t1.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-04
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the session ses_t1b of off_t1"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_t1b"
+        values:
+          offering_id: "REC: off_t1.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-11
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the group grp_t1 of off_t1"
+        action: "create"
+        model: "school_extracurricular_offering_group"
+        save_as: "grp_t1"
+        values:
+          offering_id: "REC: off_t1.id"
+          name: "MPPX grp_t1"
+      - step: "Confirm the offering off_t1"
+        action: "call"
+        target: "off_t1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the offering off_t1, which opens it"
+        action: "call"
+        target: "off_t1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Run the first import"
+        action: "call"
+        target: "planning"
+        method: "action_import_extracurricular"
+      - step: "The first import creates one line"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "lines_1"
+        expect_count: 1
+      - step: "The first line has 4 session hours over 2 weeks"
+        action: "assert"
+        target: "lines_1"
+        asserts:
+          hours:
+            type: "value"
+            expected: 2
+          class_count:
+            type: "value"
+            expected: 1
+      - step: "Correct the hours of the line"
+        action: "write"
+        target: "lines_1"
+        values:
+          correction_hours: 1
+      - step: "Run the import again"
+        action: "call"
+        target: "planning"
+        method: "action_import_extracurricular"
+      - step: "The second import adds nothing"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "lines_2"
+        expect_count: 1
+      - step: "Create the offering off_t2"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_t2"
+        values:
+          extracurricular_id: "REC: futsal.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_2.id"
+          teacher_id: "REC: teacher_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Add the head instructor ins_t2 to off_t2"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_t2"
+        values:
+          offering_id: "REC: off_t2.id"
+          role: "head"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Create the session ses_t2a of off_t2"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_t2a"
+        values:
+          offering_id: "REC: off_t2.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-06
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the group grp_t2a of off_t2"
+        action: "create"
+        model: "school_extracurricular_offering_group"
+        save_as: "grp_t2a"
+        values:
+          offering_id: "REC: off_t2.id"
+          name: "MPPX grp_t2a"
+      - step: "Create the group grp_t2b of off_t2"
+        action: "create"
+        model: "school_extracurricular_offering_group"
+        save_as: "grp_t2b"
+        values:
+          offering_id: "REC: off_t2.id"
+          name: "MPPX grp_t2b"
+      - step: "Confirm the offering off_t2"
+        action: "call"
+        target: "off_t2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the offering off_t2, which opens it"
+        action: "call"
+        target: "off_t2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Run the import with the offering of the second term"
+        action: "call"
+        target: "planning"
+        method: "action_import_extracurricular"
+      - step: "Still one line after the second term"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "lines_3"
+        expect_count: 1
+      - step: "The line links both instructors and the hours are calculated again"
+        action: "assert"
+        target: "lines_3"
+        asserts:
+          extracurricular_instructor_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: ins_t1"
+              - "REC: ins_t2"
+          hours:
+            type: "value"
+            expected: 3
+          correction_hours:
+            type: "value"
+            expected: 1
+          final_hours:
+            type: "value"
+            expected: 4
+          class_count:
+            type: "value"
+            expected: 2
+
+  - name: "Import Extracurricular - A planning that is not draft is rejected"
+    steps:
+      - step: "Create a job"
+        action: "create"
+        model: "hr.job"
+        save_as: "job"
+        values:
+          name: "MPPX Job"
+      - step: "Create a school planning with a formation only"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_formation"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-16
+          formation_ids:
+            - - 0
+              - 0
+              - job_id: "REC: job.id"
+                quantity: 1
+      - step: "Confirm the planning"
+        action: "call"
+        target: "planning_formation"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "The import of the confirmed planning is rejected"
+        action: "call"
+        target: "planning_formation"
+        method: "action_import_extracurricular"
+        expect_error:
+          type: "UserError"
+          message_contains: "Context: Import extracurricular coaches"
+  - name: "Import Extracurricular - A school without extracurricular type is rejected"
+    steps:
+      - step: "Create a planning of the school without the type"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_no_type"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school_other.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-16
+      - step: "The import is rejected"
+        action: "call"
+        target: "planning_no_type"
+        method: "action_import_extracurricular"
+        expect_error:
+          type: "UserError"
+          message_contains: "Context: Import extracurricular coaches"
