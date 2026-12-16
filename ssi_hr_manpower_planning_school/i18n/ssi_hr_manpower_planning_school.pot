@@ -38,6 +38,20 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Import homeroom teachers\n"
+"Database ID: %s\n"
+"Problem: Manpower planning is not in draft, has no school or academic\n"
+"year, or the school has no homeroom teacher assignment type\n"
+"Solution: Select a school and an academic year on a draft manpower\n"
+"planning, and set the MPP Homeroom Teacher Type on the school before\n"
+"the import\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/school.py:0
 #, python-format
 msgid ""
@@ -626,6 +640,11 @@ msgid "Grade the subject is taught on."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__homeroom_ids
+msgid "Homerooms"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__hour_basis
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__hour_basis
@@ -707,6 +726,11 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.import_teaching_assignment_view_form
 msgid "Import"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Import Homeroom Teachers"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1195,6 +1219,13 @@ msgstr ""
 msgid ""
 "School curriculum this manpower planning follows. It is filled with the open"
 " curriculum of the school and can be emptied. Optional."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__homeroom_ids
+msgid ""
+"School homerooms this line was imported from. The homerooms of the same "
+"class and teacher in different terms of the academic year share one line."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
