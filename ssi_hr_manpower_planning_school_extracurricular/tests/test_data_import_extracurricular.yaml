@@ -638,6 +638,26 @@ scenarios:
             check: "exact"
             expected_records:
               - "REC: off_v"
+      - step: "Run the import again"
+        action: "call"
+        target: "planning"
+        method: "action_import_extracurricular"
+      - step: "The second import adds no line for the offering without instructor"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "lines_again"
+        expect_count: 1
+      - step: "The vacant line stays linked to the offering"
+        action: "assert"
+        target: "lines_again"
+        asserts:
+          extracurricular_offering_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: off_v"
 
   - name:
       "Import Extracurricular - Importing again adds nothing and an offering of another
