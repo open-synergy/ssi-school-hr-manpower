@@ -543,6 +543,26 @@ msgid "Final Weekly Hours"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__assignment_daily_hours
+msgid ""
+"Final hours of the assignment lines counted per day. They are not part of "
+"the total weekly hours."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__assignment_weekly_hours
+msgid ""
+"Final hours of the assignment lines other than picket counted per week."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__picket_weekly_hours
+msgid ""
+"Final hours of the picket assignment lines counted per week, as imported "
+"from the duty roster and corrected."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__date_start
 msgid "First day of the assignment. Optional."
 msgstr ""
@@ -622,16 +642,6 @@ msgstr ""
 msgid ""
 "Hours copied to a new assignment line of this type. The line hours can still"
 " be changed."
-msgstr ""
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__assignment_daily_hours
-msgid "Hours of the additional assignments counted per day."
-msgstr ""
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__assignment_weekly_hours
-msgid "Hours of the additional assignments counted per week."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1078,23 +1088,11 @@ msgid "Picket"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_picket_weekly_hours_per_day
-msgid "Picket Hours per Day"
-msgstr ""
-
-#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__picket_weekly_hours
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
 #, python-format
 msgid "Picket Hours per Week"
-msgstr ""
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__picket_weekly_hours
-msgid ""
-"Picket hours counted per day, multiplied by the picket hours per day of the "
-"school of the planning."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1304,8 +1302,8 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__total_weekly_hours
 msgid ""
-"Teaching hours plus the co-teaching hours plus the additional assignment "
-"hours counted per week plus the picket hours per week."
+"Teaching hours plus the co-teaching hours plus the assignment hours counted "
+"per week plus the picket hours per week."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1438,13 +1436,6 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__total_weekly_hours
 msgid "Weekly hours per class multiplied by the number of classes."
-msgstr ""
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_picket_weekly_hours_per_day
-msgid ""
-"Weekly lesson hours counted for each picket day. The manpower planning "
-"workload multiplies the picket days of an employee by this value."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
