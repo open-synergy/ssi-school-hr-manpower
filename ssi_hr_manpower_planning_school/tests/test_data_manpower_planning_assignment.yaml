@@ -179,3 +179,61 @@ scenarios:
           is_vacant:
             type: "value"
             expected: false
+
+  - name: "Assignment - Correction hours give the final hours"
+    steps:
+      - step: "Create a line of 3 hours with a correction of 2"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_structural.id"
+          employee_id: "REC: employee_a.id"
+          hours: 3
+          correction_hours: 2
+      - step: "The hours stay 3 and the final hours are 5"
+        action: "assert"
+        target: "line"
+        asserts:
+          hours:
+            type: "value"
+            expected: 3
+          correction_hours:
+            type: "value"
+            expected: 2
+          final_hours:
+            type: "value"
+            expected: 5
+          is_imported:
+            type: "value"
+            expected: false
+      - step: "Without correction the final equals the hours"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_plain"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_structural.id"
+          hours: 6
+      - step: "The final hours of the plain line are 6"
+        action: "assert"
+        target: "line_plain"
+        asserts:
+          final_hours:
+            type: "value"
+            expected: 6
+
+  - name: "Assignment - A correction that makes the final negative is rejected"
+    steps:
+      - step: "Minus 4 on 3 hours is refused"
+        action: "create"
+        model: "manpower_planning_assignment"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "final hours are lower than zero"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_structural.id"
+          hours: 3
+          correction_hours: -4

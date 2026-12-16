@@ -16,7 +16,10 @@ generated from the open school curriculum of the school; a curriculum line of 0 
 does not produce a teaching line. The school stores the MPP settings: the teacher job
 position, which the teaching lines of its plannings carry so the teaching rows of the summary
 have a job position, and the assignment type of each import source (homeroom teacher, picket,
-extracurricular, academic and non-academic achievement coaching). All school fields are optional, so
+extracurricular, academic and non-academic achievement coaching). Every teaching and assignment line has a correction and a final figure: the calculated hours stay as
+calculated, the correction (which can be negative) adjusts them, and only the final hours feed the
+workload and the printed report. Lines generated from the curriculum or imported from the source
+modules are locked on the figures of the source. All school fields are optional, so
 plannings without school data keep working as before.
 
 

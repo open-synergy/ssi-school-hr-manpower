@@ -113,6 +113,8 @@ class ReportSsiHrManpowerPlanningManpowerPlanningSummaryXlsx(models.AbstractMode
             _("Weekly Hours per Class"),
             _("Total Classes"),
             _("Total Weekly Hours"),
+            _("Correction Hours"),
+            _("Final Weekly Hours"),
             _("Teacher"),
             _("Co-Teacher"),
         ]
@@ -126,8 +128,12 @@ class ReportSsiHrManpowerPlanningManpowerPlanningSummaryXlsx(models.AbstractMode
             sheet.write_number(row, 3, line["weekly_hours"], formats["number"])
             sheet.write_number(row, 4, line["total_class"], formats["number"])
             sheet.write_number(row, 5, line["total_weekly_hours"], formats["number"])
-            sheet.write(row, 6, line["teacher"].name or _("Vacant"), formats["cell"])
-            sheet.write(row, 7, line["co_teacher"].name or "", formats["cell"])
+            sheet.write_number(
+                row, 6, line["correction_weekly_hours"], formats["number"]
+            )
+            sheet.write_number(row, 7, line["final_weekly_hours"], formats["number"])
+            sheet.write(row, 8, line["teacher"].name or _("Vacant"), formats["cell"])
+            sheet.write(row, 9, line["co_teacher"].name or "", formats["cell"])
             row += 1
         return row + 1
 
@@ -152,6 +158,8 @@ class ReportSsiHrManpowerPlanningManpowerPlanningSummaryXlsx(models.AbstractMode
             _("Hour Basis"),
             _("Employee"),
             _("Hours"),
+            _("Correction Hours"),
+            _("Final Hours"),
             _("Number of Classes"),
         ]
         for column, header in enumerate(headers):
@@ -163,7 +171,9 @@ class ReportSsiHrManpowerPlanningManpowerPlanningSummaryXlsx(models.AbstractMode
             sheet.write(row, 2, line["hour_basis"], formats["cell"])
             sheet.write(row, 3, line["employee"].name or _("Vacant"), formats["cell"])
             sheet.write_number(row, 4, line["hours"], formats["number"])
-            sheet.write_number(row, 5, line["class_count"], formats["number"])
+            sheet.write_number(row, 5, line["correction_hours"], formats["number"])
+            sheet.write_number(row, 6, line["final_hours"], formats["number"])
+            sheet.write_number(row, 7, line["class_count"], formats["number"])
             row += 1
         return row + 1
 

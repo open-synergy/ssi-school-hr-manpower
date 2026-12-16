@@ -246,6 +246,9 @@ scenarios:
             expected_records:
               - "REC: class_1"
               - "REC: class_2"
+          curriculum_line_id:
+            type: "m2o"
+            expected: "REC: curriculum_line_math"
 
   - name: "Generate Teaching - Generating again adds nothing"
     steps:

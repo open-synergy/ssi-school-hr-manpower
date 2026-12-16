@@ -201,6 +201,30 @@ class TestManpowerPlanningSchoolReport(YamlTransactionCase):
             by_employee[self.co_teacher.id]["co_teaching_hours"], 2.0, places=6
         )
 
+    def test_lines_carry_the_correction_and_final_hours(self):
+        """Assert the line helpers return the correction and final hours.
+
+        Pure Python — trigger P1 (L-01: ``call`` discards the method
+        return value, so the returned lists can't be asserted from
+        YAML).
+        """
+        planning = self._create_planning()
+        teaching = self._add_teaching(planning, self.teacher)
+        teaching.correction_weekly_hours = -1
+        assignment = self._add_assignment(planning, self.type_structural, self.teacher)
+        assignment.correction_hours = 2
+        teaching_lines = self.report_obj._get_teaching_lines(planning)
+        self.assertEqual(teaching_lines[0]["total_weekly_hours"], 4)
+        self.assertEqual(teaching_lines[0]["correction_weekly_hours"], -1)
+        self.assertEqual(teaching_lines[0]["final_weekly_hours"], 3)
+        assignment_lines = self.report_obj._get_assignment_lines(planning)
+        self.assertEqual(assignment_lines[0]["hours"], 6)
+        self.assertEqual(assignment_lines[0]["correction_hours"], 2)
+        self.assertEqual(assignment_lines[0]["final_hours"], 8)
+        workload = self.report_obj._get_workload_lines(planning)
+        self.assertEqual(workload[0]["teaching_hours"], 3)
+        self.assertEqual(workload[0]["assignment_weekly_hours"], 8)
+
     def test_planning_html_report_renders_school_sections(self):
         """Assert the QWeb report renders without error and has sections.
 

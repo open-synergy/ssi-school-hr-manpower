@@ -35,7 +35,8 @@ class ReportSsiHrManpowerPlanningManpowerPlanningSummary(models.AbstractModel):
         :param planning: a single ``manpower_planning`` record
         :return: list of dicts with the keys ``subject``, ``grade``,
             ``classes``, ``weekly_hours``, ``total_class``,
-            ``total_weekly_hours``, ``teacher``, ``co_teacher`` and
+            ``total_weekly_hours``, ``correction_weekly_hours``,
+            ``final_weekly_hours``, ``teacher``, ``co_teacher`` and
             ``is_vacant``; empty list when the planning has no
             teaching line
         :rtype: list
@@ -50,6 +51,8 @@ class ReportSsiHrManpowerPlanningManpowerPlanningSummary(models.AbstractModel):
                     "weekly_hours": line.weekly_hours,
                     "total_class": line.total_class,
                     "total_weekly_hours": line.total_weekly_hours,
+                    "correction_weekly_hours": line.correction_weekly_hours,
+                    "final_weekly_hours": line.final_weekly_hours,
                     "teacher": line.employee_id,
                     "co_teacher": line.co_employee_id,
                     "is_vacant": line.is_vacant,
@@ -63,8 +66,9 @@ class ReportSsiHrManpowerPlanningManpowerPlanningSummary(models.AbstractModel):
         :param planning: a single ``manpower_planning`` record
         :return: list of dicts with the keys ``type``, ``category``
             (label), ``hour_basis`` (label), ``employee``, ``hours``,
-            ``class_count`` and ``is_vacant``; empty list when the
-            planning has no assignment line
+            ``correction_hours``, ``final_hours``, ``class_count`` and
+            ``is_vacant``; empty list when the planning has no assignment
+            line
         :rtype: list
         """
         result = []
@@ -84,6 +88,8 @@ class ReportSsiHrManpowerPlanningManpowerPlanningSummary(models.AbstractModel):
                     ),
                     "employee": line.employee_id,
                     "hours": line.hours,
+                    "correction_hours": line.correction_hours,
+                    "final_hours": line.final_hours,
                     "class_count": line.class_count,
                     "is_vacant": line.is_vacant,
                 }

@@ -302,4 +302,5 @@ generation
             "grade_id": line.grade_id.id,
             "grade_class_ids": [(6, 0, grade_classes.ids)],
             "weekly_hours": line.weekly_hours,
+            "curriculum_line_id": line.id,
         }

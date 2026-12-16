@@ -790,3 +790,72 @@ scenarios:
           excess_weekly_hours:
             type: "value"
             expected: 0
+
+  - name: "Workload - The recap follows the final hours"
+    steps:
+      - step: "Teacher A teaches 2 classes of 4 hours corrected by minus 2, B assists"
+        action: "create"
+        model: "manpower_planning_teaching"
+        save_as: "line_teaching"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: subject_math.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_ids:
+            - - 6
+              - 0
+              - - "REC: class_1.id"
+                - "REC: class_2.id"
+          weekly_hours: 4
+          correction_weekly_hours: -2
+          employee_id: "REC: teacher_a.id"
+          co_employee_id: "REC: teacher_b.id"
+      - step: "Teacher A holds a structural line of 3 hours corrected by 2"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_structural"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_structural.id"
+          employee_id: "REC: teacher_a.id"
+          hours: 3
+          correction_hours: 2
+      - step: "Find the workload of teacher A"
+        action: "search"
+        model: "manpower_planning_workload"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: teacher_a.id"]
+        save_as: "workload_a"
+        expect_count: 1
+      - step: "Teacher A has 6 teaching, 5 assignment and 11 total hours"
+        action: "assert"
+        target: "workload_a"
+        asserts:
+          teaching_hours:
+            type: "value"
+            expected: 6
+          assignment_weekly_hours:
+            type: "value"
+            expected: 5
+          total_weekly_hours:
+            type: "value"
+            expected: 11
+      - step: "Find the workload of teacher B"
+        action: "search"
+        model: "manpower_planning_workload"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: teacher_b.id"]
+        save_as: "workload_b"
+        expect_count: 1
+      - step: "Teacher B co-teaches the final 6 hours at the default factor"
+        action: "assert"
+        target: "workload_b"
+        asserts:
+          co_teaching_hours:
+            type: "value"
+            expected: 3
+          total_weekly_hours:
+            type: "value"
+            expected: 3
