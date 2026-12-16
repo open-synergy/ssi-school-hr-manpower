@@ -47,7 +47,7 @@
     **Date End** of the planning, divided by the number of weeks of the period and
     rounded to a whole number.
   - **Number of Classes** is the largest number of active groups of one offering of the
-    line.
+    line. An offering without any active group counts as one class.
   - **Extracurricular Instructors** shows the instructors the line was imported from (a
     hidden column of the list, shown on the line form).
 - An offering without any instructor adds one vacant line for its extracurricular (no

@@ -863,6 +863,149 @@ scenarios:
             type: "value"
             expected: 2
 
+  - name:
+      "Import Extracurricular - Offering without an active group counts as one class"
+    steps:
+      - step: "Create the offering off_nog without any group"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_nog"
+        values:
+          extracurricular_id: "REC: futsal.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Add the head instructor ins_nog to off_nog"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_nog"
+        values:
+          offering_id: "REC: off_nog.id"
+          role: "head"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Create the session ses_nog of off_nog"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_nog"
+        values:
+          offering_id: "REC: off_nog.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-04
+          time_start: 14.0
+          time_end: 15.0
+      - step: "Confirm the offering off_nog"
+        action: "call"
+        target: "off_nog"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the offering off_nog, which opens it"
+        action: "call"
+        target: "off_nog"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the offering off_arc with an archived group only"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_arc"
+        values:
+          extracurricular_id: "REC: basket.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          teacher_id: "REC: teacher_2.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Add the head instructor ins_arc to off_arc"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_arc"
+        values:
+          offering_id: "REC: off_arc.id"
+          role: "head"
+          teacher_id: "REC: teacher_2.id"
+      - step: "Create the session ses_arc of off_arc"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_arc"
+        values:
+          offering_id: "REC: off_arc.id"
+          teacher_id: "REC: teacher_2.id"
+          date: 2026-08-04
+          time_start: 14.0
+          time_end: 15.0
+      - step: "Create the archived group grp_arc of off_arc"
+        action: "create"
+        model: "school_extracurricular_offering_group"
+        save_as: "grp_arc"
+        values:
+          offering_id: "REC: off_arc.id"
+          name: "MPPX grp_arc"
+          active: false
+      - step: "Confirm the offering off_arc"
+        action: "call"
+        target: "off_arc"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the offering off_arc, which opens it"
+        action: "call"
+        target: "off_arc"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Run the import"
+        action: "call"
+        target: "planning"
+        method: "action_import_extracurricular"
+      - step: "Find the line of the offering without any group"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["extracurricular_instructor_ids", "=", "REC: ins_nog.id"]
+        save_as: "line_nog"
+        expect_count: 1
+      - step: "The line of the offering without any group has one class"
+        action: "assert"
+        target: "line_nog"
+        asserts:
+          class_count:
+            type: "value"
+            expected: 1
+      - step: "Find the line of the offering with an archived group only"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["extracurricular_instructor_ids", "=", "REC: ins_arc.id"]
+        save_as: "line_arc"
+        expect_count: 1
+      - step: "The line of the offering with an archived group only has one class"
+        action: "assert"
+        target: "line_arc"
+        asserts:
+          class_count:
+            type: "value"
+            expected: 1
   - name: "Import Extracurricular - A planning that is not draft is rejected"
     steps:
       - step: "Create a job"
