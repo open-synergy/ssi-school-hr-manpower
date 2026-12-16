@@ -48,8 +48,8 @@ msgstr ""
 "\n"
 "Konteks: Impor pembina bina prestasi\n"
 "ID Basis Data: %s\n"
-"Masalah: Perencanaan tenaga kerja tidak berstatus draf, atau tidak "
-"memiliki sekolah, tahun ajaran atau periode\n"
+"Masalah: Perencanaan tenaga kerja tidak berstatus draf, atau tidak memiliki "
+"sekolah, tahun ajaran atau periode\n"
 "Solusi: Pilih sekolah, tahun ajaran dan periode pada perencanaan tenaga "
 "kerja berstatus draf sebelum impor\n"
 
@@ -57,6 +57,17 @@ msgstr ""
 #: model:ir.model,name:ssi_hr_manpower_planning_school_talent_development.model_manpower_planning_assignment
 msgid "Additional Assignment Plan"
 msgstr ""
+
+#. module: ssi_hr_manpower_planning_school_talent_development
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school_talent_development.field_manpower_planning_assignment__talent_development_coach_ids
+msgid ""
+"Coaches of the talent developments this line was imported from. The coaches "
+"of the same program and teacher in different talent developments of the "
+"academic year share one line."
+msgstr ""
+"Pembina bina prestasi tempat baris ini diimpor. Pembina pada program dan "
+"guru yang sama di bina prestasi berbeda pada tahun ajaran yang sama berbagi "
+"satu baris."
 
 #. module: ssi_hr_manpower_planning_school_talent_development
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_talent_development.field_manpower_planning__display_name
@@ -87,17 +98,6 @@ msgid "Manpower Planning"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school_talent_development
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school_talent_development.field_manpower_planning_assignment__talent_development_coach_ids
-msgid ""
-"Coaches of the talent developments this line was imported from. The coaches "
-"of the same program and teacher in different talent developments of the "
-"academic year share one line."
-msgstr ""
-"Pembina bina prestasi tempat baris ini diimpor. Pembina pada program dan "
-"guru yang sama di bina prestasi berbeda pada tahun ajaran yang sama berbagi "
-"satu baris."
-
-#. module: ssi_hr_manpower_planning_school_talent_development
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_talent_development.field_manpower_planning_assignment__talent_development_coach_ids
 msgid "Talent Development Coaches"
 msgstr "Pembina Bina Prestasi"
@@ -109,6 +109,5 @@ msgstr "Bina Prestasi"
 
 #. module: ssi_hr_manpower_planning_school_talent_development
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school_talent_development.field_manpower_planning_assignment__talent_development_ids
-msgid ""
-"Talent developments without coach this vacant line was imported from."
+msgid "Talent developments without coach this vacant line was imported from."
 msgstr "Bina prestasi tanpa pembina tempat baris kosong ini diimpor."
