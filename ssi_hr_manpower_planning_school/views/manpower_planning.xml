@@ -107,6 +107,7 @@
                                     options="{'no_create': True}"
                                 />
                             <field name="is_vacant" optional="hide" />
+                            <field name="job_id" optional="hide" />
                             <field name="notes" optional="hide" />
                             <field
                                     name="teaching_assignment_line_ids"
@@ -129,6 +130,7 @@
                                 <field name="employee_id" />
                                 <field name="co_employee_id" />
                                 <field name="is_vacant" />
+                                <field name="job_id" />
                                 <field
                                         name="teaching_assignment_line_ids"
                                         widget="many2many_tags"

@@ -457,6 +457,7 @@ msgstr "Adalah Pengikut"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__job_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__job_id
 msgid "Job Position"
 msgstr "Jabatan"
 
@@ -519,6 +520,7 @@ msgstr "Lampiran Utama"
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_workload_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.school_view_form
 msgid "Manpower Planning"
 msgstr "Perencanaan Tenaga Kerja"
 
@@ -967,6 +969,155 @@ msgstr "Beban Kerja"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__workload_ids
 msgid "Workloads"
 msgstr "Beban Kerja"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_teacher_job_id
+msgid "MPP Teacher Job Position"
+msgstr "Jabatan Guru MPP"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_teacher_job_id
+msgid ""
+"Job position of the teachers of this school. The teaching lines of a "
+"manpower planning of the school carry it, so the teaching rows of the "
+"summary have a job position."
+msgstr ""
+"Jabatan guru di sekolah ini. Baris mengajar pada perencanaan tenaga "
+"kerja sekolah membawanya, sehingga baris mengajar pada ringkasan "
+"memiliki jabatan."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_homeroom_type_id
+msgid "MPP Homeroom Teacher Type"
+msgstr "Jenis Wali Kelas MPP"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_homeroom_type_id
+msgid ""
+"Assignment type of the homeroom teacher. It is used by the import of the"
+" homeroom teachers. The category must be additional duty and the hours "
+"are counted per week."
+msgstr ""
+"Jenis penugasan wali kelas. Dipakai oleh impor wali kelas. Kategorinya "
+"harus tugas tambahan dan jamnya dihitung per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_picket_type_id
+msgid "MPP Picket Type"
+msgstr "Jenis Piket MPP"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_picket_type_id
+msgid ""
+"Assignment type of the picket duty. It is used by the import of the duty"
+" roster. The category must be picket and the hours are counted per week."
+msgstr ""
+"Jenis penugasan piket. Dipakai oleh impor jadwal piket. Kategorinya "
+"harus piket dan jamnya dihitung per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_extracurricular_type_id
+msgid "MPP Extracurricular Type"
+msgstr "Jenis Ekstrakurikuler MPP"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_extracurricular_type_id
+msgid ""
+"Assignment type of the extracurricular coach. It is used by the import "
+"of the extracurricular. The category must be extracurricular coach and "
+"the hours are counted per week."
+msgstr ""
+"Jenis penugasan pembina ekstrakurikuler. Dipakai oleh impor "
+"ekstrakurikuler. Kategorinya harus pembina ekstrakurikuler dan jamnya "
+"dihitung per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_binpres_academic_type_id
+msgid "MPP Academic Coaching Type"
+msgstr "Jenis Pembinaan Akademik MPP"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_binpres_academic_type_id
+msgid ""
+"Assignment type of the academic achievement coaching. It is used by the "
+"import of the achievement coaching. The category must be academic "
+"achievement coaching and the hours are counted per week."
+msgstr ""
+"Jenis penugasan pembinaan prestasi akademik. Dipakai oleh impor "
+"pembinaan prestasi. Kategorinya harus pembinaan prestasi akademik dan "
+"jamnya dihitung per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_binpres_non_academic_type_id
+msgid "MPP Non-Academic Coaching Type"
+msgstr "Jenis Pembinaan Non-Akademik MPP"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_binpres_non_academic_type_id
+msgid ""
+"Assignment type of the non-academic achievement coaching. It is used by "
+"the import of the achievement coaching. The category must be non-"
+"academic achievement coaching and the hours are counted per week."
+msgstr ""
+"Jenis penugasan pembinaan prestasi non-akademik. Dipakai oleh impor "
+"pembinaan prestasi. Kategorinya harus pembinaan prestasi non-akademik "
+"dan jamnya dihitung per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_picket_weekly_hours_per_day
+msgid "Picket Hours per Day"
+msgstr "Jam Piket per Hari"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_picket_weekly_hours_per_day
+msgid ""
+"Weekly lesson hours counted for each picket day. The manpower planning "
+"workload multiplies the picket days of an employee by this value."
+msgstr ""
+"Jam pelajaran mingguan yang dihitung untuk setiap hari piket. Beban "
+"kerja perencanaan tenaga kerja mengalikan hari piket pegawai dengan "
+"nilai ini."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__job_id
+msgid ""
+"Teacher job position of the school of the manpower planning. It follows "
+"the school setting."
+msgstr ""
+"Jabatan guru dari sekolah pada perencanaan tenaga kerja. Mengikuti "
+"pengaturan sekolah."
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/school.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save school\n"
+"Database ID: %s\n"
+"Problem: The assignment type of %s has a wrong category or hour basis\n"
+"Solution: Select a type of the required category counted per week\n"
+msgstr ""
+"\n"
+"Konteks: Menyimpan sekolah\n"
+"ID Basis Data: %s\n"
+"Masalah: Jenis penugasan %s memiliki kategori atau basis jam yang salah\n"
+"Solusi: Pilih jenis dengan kategori yang dibutuhkan dan dihitung per minggu\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/school.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save school\n"
+"Database ID: %s\n"
+"Problem: The MPP teacher job position is not a teacher job position\n"
+"Solution: Select a job position of a teacher job family\n"
+msgstr ""
+"\n"
+"Konteks: Menyimpan sekolah\n"
+"ID Basis Data: %s\n"
+"Masalah: Jabatan guru MPP bukan jabatan guru\n"
+"Solusi: Pilih jabatan dari rumpun jabatan guru\n"
 
 #~ msgid ""
 #~ "\n"
