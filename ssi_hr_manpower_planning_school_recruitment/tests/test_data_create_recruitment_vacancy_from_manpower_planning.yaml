@@ -612,6 +612,7 @@ scenarios:
         action: "form"
         model: "create_recruitment_vacancy_from_manpower_planning"
         as_user: "base.user_admin"
+        save: false
         context:
           active_model: "manpower_planning"
           active_id: "REC: planning.id"
