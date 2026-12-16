@@ -2,6 +2,8 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from collections import OrderedDict
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
@@ -310,4 +312,156 @@ generation
             "grade_class_ids": [(6, 0, grade_classes.ids)],
             "weekly_hours": line.weekly_hours,
             "curriculum_line_id": line.id,
+        }
+
+    def action_import_homeroom(self):
+        """Add assignment lines for the homeroom teachers of the year.
+
+        Triggered by the **Import Homeroom Teachers** button of a draft
+        planning that has a school. One line is created per class and
+        homeroom teacher of the academic year of the planning, so a
+        class that has a homeroom in each term gets one line, not two.
+        Importing again adds no duplicate line.
+
+        :return: nothing; the new lines appear on the Additional
+            Assignments tab
+        """
+        for record in self.sudo():
+            record._import_homeroom()
+
+    def _import_homeroom(self):
+        """Create or complete the homeroom teacher lines of the planning.
+
+        The open homerooms of the school and of the academic year that
+        no line of the planning links yet are grouped by class and
+        teacher employee. A group whose key already belongs to an
+        imported homeroom line is added to that line; any other group
+        gets a new line locked on the teacher and the hours. A homeroom
+        without a teacher, or with a teacher without an employee, gives
+        a vacant line. Existing lines are never changed except for the
+        homerooms linked to them.
+
+        :raises UserError: when the planning is not a draft with a
+            school and an academic year, or the school has no homeroom
+            teacher assignment type
+        """
+        self.ensure_one()
+        if not self._check_import_homeroom_condition():
+            error_message = _(
+                """
+Context: Import homeroom teachers
+Database ID: %s
+Problem: Manpower planning is not in draft, has no school or academic
+year, or the school has no homeroom teacher assignment type
+Solution: Select a school and an academic year on a draft manpower
+planning, and set the MPP Homeroom Teacher Type on the school before
+the import
+"""
+            )
+            raise UserError(error_message % (self.id,))
+        linked = self.assignment_ids.mapped("homeroom_ids")
+        homerooms = self.env["school_homeroom"].search(
+            self._get_homeroom_criteria() + [("id", "not in", linked.ids)],
+            order="id",
+        )
+        existing = {}
+        for line in self.assignment_ids.filtered(self._is_homeroom_line):
+            existing.setdefault(self._get_homeroom_line_key(line), line)
+        groups = OrderedDict()
+        for homeroom in homerooms:
+            key = self._get_homeroom_group_key(homeroom)
+            groups[key] = groups.get(key, homeroom.browse()) | homeroom
+        assignment_model = self.env["manpower_planning_assignment"]
+        for key, group in groups.items():
+            line = existing.get(key)
+            if line:
+                line.write({"homeroom_ids": [(4, x.id) for x in group]})
+                continue
+            assignment_model.create(self._prepare_homeroom_assignment_data(group))
+
+    def _check_import_homeroom_condition(self):
+        """Tell whether the planning can import the homeroom teachers.
+
+        :return: True when the planning is in draft, has a school and an
+            academic year, and the school has a homeroom teacher
+            assignment type; never raises
+        """
+        self.ensure_one()
+        return bool(
+            self.state == "draft"
+            and self.school_id
+            and self.academic_year_id
+            and self.school_id.manpower_homeroom_type_id
+        )
+
+    def _get_homeroom_criteria(self):
+        """Build the domain of the homerooms to import.
+
+        Extension point: override to narrow or widen the source.
+
+        :return: search domain of the open homerooms of the school and
+            of the academic year of the planning
+        """
+        self.ensure_one()
+        return [
+            ("state", "=", "open"),
+            ("school_id", "=", self.school_id.id),
+            ("academic_year_id", "=", self.academic_year_id.id),
+        ]
+
+    def _get_homeroom_group_key(self, homeroom):
+        """Build the key that decides which homerooms share a line.
+
+        Extension point: override to group the homerooms differently.
+
+        :param homeroom: a ``school_homeroom`` record
+        :return: tuple of the class id and the teacher employee id; the
+            employee id is False when there is no teacher employee
+        """
+        return (
+            homeroom.grade_class_id.id,
+            homeroom.teacher_id.employee_id.id,
+        )
+
+    def _is_homeroom_line(self, line):
+        """Tell whether an assignment line is an imported homeroom line.
+
+        :param line: a ``manpower_planning_assignment`` record
+        :return: True when the line was imported and has homerooms
+        """
+        return bool(line.is_imported and line.homeroom_ids)
+
+    def _get_homeroom_line_key(self, line):
+        """Build the group key of an existing imported homeroom line.
+
+        It is the same key as ``_get_homeroom_group_key``, built from
+        the first homeroom and the employee of the line.
+
+        :param line: an imported ``manpower_planning_assignment`` record
+        :return: tuple of the class id and the employee id of the line
+        """
+        return (
+            line.homeroom_ids[0].grade_class_id.id,
+            line.employee_id.id,
+        )
+
+    def _prepare_homeroom_assignment_data(self, homerooms):
+        """Build the values of the assignment line of a homeroom group.
+
+        Extension point: override to carry extra fields into the line.
+
+        :param homerooms: the ``school_homeroom`` records of one group
+        :return: dict of ``manpower_planning_assignment`` values; the
+            hours are the default hours of the homeroom teacher type
+        """
+        self.ensure_one()
+        assignment_type = self.school_id.manpower_homeroom_type_id
+        return {
+            "planning_id": self.id,
+            "type_id": assignment_type.id,
+            "employee_id": homerooms[0].teacher_id.employee_id.id,
+            "hours": assignment_type.default_hours,
+            "class_count": 1,
+            "is_imported": True,
+            "homeroom_ids": [(6, 0, homerooms.ids)],
         }

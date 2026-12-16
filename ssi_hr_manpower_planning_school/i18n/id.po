@@ -1387,3 +1387,46 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__subject_need_ids
 msgid "Teacher need recap per subject."
 msgstr "Rekap kebutuhan guru per mata pelajaran."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__homeroom_ids
+msgid "Homerooms"
+msgstr "Rombel"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__homeroom_ids
+msgid ""
+"School homerooms this line was imported from. The homerooms of the same "
+"class and teacher in different terms of the academic year share one line."
+msgstr ""
+"Rombel sekolah tempat baris ini diimpor. Rombel dengan kelas dan guru "
+"yang sama pada semester berbeda dalam tahun ajaran yang sama berbagi satu "
+"baris."
+
+#. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Import Homeroom Teachers"
+msgstr "Impor Wali Kelas"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Import homeroom teachers\n"
+"Database ID: %s\n"
+"Problem: Manpower planning is not in draft, has no school or academic\n"
+"year, or the school has no homeroom teacher assignment type\n"
+"Solution: Select a school and an academic year on a draft manpower\n"
+"planning, and set the MPP Homeroom Teacher Type on the school before\n"
+"the import\n"
+msgstr ""
+"\n"
+"Konteks: Impor wali kelas\n"
+"ID Basis Data: %s\n"
+"Masalah: Perencanaan tenaga kerja tidak berstatus draf, tidak memiliki "
+"sekolah atau tahun ajaran, atau sekolah tidak memiliki jenis penugasan "
+"wali kelas\n"
+"Solusi: Pilih sekolah dan tahun ajaran pada perencanaan tenaga kerja "
+"berstatus draf, dan atur Jenis Wali Kelas MPP pada sekolah sebelum "
+"impor\n"

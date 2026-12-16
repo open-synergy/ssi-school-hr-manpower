@@ -101,6 +101,18 @@ class ManpowerPlanningAssignment(models.Model):
         "imported line is locked on the employee and the hours; use the "
         "correction hours to adjust the figure.",
     )
+    homeroom_ids = fields.Many2many(
+        string="Homerooms",
+        comodel_name="school_homeroom",
+        relation="manpower_planning_assignment_homeroom_rel",
+        column1="assignment_id",
+        column2="homeroom_id",
+        copy=False,
+        readonly=True,
+        help="School homerooms this line was imported from. The "
+        "homerooms of the same class and teacher in different terms of "
+        "the academic year share one line.",
+    )
     class_count = fields.Integer(
         string="Number of Classes",
         help="Number of classes handled by the coaching or the "
