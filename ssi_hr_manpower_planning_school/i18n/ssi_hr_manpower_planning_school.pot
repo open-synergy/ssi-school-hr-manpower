@@ -14,6 +14,30 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_teaching.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a teaching assignment plan line\n"
+"Database ID: %s\n"
+"Problem: The final weekly hours are lower than zero\n"
+"Solution: Reduce the negative correction hours so that the final weekly\n"
+"hours are zero or more\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_assignment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update an additional assignment plan line\n"
+"Database ID: %s\n"
+"Problem: The final hours are lower than zero\n"
+"Solution: Reduce the negative correction hours so that the final hours\n"
+"are zero or more\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/school.py:0
 #, python-format
 msgid ""
@@ -285,6 +309,14 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__is_imported
+msgid ""
+"Checked when the line was created by an import. An imported line is locked "
+"on the employee and the hours; use the correction hours to adjust the "
+"figure."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__grade_class_ids
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
@@ -341,6 +373,31 @@ msgid "Company of the manpower planning."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__correction_hours
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__correction_weekly_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
+msgid "Correction Hours"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__correction_hours
+msgid ""
+"Correction of the Hours. It can be negative. The Hours stay as calculated; "
+"only the Final Hours include the correction."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__correction_weekly_hours
+msgid ""
+"Correction of the Total Weekly Hours. It can be negative. The Total Weekly "
+"Hours stay as calculated; only the Final Weekly Hours include the "
+"correction."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_import_teaching_assignment__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__create_uid
@@ -359,6 +416,11 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__curriculum_id
 msgid "Curriculum"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__curriculum_line_id
+msgid "Curriculum Line"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -465,6 +527,22 @@ msgid "Filled (%)"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__final_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
+msgid "Final Hours"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__final_weekly_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
+msgid "Final Weekly Hours"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__date_start
 msgid "First day of the assignment. Optional."
 msgstr ""
@@ -564,6 +642,13 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__final_hours
+msgid ""
+"Hours plus the correction hours. Only this figure is used by the workload "
+"and the printed report."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_import_teaching_assignment__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__id
@@ -611,6 +696,11 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
 msgid "Import from Teaching Assignment"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__is_imported
+msgid "Imported"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -698,10 +788,19 @@ msgid "Lesson hours per week taught in each class. It must be at least 1."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__curriculum_line_id
+msgid ""
+"Line of the school curriculum this plan line was generated from. A generated"
+" line is locked on the subject, the grade, the classes and the hours; use "
+"the correction hours to adjust the figure."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__teaching_assignment_line_ids
 msgid ""
-"Lines of the school teaching assignment this plan line was imported from. "
-"Optional; the line stays a plan that can be edited."
+"Lines of the school teaching assignment this plan line was imported from. A "
+"line with imported lines is locked on the teacher, the subject, the grade, "
+"the classes and the hours; use the correction hours to adjust the figure."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1246,6 +1345,13 @@ msgid ""
 "Total weekly hours minus the mandatory weekly hours, when positive. It is "
 "zero for an employee who does not teach, and when the school has no "
 "mandatory weekly hours."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__final_weekly_hours
+msgid ""
+"Total weekly hours plus the correction hours. Only this figure is used by "
+"the workload and the printed report."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
