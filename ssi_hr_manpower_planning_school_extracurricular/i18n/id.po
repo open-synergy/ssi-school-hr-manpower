@@ -1,0 +1,74 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_hr_manpower_planning_school_extracurricular
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 00:00+0000\n"
+"PO-Revision-Date: 2026-12-16 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: ssi_hr_manpower_planning_school_extracurricular
+#: code:addons/ssi_hr_manpower_planning_school_extracurricular/models/manpower_planning.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Import extracurricular coaches\n"
+"Database ID: %s\n"
+"Problem: Manpower planning is not in draft, has no school, academic\n"
+"year or period, or the school has no extracurricular assignment type\n"
+"Solution: Select a school, an academic year and a period on a draft\n"
+"manpower planning, and set the MPP Extracurricular Type on the school\n"
+"before the import\n"
+msgstr ""
+"\n"
+"Konteks: Impor pelatih ekstrakurikuler\n"
+"ID Basis Data: %s\n"
+"Masalah: Perencanaan tenaga kerja tidak berstatus draf, tidak memiliki "
+"sekolah, tahun ajaran atau periode, atau sekolah tidak memiliki jenis "
+"penugasan ekstrakurikuler\n"
+"Solusi: Pilih sekolah, tahun ajaran dan periode pada perencanaan tenaga "
+"kerja berstatus draf, dan atur Jenis Ekstrakurikuler MPP pada sekolah "
+"sebelum impor\n"
+
+#. module: ssi_hr_manpower_planning_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_extracurricular.field_manpower_planning_assignment__extracurricular_instructor_ids
+msgid "Extracurricular Instructors"
+msgstr "Pengajar Ekstrakurikuler"
+
+#. module: ssi_hr_manpower_planning_school_extracurricular
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_extracurricular.field_manpower_planning_assignment__extracurricular_offering_ids
+msgid "Extracurricular Offerings"
+msgstr "Penawaran Ekstrakurikuler"
+
+#. module: ssi_hr_manpower_planning_school_extracurricular
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school_extracurricular.manpower_planning_view_form
+msgid "Import Extracurricular Coaches"
+msgstr "Impor Pelatih Ekstrakurikuler"
+
+#. module: ssi_hr_manpower_planning_school_extracurricular
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school_extracurricular.field_manpower_planning_assignment__extracurricular_instructor_ids
+msgid ""
+"Instructors of the extracurricular offerings this line was imported from. "
+"The instructors of the same extracurricular, teacher and role in different "
+"terms of the academic year share one line."
+msgstr ""
+"Pengajar penawaran ekstrakurikuler tempat baris ini diimpor. Pengajar pada "
+"ekstrakurikuler, guru dan peran yang sama di semester berbeda pada tahun "
+"ajaran yang sama berbagi satu baris."
+
+#. module: ssi_hr_manpower_planning_school_extracurricular
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school_extracurricular.field_manpower_planning_assignment__extracurricular_offering_ids
+msgid ""
+"Extracurricular offerings without instructor this vacant line was imported "
+"from."
+msgstr ""
+"Penawaran ekstrakurikuler tanpa pengajar tempat baris kosong ini diimpor."
