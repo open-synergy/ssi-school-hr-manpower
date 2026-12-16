@@ -77,6 +77,13 @@ class ManpowerPlanning(models.Model):
         readonly=True,
         help="Teaching and additional hours recap per employee.",
     )
+    subject_need_ids = fields.One2many(
+        string="Subject Needs",
+        comodel_name="manpower_planning_subject_need",
+        inverse_name="planning_id",
+        readonly=True,
+        help="Teacher need recap per subject.",
+    )
 
     quantity_needed = fields.Integer(
         help="Total manpower needed, the sum of all formation lines and "

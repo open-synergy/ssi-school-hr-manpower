@@ -1,0 +1,245 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "MPP Subject Need Grade Type"
+        code: "/"
+        sequence: 10
+    - step: "Create school with 24 mandatory weekly hours per teacher"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "MPP Subject Need School"
+        code: "/"
+        grade_type_id: "REC: grade_type.id"
+        teacher_mandatory_weekly_hours: 24
+    - step: "Create grade X"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_x"
+      values:
+        name: "MPP Subject Need Grade X"
+        code: "/"
+        sequence: 10
+        type_id: "REC: grade_type.id"
+    - step: "Create class X-1"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_1"
+      values:
+        name: "MPP Subject Need X-1"
+        code: "/"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-2"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_2"
+      values:
+        name: "MPP Subject Need X-2"
+        code: "/"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-3"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_3"
+      values:
+        name: "MPP Subject Need X-3"
+        code: "/"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-4"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_4"
+      values:
+        name: "MPP Subject Need X-4"
+        code: "/"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create mathematics taught on grade X"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_math"
+      values:
+        name: "MPP Subject Need Mathematics"
+        code: "/"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
+    - step: "Create science taught on grade X, never planned"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_science"
+      values:
+        name: "MPP Subject Need Science"
+        code: "/"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "MPP Subject Need Department"
+    - step: "Create academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "MPP Subject Need Academic Year"
+        code: "/"
+        date_start: "2026-07-01"
+        date_end: "2027-06-30"
+    - step: "Create manpower planning of the school"
+      action: "create"
+      model: "manpower_planning"
+      save_as: "planning"
+      values:
+        department_id: "REC: department.id"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Mathematics is taught 4 hours in each of three classes"
+      action: "create"
+      model: "manpower_planning_teaching"
+      save_as: "line_math_1"
+      values:
+        planning_id: "REC: planning.id"
+        subject_id: "REC: subject_math.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_ids:
+          - - 6
+            - 0
+            - - "REC: class_1.id"
+              - "REC: class_2.id"
+              - "REC: class_3.id"
+        weekly_hours: 4
+    - step: "Mathematics is taught 6 hours in the fourth class"
+      action: "create"
+      model: "manpower_planning_teaching"
+      save_as: "line_math_2"
+      values:
+        planning_id: "REC: planning.id"
+        subject_id: "REC: subject_math.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_ids:
+          - - 6
+            - 0
+            - - "REC: class_4.id"
+        weekly_hours: 6
+
+scenarios:
+  - name: "Subject need - Total hours are divided by the mandatory hours"
+    steps:
+      - step: "Find the teacher need of mathematics"
+        action: "search"
+        model: "manpower_planning_subject_need"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+        save_as: "need_math"
+        expect_count: 1
+      - step: "Mathematics has 18 hours, 24 mandatory and needs 0.75 teacher"
+        action: "assert"
+        target: "need_math"
+        asserts:
+          total_weekly_hours:
+            type: "value"
+            expected: 18
+          mandatory_weekly_hours:
+            type: "value"
+            expected: 24
+          teacher_need:
+            type: "value"
+            expected: 0.75
+          school_id:
+            type: "m2o"
+            expected: "REC: school"
+          academic_year_id:
+            type: "m2o"
+            expected: "REC: year"
+      - step: "A subject without a teaching line has no row"
+        action: "search"
+        model: "manpower_planning_subject_need"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["subject_id", "=", "REC: subject_science.id"]
+        save_as: "need_science"
+        expect_count: 0
+      - step: "The planning lists one subject need"
+        action: "assert"
+        target: "planning"
+        refresh: true
+        asserts:
+          subject_need_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+  - name: "Subject need - The correction of a teaching line changes the need"
+    steps:
+      - step: "A correction of 6 hours is applied to the 6 hours line"
+        action: "write"
+        target: "line_math_2"
+        values:
+          correction_weekly_hours: 6
+      - step: "Find the teacher need of mathematics"
+        action: "search"
+        model: "manpower_planning_subject_need"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+        save_as: "need_math"
+        expect_count: 1
+      - step: "Mathematics has 24 final hours and needs exactly 1 teacher"
+        action: "assert"
+        target: "need_math"
+        asserts:
+          total_weekly_hours:
+            type: "value"
+            expected: 24
+          teacher_need:
+            type: "value"
+            expected: 1.0
+
+  - name: "Subject need - Without mandatory hours the teacher need is zero"
+    steps:
+      - step: "The school sets no mandatory hours"
+        action: "write"
+        target: "school"
+        values:
+          teacher_mandatory_weekly_hours: 0
+      - step: "Find the teacher need of mathematics"
+        action: "search"
+        model: "manpower_planning_subject_need"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+        save_as: "need_math"
+        expect_count: 1
+      - step: "The hours are kept but the teacher need is zero"
+        action: "assert"
+        target: "need_math"
+        asserts:
+          total_weekly_hours:
+            type: "value"
+            expected: 18
+          mandatory_weekly_hours:
+            type: "value"
+            expected: 0
+          teacher_need:
+            type: "value"
+            expected: 0.0

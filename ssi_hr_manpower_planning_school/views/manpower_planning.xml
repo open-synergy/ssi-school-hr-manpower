@@ -284,6 +284,24 @@
                         </form>
                     </field>
                 </page>
+                <page name="subject_need" string="Teacher Need">
+                    <field name="subject_need_ids" nolabel="1">
+                        <tree>
+                            <field name="subject_id" />
+                            <field name="total_weekly_hours" sum="Total" />
+                            <field name="mandatory_weekly_hours" />
+                            <field name="teacher_need" sum="Total" />
+                        </tree>
+                        <form>
+                            <group name="subject_need_group_1">
+                                <field name="subject_id" />
+                                <field name="total_weekly_hours" />
+                                <field name="mandatory_weekly_hours" />
+                                <field name="teacher_need" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
             </xpath>
         </data>
     </field>
