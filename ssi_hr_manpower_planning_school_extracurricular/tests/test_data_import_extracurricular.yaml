@@ -981,7 +981,7 @@ scenarios:
         model: "manpower_planning_assignment"
         domain:
           - ["planning_id", "=", "REC: planning.id"]
-          - ["extracurricular_offering_ids", "=", "REC: off_nog.id"]
+          - ["extracurricular_instructor_ids", "=", "REC: ins_nog.id"]
         save_as: "line_nog"
         expect_count: 1
       - step: "The line of the offering without any group has one class"
@@ -996,7 +996,7 @@ scenarios:
         model: "manpower_planning_assignment"
         domain:
           - ["planning_id", "=", "REC: planning.id"]
-          - ["extracurricular_offering_ids", "=", "REC: off_arc.id"]
+          - ["extracurricular_instructor_ids", "=", "REC: ins_arc.id"]
         save_as: "line_arc"
         expect_count: 1
       - step: "The line of the offering with an archived group only has one class"
