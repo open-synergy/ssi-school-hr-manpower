@@ -10,8 +10,10 @@ Glue between the school manpower planning (MPP) of ``ssi_hr_manpower_planning_sc
 and the vacancy request wizard of ``ssi_hr_manpower_planning_recruitment``. When the HR
 user requests recruitment vacancies from a running school planning, the wizard also
 proposes one line per vacant teaching line (a line without a teacher) that has no
-vacancy yet, with its subject, weekly lesson hours and number of classes. The user
-selects the teacher job position once and the wizard creates one draft vacancy per line.
+vacancy yet, with its subject, weekly lesson hours and number of classes. The teacher
+job position is proposed from the teacher job position of the school (it can be replaced)
+and the weekly hours proposed for a line are the final weekly hours of the teaching line,
+that is with its correction. The wizard creates one draft vacancy per line.
 A vacancy created from a teaching line records the subject, the weekly hours and the
 number of classes, and can be grouped by subject.
 

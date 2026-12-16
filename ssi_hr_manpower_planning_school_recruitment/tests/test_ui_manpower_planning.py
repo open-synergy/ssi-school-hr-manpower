@@ -16,6 +16,9 @@ class TestUiManpowerPlanning(HttpSavepointCase):
     def setUpClass(cls):
         """Create one open school planning with a vacant teaching line.
 
+        The school has a teacher job position, so the wizard of the tour
+        is filled in with it.
+
         ``base.user_admin`` belongs to the validator and the "All" data
         ownership groups of ``manpower_planning`` and to the vacancy
         validator group, so it can run the tour and sees the fixture.
@@ -26,7 +29,54 @@ class TestUiManpowerPlanning(HttpSavepointCase):
         env = cls.env
         admin = env.ref("base.user_admin")
         department = env["hr.department"].create({"name": "Tour MPPSR Dept"})
-        env["hr.job"].create({"name": "Tour MPPSR Job"})
+        category = env["hr.job_grade_category"].create(
+            {"name": "Tour MPPSR Category", "code": "TOURMPPSRC"}
+        )
+        grade_a = env["hr.job_grade"].create(
+            {
+                "name": "Tour MPPSR Grade A",
+                "code": "TOURMPPSRGA",
+                "sequence": 10,
+                "category_id": category.id,
+            }
+        )
+        grade_b = env["hr.job_grade"].create(
+            {
+                "name": "Tour MPPSR Grade B",
+                "code": "TOURMPPSRGB",
+                "sequence": 20,
+                "category_id": category.id,
+            }
+        )
+        family_grade = env["hr.job_family_grade"].create(
+            {"name": "Tour MPPSR Family Grade", "code": "TOURMPPSRFG"}
+        )
+        family = env["hr.job_family"].create(
+            {
+                "name": "Tour MPPSR Family",
+                "code": "TOURMPPSRF",
+                "min_job_grade_id": grade_a.id,
+                "max_job_grade_id": grade_b.id,
+            }
+        )
+        level = env["hr.job_family_level"].create(
+            {
+                "name": "Tour MPPSR Level",
+                "code": "TOURMPPSRL",
+                "job_family_id": family.id,
+                "job_family_grade_id": family_grade.id,
+                "min_job_grade_id": grade_a.id,
+                "max_job_grade_id": grade_b.id,
+            }
+        )
+        env.company.teacher_job_family_ids = [(4, family.id)]
+        job = env["hr.job"].create(
+            {
+                "name": "Tour MPPSR Job",
+                "company_id": env.company.id,
+                "job_family_level_id": level.id,
+            }
+        )
         grade_type = env["school_grade_type"].create(
             {"name": "Tour MPPSR Grade Type", "code": "/", "sequence": 10}
         )
@@ -35,6 +85,7 @@ class TestUiManpowerPlanning(HttpSavepointCase):
                 "name": "Tour MPPSR School",
                 "code": "/",
                 "grade_type_id": grade_type.id,
+                "manpower_teacher_job_id": job.id,
             }
         )
         grade = env["school_grade"].create(

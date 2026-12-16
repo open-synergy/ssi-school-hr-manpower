@@ -89,20 +89,17 @@ odoo.define(
                         },
                     },
 
-                    // Modified Flow at base step 4 -- Teacher Job Position.
+                    // Modified Flow at base step 4 -- review the Teacher Job
+                    // Position, which is already filled from the school.
                     {
-                        content: "Fill in the Teacher Job Position",
+                        content: "The Teacher Job Position field is displayed",
                         trigger: ".o_field_many2one[name='teaching_job_id'] input",
-                        run: "text Tour MPPSR Job",
+                        run: function () {
+                            // Assertion only. It may be replaced by the user.
+                        },
                     },
                     {
-                        content: "Pick the Teacher Job Position from the dropdown",
-                        trigger:
-                            ".ui-autocomplete:visible .ui-menu-item a:contains(Tour MPPSR Job)",
-                        in_modal: false,
-                    },
-                    {
-                        content: "The job position is copied to the teaching line",
+                        content: "The job position is on the teaching line",
                         trigger:
                             ".o_field_x2many[name='line_ids'] .o_data_row:contains(Tour MPPSR Job)",
                         run: function () {
