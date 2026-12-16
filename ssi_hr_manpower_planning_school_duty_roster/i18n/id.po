@@ -1,0 +1,104 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_hr_manpower_planning_school_duty_roster
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 00:00+0000\n"
+"PO-Revision-Date: 2026-12-16 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: ssi_hr_manpower_planning_school_duty_roster
+#: code:addons/ssi_hr_manpower_planning_school_duty_roster/models/manpower_planning.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Import duty roster\n"
+"Database ID: %s\n"
+"Problem: Manpower planning is not in draft, has no school or academic\n"
+"year, or the school has no picket assignment type\n"
+"Solution: Select a school and an academic year on a draft manpower\n"
+"planning, and set the MPP Picket Type on the school before the import\n"
+msgstr ""
+"\n"
+"Konteks: Impor penugasan piket\n"
+"ID Basis Data: %s\n"
+"Masalah: Perencanaan tenaga kerja tidak berstatus draf, tidak memiliki "
+"sekolah atau tahun ajaran, atau sekolah tidak memiliki jenis penugasan "
+"piket\n"
+"Solusi: Pilih sekolah dan tahun ajaran pada perencanaan tenaga kerja "
+"berstatus draf, dan atur Jenis Piket MPP pada sekolah sebelum impor\n"
+
+#. module: ssi_hr_manpower_planning_school_duty_roster
+#: code:addons/ssi_hr_manpower_planning_school_duty_roster/models/manpower_planning_assignment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update an additional assignment plan line\n"
+"Database ID: %s\n"
+"Problem: A picket line is not linked to a duty roster line\n"
+"Solution: Use the Import Duty Roster button of the manpower planning to\n"
+"add the picket lines, and do not select a picket assignment type by hand\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau mengubah baris rencana penugasan tambahan\n"
+"ID Basis Data: %s\n"
+"Masalah: Baris piket tidak terhubung ke baris penugasan piket\n"
+"Solusi: Gunakan tombol Impor Penugasan Piket pada perencanaan tenaga kerja "
+"untuk menambah baris piket, dan jangan memilih jenis penugasan piket secara "
+"manual\n"
+
+#. module: ssi_hr_manpower_planning_school_duty_roster
+#: model:ir.model,name:ssi_hr_manpower_planning_school_duty_roster.model_manpower_planning_assignment
+msgid "Additional Assignment Plan"
+msgstr "Rencana Penugasan Tambahan"
+
+#. module: ssi_hr_manpower_planning_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_duty_roster.field_manpower_planning__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_duty_roster.field_manpower_planning_assignment__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_hr_manpower_planning_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_duty_roster.field_manpower_planning_assignment__duty_roster_line_id
+msgid "Duty Roster Line"
+msgstr "Baris Penugasan Piket"
+
+#. module: ssi_hr_manpower_planning_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_duty_roster.field_manpower_planning__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_duty_roster.field_manpower_planning_assignment__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_hr_manpower_planning_school_duty_roster
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school_duty_roster.manpower_planning_view_form
+msgid "Import Duty Roster"
+msgstr "Impor Penugasan Piket"
+
+#. module: ssi_hr_manpower_planning_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_duty_roster.field_manpower_planning____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_duty_roster.field_manpower_planning_assignment____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_hr_manpower_planning_school_duty_roster
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school_duty_roster.field_manpower_planning_assignment__duty_roster_line_id
+msgid ""
+"Line of the school duty roster this picket line was imported from. A picket "
+"line always has one, so the picket hours stay in line with the duty roster."
+msgstr ""
+"Baris penugasan piket sekolah tempat baris piket ini diimpor. Baris piket "
+"selalu memilikinya, sehingga jam piket tetap selaras dengan penugasan piket."
+
+#. module: ssi_hr_manpower_planning_school_duty_roster
+#: model:ir.model,name:ssi_hr_manpower_planning_school_duty_roster.model_manpower_planning
+msgid "Manpower Planning"
+msgstr "Perencanaan Tenaga Kerja"

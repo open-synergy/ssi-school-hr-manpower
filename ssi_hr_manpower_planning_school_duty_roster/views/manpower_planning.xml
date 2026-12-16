@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="manpower_planning_view_form" model="ir.ui.view">
+    <field name="name">manpower_planning - form (school duty roster)</field>
+    <field name="model">manpower_planning</field>
+    <field
+            name="inherit_id"
+            ref="ssi_hr_manpower_planning_school.manpower_planning_view_form"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//button[@name='action_import_homeroom']" position="after">
+                <button
+                        name="action_import_duty_roster"
+                        type="object"
+                        string="Import Duty Roster"
+                        class="oe_highlight"
+                        attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('school_id', '=', False)]}"
+                    />
+            </xpath>
+            <xpath
+                    expr="//field[@name='assignment_ids']/tree/field[@name='type_id']"
+                    position="attributes"
+                >
+                <attribute name="domain">[('category', '!=', 'picket')]</attribute>
+            </xpath>
+            <xpath
+                    expr="//field[@name='assignment_ids']/form//field[@name='type_id']"
+                    position="attributes"
+                >
+                <attribute name="domain">[('category', '!=', 'picket')]</attribute>
+            </xpath>
+            <xpath
+                    expr="//field[@name='assignment_ids']/tree/field[@name='homeroom_ids']"
+                    position="after"
+                >
+                <field
+                        name="duty_roster_line_id"
+                        options="{'no_create': True}"
+                        optional="hide"
+                    />
+            </xpath>
+            <xpath
+                    expr="//field[@name='assignment_ids']/form//field[@name='homeroom_ids']"
+                    position="after"
+                >
+                <field name="duty_roster_line_id" options="{'no_create': True}" />
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>
