@@ -113,12 +113,22 @@ setup:
         category: "structural"
         hour_basis: "week"
         default_hours: 6
-    - step: "Create picket type of 2 hours per day"
+    - step: "Create picket type of 4 hours per week"
       action: "create"
       model: "manpower_planning_assignment_type"
       save_as: "type_picket"
       values:
         name: "MPP Workload Picket Duty"
+        code: "/"
+        category: "picket"
+        hour_basis: "week"
+        default_hours: 4
+    - step: "Create picket type of 2 hours per day"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_picket_day"
+      values:
+        name: "MPP Workload Picket Duty Daily"
         code: "/"
         category: "picket"
         hour_basis: "day"
@@ -153,7 +163,7 @@ scenarios:
           type_id: "REC: type_structural.id"
           employee_id: "REC: teacher_a.id"
           hours: 6
-      - step: "Teacher A holds a picket duty of 2 hours per day"
+      - step: "Teacher A holds a picket duty of 4 hours per week"
         action: "create"
         model: "manpower_planning_assignment"
         save_as: "line_picket"
@@ -161,7 +171,7 @@ scenarios:
           planning_id: "REC: planning.id"
           type_id: "REC: type_picket.id"
           employee_id: "REC: teacher_a.id"
-          hours: 2
+          hours: 4
       - step: "A vacant assignment line has no employee and is kept in the recap"
         action: "create"
         model: "manpower_planning_assignment"
@@ -178,7 +188,7 @@ scenarios:
           - ["employee_id", "=", "REC: teacher_a.id"]
         save_as: "workload_a"
         expect_count: 1
-      - step: "Teacher A has 12 teaching, 6 weekly, 2 daily and 2 picket hours"
+      - step: "Teacher A has 12 teaching, 6 weekly, 4 picket and no daily hours"
         action: "assert"
         target: "workload_a"
         asserts:
@@ -193,13 +203,13 @@ scenarios:
             expected: 6
           assignment_daily_hours:
             type: "value"
-            expected: 2
+            expected: 0
           picket_weekly_hours:
             type: "value"
-            expected: 2
+            expected: 4
           total_weekly_hours:
             type: "value"
-            expected: 20
+            expected: 22
           school_id:
             type: "m2o"
             expected: "REC: school"
@@ -279,7 +289,7 @@ scenarios:
             type: "m2o"
             expected: "REC: year"
 
-  - name: "Workload - The picket hours per day of the school multiply the picket days"
+  - name: "Workload - A picket line counted per day only adds daily hours"
     steps:
       - step: "Teacher A teaches mathematics in three classes"
         action: "create"
@@ -312,14 +322,9 @@ scenarios:
         save_as: "line_picket"
         values:
           planning_id: "REC: planning.id"
-          type_id: "REC: type_picket.id"
+          type_id: "REC: type_picket_day.id"
           employee_id: "REC: teacher_a.id"
           hours: 2
-      - step: "The school counts 3 hours for each picket day"
-        action: "write"
-        target: "school"
-        values:
-          manpower_picket_weekly_hours_per_day: 3
       - step: "Find the workload of teacher A"
         action: "search"
         model: "manpower_planning_workload"
@@ -328,7 +333,7 @@ scenarios:
           - ["employee_id", "=", "REC: teacher_a.id"]
         save_as: "workload_a"
         expect_count: 1
-      - step: "Picket days of 2 hours count 6 hours and the total is 24"
+      - step: "The picket hours per day stay out of the picket hours and the total"
         action: "assert"
         target: "workload_a"
         asserts:
@@ -337,10 +342,48 @@ scenarios:
             expected: 2
           picket_weekly_hours:
             type: "value"
-            expected: 6
+            expected: 0
           total_weekly_hours:
             type: "value"
-            expected: 24
+            expected: 18
+
+  - name: "Workload - The correction of a picket line changes the picket hours"
+    steps:
+      - step: "Teacher A holds a picket duty of 4 hours per week"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_picket"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_picket.id"
+          employee_id: "REC: teacher_a.id"
+          hours: 4
+      - step: "A correction of minus 1 hour is applied to the picket line"
+        action: "write"
+        target: "line_picket"
+        values:
+          correction_hours: -1
+      - step: "Find the workload of teacher A"
+        action: "search"
+        model: "manpower_planning_workload"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: teacher_a.id"]
+        save_as: "workload_a"
+        expect_count: 1
+      - step: "The picket hours are the final 3 and count once in the total"
+        action: "assert"
+        target: "workload_a"
+        asserts:
+          picket_weekly_hours:
+            type: "value"
+            expected: 3
+          assignment_weekly_hours:
+            type: "value"
+            expected: 0
+          total_weekly_hours:
+            type: "value"
+            expected: 3
 
   - name: "Workload - Daily hours of other categories are not converted"
     steps:
@@ -363,11 +406,6 @@ scenarios:
           type_id: "REC: type_additional_day.id"
           employee_id: "REC: teacher_a.id"
           hours: 3
-      - step: "The school counts 3 hours for each picket day"
-        action: "write"
-        target: "school"
-        values:
-          manpower_picket_weekly_hours_per_day: 3
       - step: "Find the workload of teacher A"
         action: "search"
         model: "manpower_planning_workload"
@@ -411,7 +449,7 @@ scenarios:
           type_id: "REC: type_non_teacher.id"
           employee_id: "REC: teacher_b.id"
           hours: 40
-      - step: "Employee B holds a picket duty of 1 hour per day"
+      - step: "Employee B holds a picket duty of 1 hour per week"
         action: "create"
         model: "manpower_planning_assignment"
         save_as: "line_picket_b"
@@ -444,17 +482,6 @@ scenarios:
           total_weekly_hours:
             type: "value"
             expected: 41
-
-  - name: "Workload - A negative picket hours per day is rejected"
-    steps:
-      - step: "A negative value is rejected by the school"
-        action: "write"
-        target: "school"
-        expect_error:
-          type: "ValidationError"
-          message_contains: "negative"
-        values:
-          manpower_picket_weekly_hours_per_day: -1
 
   - name: "Workload - A planning without lines has no workload"
     steps:
