@@ -304,12 +304,13 @@ Solution: Set the %(setting)s on the school before the import
 
         :param session: a ``school_talent_development_session`` record
         :return: True when its date is within the period of the
-            planning and it has an end time after its start time; never
-            raises
+            planning, it has an end time after its start time and it
+            is not cancelled; never raises
         """
         self.ensure_one()
         return bool(
-            self.date_start <= session.date <= self.date_end
+            session.state != "cancel"
+            and self.date_start <= session.date <= self.date_end
             and session.time_end > session.time_start
         )
 
