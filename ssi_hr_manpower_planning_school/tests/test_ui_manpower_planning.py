@@ -373,3 +373,134 @@ class TestUiManpowerPlanningGenerate(HttpSavepointCase):
             "ssi_hr_manpower_planning_school_manpower_planning_generate_curriculum",
             login="admin",
         )
+
+
+@tagged("post_install", "-at_install")
+class TestUiManpowerPlanningImportHomeroom(HttpSavepointCase):
+    """Tour test of the import of homeroom teachers into a planning."""
+
+    @classmethod
+    def setUpClass(cls):
+        """Create a draft school planning and one open homeroom.
+
+        The Pre-Condition of the import work instruction asks for a
+        draft planning with a school and an academic year, a school with
+        a homeroom teacher assignment type, and an open homeroom of that
+        school and year. The homeroom is taken through its approval, as
+        a user does. The planning gets an explicit ``user_id`` so the
+        internal user record rule cannot hide it from the tour session.
+        """
+        super().setUpClass()
+        env = cls.env
+        admin = env.ref("base.user_admin")
+        grade_type = env["school_grade_type"].create(
+            {"name": "Tour MPPH Grade Type", "code": "/", "sequence": 10}
+        )
+        school = env["school"].create(
+            {
+                "name": "Tour MPPH School",
+                "code": "/",
+                "grade_type_id": grade_type.id,
+            }
+        )
+        grade = env["school_grade"].create(
+            {
+                "name": "Tour MPPH Grade",
+                "code": "/",
+                "sequence": 10,
+                "type_id": grade_type.id,
+            }
+        )
+        grade_class = env["school_grade_class"].create(
+            {
+                "name": "Tour MPPH Class",
+                "code": "/",
+                "school_id": school.id,
+                "grade_id": grade.id,
+            }
+        )
+        year = env["school_academic_year"].create(
+            {
+                "name": "Tour MPPH Year",
+                "code": "/",
+                "date_start": "2026-07-01",
+                "date_end": "2027-06-30",
+            }
+        )
+        term = env["school_academic_term"].create(
+            {
+                "name": "Tour MPPH Term",
+                "code": "/",
+                "date_start": "2026-07-01",
+                "date_end": "2026-12-31",
+                "year_id": year.id,
+            }
+        )
+        partner = env["res.partner"].create({"name": "Tour MPPH Teacher Home"})
+        employee = env["hr.employee"].create(
+            {
+                "name": "Tour MPPH Teacher",
+                "company_id": env.ref("base.main_company").id,
+                "address_home_id": partner.id,
+            }
+        )
+        teacher = env["school_teacher"].create(
+            {"name": "Tour MPPH Teacher", "code": "/", "employee_id": employee.id}
+        )
+        school.manpower_homeroom_type_id = env[
+            "manpower_planning_assignment_type"
+        ].create(
+            {
+                "name": "Tour MPPH Type",
+                "code": "/",
+                "category": "additional",
+                "hour_basis": "week",
+                "default_hours": 2,
+            }
+        )
+        homeroom = env["school_homeroom"].create(
+            {
+                "date": "2026-07-01",
+                "academic_year_id": year.id,
+                "academic_term_id": term.id,
+                "school_id": school.id,
+                "grade_id": grade.id,
+                "grade_class_id": grade_class.id,
+                "teacher_id": teacher.id,
+                "capacity": 30,
+            }
+        )
+        for method in ("action_confirm", "action_approve_approval"):
+            homeroom.invalidate_cache()
+            getattr(homeroom.with_user(admin), method)()
+            homeroom.invalidate_cache()
+        assert homeroom.state == "open", (
+            "Tour Pre-Condition not met: homeroom state is %s, not open"
+            % homeroom.state
+        )
+        department = env["hr.department"].create({"name": "Tour MPPH Dept"})
+        cls.planning = (
+            env["manpower_planning"]
+            .with_user(admin)
+            .create(
+                {
+                    "department_id": department.id,
+                    "school_id": school.id,
+                    "academic_year_id": year.id,
+                    "date_start": "2026-07-01",
+                    "date_end": "2027-06-30",
+                    "user_id": admin.id,
+                }
+            )
+        )
+
+    def test_import_homeroom(self):
+        """Run the import tour of the homeroom teachers of the planning.
+
+        IK: docs/manpower_planning/19-import-homeroom.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_hr_manpower_planning_school_manpower_planning_import_homeroom",
+            login="admin",
+        )

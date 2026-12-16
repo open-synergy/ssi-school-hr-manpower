@@ -67,6 +67,13 @@
                         attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('school_id', '=', False)]}"
                     />
                 <button
+                        name="action_import_homeroom"
+                        type="object"
+                        string="Import Homeroom Teachers"
+                        class="oe_highlight"
+                        attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('school_id', '=', False)]}"
+                    />
+                <button
                         name="action_generate_teaching_from_curriculum"
                         type="object"
                         string="Generate from Curriculum"
@@ -210,6 +217,12 @@
                                     attrs="{'invisible': [('category', 'not in', ['binpres_academic', 'binpres_non_academic', 'extracurricular'])], 'readonly': [('is_imported', '=', True)]}"
                                 />
                             <field name="is_imported" invisible="1" />
+                            <field
+                                    name="homeroom_ids"
+                                    widget="many2many_tags"
+                                    options="{'no_create': True}"
+                                    optional="hide"
+                                />
                             <field name="date_start" optional="hide" />
                             <field name="date_end" optional="hide" />
                             <field name="is_vacant" optional="hide" />
@@ -242,6 +255,11 @@
                                         attrs="{'invisible': [('category', 'not in', ['binpres_academic', 'binpres_non_academic', 'extracurricular'])], 'readonly': [('is_imported', '=', True)]}"
                                     />
                                 <field name="is_imported" invisible="1" />
+                                <field
+                                        name="homeroom_ids"
+                                        widget="many2many_tags"
+                                        options="{'no_create': True}"
+                                    />
                                 <field name="date_start" />
                                 <field name="date_end" />
                                 <field name="is_vacant" />

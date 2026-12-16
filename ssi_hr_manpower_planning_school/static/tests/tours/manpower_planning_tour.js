@@ -461,4 +461,65 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
             ]
         )
     );
+    // IK: docs/manpower_planning/19-import-homeroom.md
+    tour.register(
+        "ssi_hr_manpower_planning_school_manpower_planning_import_homeroom",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Human Resource > Manpower Planning >
+            // Manpower Plannings menu.
+            openPlanningList(),
+            [
+                // Flow 2 -- Open the draft planning, told apart by the
+                // unique department name.
+                {
+                    content: "Open the manpower planning",
+                    trigger: ".o_data_row:contains(Tour MPPH Dept) .o_data_cell:first",
+                    extra_trigger: ".o_list_view",
+                },
+                {
+                    content: "Form is open",
+                    trigger: ".o_form_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 3 -- Click the Import Homeroom Teachers button.
+                {
+                    content: "Click the Import Homeroom Teachers button",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_import_homeroom']",
+                    extra_trigger: ".o_form_view",
+                },
+
+                // Post-Condition -- the Additional Assignments tab lists the
+                // imported line with the type and the employee.
+                {
+                    content: "Open the Additional Assignments tab",
+                    trigger: ".o_notebook .nav-link:contains(Additional Assignments)",
+                    extra_trigger: "body:not(:has(.modal)) .o_form_view",
+                },
+                {
+                    content: "The imported homeroom line is listed",
+                    trigger:
+                        ".o_field_x2many[name='assignment_ids'] .o_data_row:contains(Tour MPPH Type)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "The line has the homeroom teacher as employee",
+                    trigger:
+                        ".o_field_x2many[name='assignment_ids'] .o_data_row:contains(Tour MPPH Type):contains(Tour MPPH Teacher)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
 });
