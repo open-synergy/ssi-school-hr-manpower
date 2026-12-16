@@ -92,6 +92,8 @@ scenarios:
         action: "form"
         model: "manpower_planning_assignment"
         save_as: "line"
+        context:
+          skip_picket_roster_check: true
         values:
           planning_id: "REC: planning"
           type_id: "REC: type_picket"
