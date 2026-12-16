@@ -7,20 +7,13 @@ from odoo.exceptions import ValidationError
 
 
 # Extends the school with the settings of the manpower planning: the
-# picket hours counted per picket day, the job position of the teachers
-# and the assignment type each source of the teaching import uses. The
-# imports read these settings, so the type is chosen once per school.
+# job position of the teachers and the assignment type each source of
+# the teaching import uses. The imports read these settings, so the
+# type is chosen once per school.
 class School(models.Model):
     _name = "school"
     _inherit = ["school"]
 
-    manpower_picket_weekly_hours_per_day = fields.Integer(
-        string="Picket Hours per Day",
-        default=1,
-        help="Weekly lesson hours counted for each picket day. The "
-        "manpower planning workload multiplies the picket days of an "
-        "employee by this value.",
-    )
     manpower_teacher_job_id = fields.Many2one(
         string="MPP Teacher Job Position",
         comodel_name="hr.job",
@@ -79,26 +72,6 @@ class School(models.Model):
         "category must be non-academic achievement coaching and the "
         "hours are counted per week.",
     )
-
-    @api.constrains("manpower_picket_weekly_hours_per_day")
-    def _check_manpower_picket_weekly_hours_per_day(self):
-        """Reject a negative number of picket hours per day.
-
-        :raises ValidationError: when the value is below zero
-        """
-        for record in self:
-            if record.manpower_picket_weekly_hours_per_day < 0:
-                error_message = """
-Document Type: %s
-Context: Save school
-Database ID: %s
-Problem: Picket hours per day is negative
-Solution: Set picket hours per day to zero or more
-""" % (
-                    self._description.lower(),
-                    record.id,
-                )
-                raise ValidationError(_(error_message))
 
     def _get_manpower_type_categories(self):
         """Map each assignment type setting to its required category.

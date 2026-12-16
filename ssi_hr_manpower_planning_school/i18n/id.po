@@ -448,13 +448,27 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__assignment_daily_hours
-msgid "Hours of the additional assignments counted per day."
-msgstr "Jam penugasan tambahan yang dihitung per hari."
+msgid ""
+"Final hours of the assignment lines counted per day. They are not part of "
+"the total weekly hours."
+msgstr ""
+"Jam final baris penugasan yang dihitung per hari. Tidak termasuk dalam "
+"total jam per minggu."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__assignment_weekly_hours
-msgid "Hours of the additional assignments counted per week."
-msgstr "Jam penugasan tambahan yang dihitung per minggu."
+msgid ""
+"Final hours of the assignment lines other than picket counted per week."
+msgstr "Jam final baris penugasan selain piket yang dihitung per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__picket_weekly_hours
+msgid ""
+"Final hours of the picket assignment lines counted per week, as imported "
+"from the duty roster and corrected."
+msgstr ""
+"Jam final baris penugasan piket yang dihitung per minggu, sesuai impor "
+"jadwal piket dan koreksinya."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__hours
@@ -961,8 +975,12 @@ msgstr "Rencana penugasan mengajar per mata pelajaran, tingkat, dan kelas."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__total_weekly_hours
-msgid "Teaching hours plus the additional assignment hours counted per week."
-msgstr "Jam mengajar ditambah jam penugasan tambahan yang dihitung per minggu."
+msgid ""
+"Teaching hours plus the co-teaching hours plus the assignment hours "
+"counted per week plus the picket hours per week."
+msgstr ""
+"Jam mengajar ditambah jam co-teaching ditambah jam penugasan yang "
+"dihitung per minggu ditambah jam piket per minggu."
 
 #. module: ssi_hr_manpower_planning_school
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
@@ -1160,21 +1178,6 @@ msgstr ""
 "Jenis penugasan pembinaan prestasi non-akademik. Dipakai oleh impor "
 "pembinaan prestasi. Kategorinya harus pembinaan prestasi non-akademik "
 "dan jamnya dihitung per minggu."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_picket_weekly_hours_per_day
-msgid "Picket Hours per Day"
-msgstr "Jam Piket per Hari"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_picket_weekly_hours_per_day
-msgid ""
-"Weekly lesson hours counted for each picket day. The manpower planning "
-"workload multiplies the picket days of an employee by this value."
-msgstr ""
-"Jam pelajaran mingguan yang dihitung untuk setiap hari piket. Beban "
-"kerja perencanaan tenaga kerja mengalikan hari piket pegawai dengan "
-"nilai ini."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__job_id

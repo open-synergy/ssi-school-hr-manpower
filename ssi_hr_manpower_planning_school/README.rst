@@ -19,7 +19,7 @@ have a job position, and the assignment type of each import source (homeroom tea
 extracurricular, academic and non-academic achievement coaching). Every teaching and assignment line has a correction and a final figure: the calculated hours stay as
 calculated, the correction (which can be negative) adjusts them, and only the final hours feed the
 workload and the printed report. Lines generated from the curriculum or imported from the source
-modules are locked on the figures of the source. All school fields are optional, so
+modules are locked on the figures of the source. The picket hours per week of the workload are the final hours of the picket lines counted per week, which come from the import of the duty roster; the school no longer has a picket hours per day setting. Picket lines counted per day that already exist no longer add weekly hours (they were multiplied by that setting before); they only appear in the assignment hours per day. All school fields are optional, so
 plannings without school data keep working as before.
 
 

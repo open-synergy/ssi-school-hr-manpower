@@ -46,7 +46,6 @@ class ManpowerPlanningWorkload(models.Model):
             "final_hours",
         ],
         "school": [
-            "manpower_picket_weekly_hours_per_day",
             "teacher_mandatory_weekly_hours",
             "co_teaching_hour_factor",
         ],
@@ -115,18 +114,20 @@ class ManpowerPlanningWorkload(models.Model):
     assignment_weekly_hours = fields.Integer(
         string="Assignment Hours per Week",
         readonly=True,
-        help="Hours of the additional assignments counted per week.",
+        help="Final hours of the assignment lines other than picket "
+        "counted per week.",
     )
     assignment_daily_hours = fields.Integer(
         string="Assignment Hours per Day",
         readonly=True,
-        help="Hours of the additional assignments counted per day.",
+        help="Final hours of the assignment lines counted per day. They "
+        "are not part of the total weekly hours.",
     )
     picket_weekly_hours = fields.Integer(
         string="Picket Hours per Week",
         readonly=True,
-        help="Picket hours counted per day, multiplied by the picket "
-        "hours per day of the school of the planning.",
+        help="Final hours of the picket assignment lines counted per "
+        "week, as imported from the duty roster and corrected.",
     )
     co_teaching_hours = fields.Float(
         string="Co-Teaching Hours",
@@ -139,8 +140,8 @@ class ManpowerPlanningWorkload(models.Model):
         string="Total Weekly Hours",
         readonly=True,
         help="Teaching hours plus the co-teaching hours plus the "
-        "additional assignment hours counted per week plus the picket "
-        "hours per week.",
+        "assignment hours counted per week plus the picket hours per "
+        "week.",
     )
     is_teacher = fields.Boolean(
         string="Is Teacher",
@@ -203,9 +204,7 @@ class ManpowerPlanningWorkload(models.Model):
             SUM(w.co_teaching_count) AS co_teaching_count,
             SUM(w.assignment_weekly_hours) AS assignment_weekly_hours,
             SUM(w.assignment_daily_hours) AS assignment_daily_hours,
-            SUM(w.picket_daily_hours) * COALESCE(
-                s.manpower_picket_weekly_hours_per_day, 1
-            ) AS picket_weekly_hours,
+            SUM(w.picket_weekly_hours) AS picket_weekly_hours,
             SUM(w.co_teaching_base_hours)::float * COALESCE(
                 s.co_teaching_hour_factor, 0.5
             ) AS co_teaching_hours,
@@ -245,9 +244,7 @@ class ManpowerPlanningWorkload(models.Model):
                 s.co_teaching_hour_factor, 0.5
             )
             + SUM(w.assignment_weekly_hours)
-            + SUM(w.picket_daily_hours) * COALESCE(
-                s.manpower_picket_weekly_hours_per_day, 1
-            )
+            + SUM(w.picket_weekly_hours)
         )"""
 
     @api.model
@@ -289,7 +286,7 @@ class ManpowerPlanningWorkload(models.Model):
                     AS teaching_line_count,
                 0 AS assignment_weekly_hours,
                 0 AS assignment_daily_hours,
-                0 AS picket_daily_hours
+                0 AS picket_weekly_hours
             FROM manpower_planning_teaching t
             UNION ALL
             SELECT
@@ -301,7 +298,7 @@ class ManpowerPlanningWorkload(models.Model):
                 1 AS teaching_line_count,
                 0 AS assignment_weekly_hours,
                 0 AS assignment_daily_hours,
-                0 AS picket_daily_hours
+                0 AS picket_weekly_hours
             FROM manpower_planning_teaching t
             WHERE t.co_employee_id IS NOT NULL
             UNION ALL
@@ -313,14 +310,15 @@ class ManpowerPlanningWorkload(models.Model):
                 0 AS co_teaching_base_hours,
                 0 AS teaching_line_count,
                 CASE WHEN a.hour_basis = 'week'
+                    AND a.category != 'picket'
                     THEN COALESCE(a.final_hours, 0) ELSE 0
                 END AS assignment_weekly_hours,
                 CASE WHEN a.hour_basis = 'day'
                     THEN COALESCE(a.final_hours, 0) ELSE 0
                 END AS assignment_daily_hours,
-                CASE WHEN a.hour_basis = 'day' AND a.category = 'picket'
+                CASE WHEN a.hour_basis = 'week' AND a.category = 'picket'
                     THEN COALESCE(a.final_hours, 0) ELSE 0
-                END AS picket_daily_hours
+                END AS picket_weekly_hours
             FROM manpower_planning_assignment a
         ) w
         JOIN manpower_planning p ON p.id = w.planning_id
@@ -343,7 +341,6 @@ class ManpowerPlanningWorkload(models.Model):
             p.academic_year_id,
             p.user_id,
             p.state,
-            s.manpower_picket_weekly_hours_per_day,
             s.co_teaching_hour_factor,
             s.teacher_mandatory_weekly_hours
         """

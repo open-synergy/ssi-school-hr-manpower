@@ -9,9 +9,6 @@
     <field name="inherit_id" ref="ssi_school.school_view_form" />
     <field name="arch" type="xml">
         <data>
-            <xpath expr="//field[@name='branch_id']" position="after">
-                <field name="manpower_picket_weekly_hours_per_day" />
-            </xpath>
             <xpath expr="//notebook" position="inside">
                 <page name="manpower_planning" string="Manpower Planning">
                     <group name="manpower_planning_group_1" colspan="4" col="2">
