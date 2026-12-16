@@ -14,6 +14,28 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/school.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save school\n"
+"Database ID: %s\n"
+"Problem: The MPP teacher job position is not a teacher job position\n"
+"Solution: Select a job position of a teacher job family\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/school.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save school\n"
+"Database ID: %s\n"
+"Problem: The assignment type of %s has a wrong category or hour basis\n"
+"Solution: Select a type of the required category counted per week\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_import_teaching_assignment__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__planning_id
@@ -163,6 +185,45 @@ msgstr ""
 #: model:ir.actions.act_window,name:ssi_hr_manpower_planning_school.manpower_planning_assignment_type_action
 #: model:ir.ui.menu,name:ssi_hr_manpower_planning_school.manpower_planning_assignment_type_menu
 msgid "Assignment Types"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_binpres_academic_type_id
+msgid ""
+"Assignment type of the academic achievement coaching. It is used by the "
+"import of the achievement coaching. The category must be academic "
+"achievement coaching and the hours are counted per week."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_extracurricular_type_id
+msgid ""
+"Assignment type of the extracurricular coach. It is used by the import of "
+"the extracurricular. The category must be extracurricular coach and the "
+"hours are counted per week."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_homeroom_type_id
+msgid ""
+"Assignment type of the homeroom teacher. It is used by the import of the "
+"homeroom teachers. The category must be additional duty and the hours are "
+"counted per week."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_binpres_non_academic_type_id
+msgid ""
+"Assignment type of the non-academic achievement coaching. It is used by the "
+"import of the achievement coaching. The category must be non-academic "
+"achievement coaching and the hours are counted per week."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_picket_type_id
+msgid ""
+"Assignment type of the picket duty. It is used by the import of the duty "
+"roster. The category must be picket and the hours are counted per week."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -564,7 +625,16 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__job_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__job_id
 msgid "Job Position"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_teacher_job_id
+msgid ""
+"Job position of the teachers of this school. The teaching lines of a "
+"manpower planning of the school carry it, so the teaching rows of the "
+"summary have a job position."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -635,6 +705,36 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_binpres_academic_type_id
+msgid "MPP Academic Coaching Type"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_extracurricular_type_id
+msgid "MPP Extracurricular Type"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_homeroom_type_id
+msgid "MPP Homeroom Teacher Type"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_binpres_non_academic_type_id
+msgid "MPP Non-Academic Coaching Type"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_picket_type_id
+msgid "MPP Picket Type"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_teacher_job_id
+msgid "MPP Teacher Job Position"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_main_attachment_id
 msgid "Main Attachment"
 msgstr ""
@@ -658,6 +758,7 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_workload_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.school_view_form
 msgid "Manpower Planning"
 msgstr ""
 
@@ -1043,6 +1144,13 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
 #, python-format
 msgid "Teacher"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__job_id
+msgid ""
+"Teacher job position of the school of the manpower planning. It follows the "
+"school setting."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
