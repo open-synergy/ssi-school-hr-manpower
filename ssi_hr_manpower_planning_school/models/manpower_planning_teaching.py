@@ -33,6 +33,15 @@ class ManpowerPlanningTeaching(models.Model):
         compute_sudo=True,
         help="School of the manpower planning, copied from the header.",
     )
+    job_id = fields.Many2one(
+        string="Job Position",
+        comodel_name="hr.job",
+        related="planning_id.school_id.manpower_teacher_job_id",
+        store=True,
+        compute_sudo=True,
+        help="Teacher job position of the school of the manpower "
+        "planning. It follows the school setting.",
+    )
     subject_id = fields.Many2one(
         string="Subject",
         comodel_name="school_subject",

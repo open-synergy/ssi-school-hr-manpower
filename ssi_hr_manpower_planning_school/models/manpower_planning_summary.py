@@ -17,7 +17,7 @@ class ManpowerPlanningSummary(models.Model):
     # view is searched. It is merged with the dependencies of the base.
     _depends = {
         "manpower_planning": ["school_id", "academic_year_id"],
-        "manpower_planning_teaching": ["planning_id", "employee_id"],
+        "manpower_planning_teaching": ["planning_id", "employee_id", "job_id"],
         "manpower_planning_assignment": [
             "planning_id",
             "type_id",
@@ -68,7 +68,7 @@ class ManpowerPlanningSummary(models.Model):
         teaching_query = """
         SELECT
             t.planning_id AS planning_id,
-            NULL::integer AS job_id,
+            t.job_id AS job_id,
             'teaching'::varchar AS category,
             1 AS quantity_needed,
             CASE WHEN t.employee_id IS NULL THEN 0 ELSE 1 END

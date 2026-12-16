@@ -1,0 +1,439 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "MPP Setting Grade Type"
+        code: "/"
+        sequence: 10
+    - step: "Create school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "MPP Setting School"
+        code: "/"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create school without any setting"
+      action: "create"
+      model: "school"
+      save_as: "school_plain"
+      values:
+        name: "MPP Setting Plain School"
+        code: "/"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "MPP Setting Academic Year"
+        code: "/"
+        date_start: "2026-07-01"
+        date_end: "2027-06-30"
+    - step: "Create grade X"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_x"
+      values:
+        name: "MPP Setting Grade X"
+        code: "/"
+        sequence: 10
+        type_id: "REC: grade_type.id"
+    - step: "Create class X-1"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_1"
+      values:
+        name: "MPP Setting X-1"
+        code: "/"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-1 of the plain school"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_plain"
+      values:
+        name: "MPP Setting Plain X-1"
+        code: "/"
+        school_id: "REC: school_plain.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create mathematics taught on grade X"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_math"
+      values:
+        name: "MPP Setting Mathematics"
+        code: "/"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "MPP Setting Department"
+    - step: "Create teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "teacher"
+      values:
+        name: "MPP Setting Teacher"
+    - step: "Create a job position that is not a teacher job"
+      action: "create"
+      model: "hr.job"
+      save_as: "job_staff"
+      values:
+        name: "MPP Setting Staff Job"
+    - step: "Create type type_homeroom"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_homeroom"
+      values:
+        name: "MPP Setting Homeroom"
+        code: "/"
+        category: "additional"
+        hour_basis: "week"
+        default_hours: 2
+    - step: "Create type type_picket"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_picket"
+      values:
+        name: "MPP Setting Picket"
+        code: "/"
+        category: "picket"
+        hour_basis: "week"
+        default_hours: 2
+    - step: "Create type type_extra"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_extra"
+      values:
+        name: "MPP Setting Extracurricular"
+        code: "/"
+        category: "extracurricular"
+        hour_basis: "week"
+        default_hours: 2
+    - step: "Create type type_binpres_a"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_binpres_a"
+      values:
+        name: "MPP Setting Academic Coaching"
+        code: "/"
+        category: "binpres_academic"
+        hour_basis: "week"
+        default_hours: 2
+    - step: "Create type type_binpres_n"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_binpres_n"
+      values:
+        name: "MPP Setting Non Academic Coaching"
+        code: "/"
+        category: "binpres_non_academic"
+        hour_basis: "week"
+        default_hours: 2
+    - step: "Create type type_structural"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_structural"
+      values:
+        name: "MPP Setting Structural"
+        code: "/"
+        category: "structural"
+        hour_basis: "week"
+        default_hours: 2
+    - step: "Create type type_picket_day"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_picket_day"
+      values:
+        name: "MPP Setting Picket Per Day"
+        code: "/"
+        category: "picket"
+        hour_basis: "day"
+        default_hours: 2
+
+scenarios:
+  - name:
+      "School Setting - Teacher job and types are stored and follow the teaching line"
+    steps:
+      - step: "Create job grade category"
+        action: "create"
+        model: "hr.job_grade_category"
+        save_as: "grade_cat"
+        values:
+          name: "MPP Setting Category"
+          code: "MPPSETCAT"
+      - step: "Create job grade A"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade_a"
+        values:
+          name: "MPP Setting Grade A"
+          code: "MPPSETGA"
+          sequence: 10
+          category_id: "REC: grade_cat.id"
+      - step: "Create job grade B"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade_b"
+        values:
+          name: "MPP Setting Grade B"
+          code: "MPPSETGB"
+          sequence: 20
+          category_id: "REC: grade_cat.id"
+      - step: "Create job family grade"
+        action: "create"
+        model: "hr.job_family_grade"
+        save_as: "family_grade"
+        values:
+          name: "MPP Setting Family Grade"
+          code: "MPPSETFG"
+      - step: "Create the teacher job family"
+        action: "create"
+        model: "hr.job_family"
+        save_as: "family"
+        values:
+          name: "MPP Setting Teacher Family"
+          code: "MPPSETF1"
+          min_job_grade_id: "REC: grade_a.id"
+          max_job_grade_id: "REC: grade_b.id"
+      - step: "Create the level of the teacher job family"
+        action: "create"
+        model: "hr.job_family_level"
+        save_as: "level"
+        values:
+          name: "MPP Setting Teacher Level"
+          code: "MPPSETL1"
+          job_family_id: "REC: family.id"
+          job_family_grade_id: "REC: family_grade.id"
+          min_job_grade_id: "REC: grade_a.id"
+          max_job_grade_id: "REC: grade_b.id"
+      - step: "Configure the family as a teacher family of the company"
+        action: "write"
+        target: "company"
+        values:
+          teacher_job_family_ids: "EVAL: [(4, registry['family'].id)]"
+      - step: "Create the first teacher job position"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_teacher"
+        values:
+          name: "MPP Setting Teacher Job"
+          company_id: "REC: company.id"
+          job_family_level_id: "REC: level.id"
+      - step: "Create the second teacher job position"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_teacher_2"
+        values:
+          name: "MPP Setting Teacher Job 2"
+          company_id: "REC: company.id"
+          job_family_level_id: "REC: level.id"
+      - step: "The job positions are teacher jobs"
+        action: "assert"
+        target: "job_teacher"
+        asserts:
+          is_teacher:
+            type: "value"
+            expected: true
+      - step: "Save the teacher job and the five types on the school"
+        action: "write"
+        target: "school"
+        values:
+          manpower_teacher_job_id: "REC: job_teacher.id"
+          manpower_homeroom_type_id: "REC: type_homeroom.id"
+          manpower_picket_type_id: "REC: type_picket.id"
+          manpower_extracurricular_type_id: "REC: type_extra.id"
+          manpower_binpres_academic_type_id: "REC: type_binpres_a.id"
+          manpower_binpres_non_academic_type_id: "REC: type_binpres_n.id"
+      - step: "The settings are stored"
+        action: "assert"
+        target: "school"
+        asserts:
+          manpower_teacher_job_id:
+            type: "m2o"
+            expected: "REC: job_teacher"
+          manpower_homeroom_type_id:
+            type: "m2o"
+            expected: "REC: type_homeroom"
+          manpower_picket_type_id:
+            type: "m2o"
+            expected: "REC: type_picket"
+          manpower_extracurricular_type_id:
+            type: "m2o"
+            expected: "REC: type_extra"
+          manpower_binpres_academic_type_id:
+            type: "m2o"
+            expected: "REC: type_binpres_a"
+          manpower_binpres_non_academic_type_id:
+            type: "m2o"
+            expected: "REC: type_binpres_n"
+      - step: "Create the planning of the school"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create a teaching line"
+        action: "create"
+        model: "manpower_planning_teaching"
+        save_as: "line"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: subject_math.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_ids:
+            - - 6
+              - 0
+              - - "REC: class_1.id"
+          weekly_hours: 4
+          employee_id: "REC: teacher.id"
+      - step: "The teaching line carries the teacher job of the school"
+        action: "assert"
+        target: "line"
+        asserts:
+          job_id:
+            type: "m2o"
+            expected: "REC: job_teacher"
+      - step: "Find the teaching summary row"
+        action: "search"
+        model: "manpower_planning_summary"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["category", "=", "teaching"]
+        save_as: "summary_teaching"
+        expect_count: 1
+      - step: "The summary row has the teacher job"
+        action: "assert"
+        target: "summary_teaching"
+        asserts:
+          job_id:
+            type: "m2o"
+            expected: "REC: job_teacher"
+          quantity_needed:
+            type: "value"
+            expected: 1
+      - step: "Change the teacher job of the school"
+        action: "write"
+        target: "school"
+        values:
+          manpower_teacher_job_id: "REC: job_teacher_2.id"
+      - step: "The teaching line follows the new setting"
+        action: "assert"
+        target: "line"
+        asserts:
+          job_id:
+            type: "m2o"
+            expected: "REC: job_teacher_2"
+      - step: "Find the teaching summary row again"
+        action: "search"
+        model: "manpower_planning_summary"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["category", "=", "teaching"]
+        save_as: "summary_teaching_2"
+        expect_count: 1
+      - step: "The summary row follows the new setting"
+        action: "assert"
+        target: "summary_teaching_2"
+        asserts:
+          job_id:
+            type: "m2o"
+            expected: "REC: job_teacher_2"
+
+  - name: "School Setting - Without setting the teaching line and summary stay empty"
+    steps:
+      - step: "Create the planning of the school without setting"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school_plain.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create a teaching line"
+        action: "create"
+        model: "manpower_planning_teaching"
+        save_as: "line"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: subject_math.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_ids:
+            - - 6
+              - 0
+              - - "REC: class_plain.id"
+          weekly_hours: 4
+          employee_id: "REC: teacher.id"
+      - step: "The teaching line has no job"
+        action: "assert"
+        target: "line"
+        asserts:
+          job_id:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Find the teaching summary row"
+        action: "search"
+        model: "manpower_planning_summary"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["category", "=", "teaching"]
+        save_as: "summary_teaching"
+        expect_count: 1
+      - step: "The summary row has no job"
+        action: "assert"
+        target: "summary_teaching"
+        asserts:
+          job_id:
+            type: "value"
+            operator: "is_falsy"
+
+  - name: "School Setting - A picket type of another category is rejected"
+    steps:
+      - step: "A structural type cannot be the picket type"
+        action: "write"
+        target: "school"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "wrong category or hour basis"
+        values:
+          manpower_picket_type_id: "REC: type_structural.id"
+
+  - name: "School Setting - A picket type counted per day is rejected"
+    steps:
+      - step: "A picket type per day cannot be the picket type"
+        action: "write"
+        target: "school"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "wrong category or hour basis"
+        values:
+          manpower_picket_type_id: "REC: type_picket_day.id"
+
+  - name: "School Setting - A job position that is not a teacher job is rejected"
+    steps:
+      - step: "A staff job cannot be the teacher job"
+        action: "write"
+        target: "school"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not a teacher job position"
+        values:
+          manpower_teacher_job_id: "REC: job_staff.id"
