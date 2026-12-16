@@ -47,7 +47,7 @@
   - **Hours** is the weekly hours of the training sessions of the talent developments of
     the line: the hours of the sessions that fall between **Date Start** and **Date
     End** of the planning, divided by the number of weeks of the period and rounded to a
-    whole number.
+    whole number. Cancelled sessions are not counted; draft and done sessions are.
   - **Number of Classes** is 1.
   - **Talent Development Coaches** shows the coaches the line was imported from (a
     hidden column of the list, shown on the line form).

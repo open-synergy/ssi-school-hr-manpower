@@ -1024,3 +1024,195 @@ scenarios:
         expect_error:
           type: "UserError"
           message_contains: "MPP Non-Academic Coaching Type"
+  - name: "Import Talent Development - A cancelled session does not add hours"
+    steps:
+      - step: "Create the talent development d_x"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_x"
+        values:
+          program_id: "REC: prog_acad.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+      - step: "Add the coach c_x to d_x"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "c_x"
+        values:
+          development_id: "REC: d_x.id"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the participant to d_x"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: d_x.id"
+          student_id: "REC: student_1.id"
+      - step: "Confirm d_x"
+        action: "call"
+        target: "d_x"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve d_x, which opens it"
+        action: "call"
+        target: "d_x"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the session s_draft of d_x"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_draft"
+        values:
+          development_id: "REC: d_x.id"
+          topic: "MPPT s_draft"
+          date: 2026-08-04
+          time_start: 12.0
+          time_end: 16.0
+      - step: "Create the session s_cancel of d_x"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_cancel"
+        values:
+          development_id: "REC: d_x.id"
+          topic: "MPPT s_cancel"
+          date: 2026-08-11
+          time_start: 12.0
+          time_end: 16.0
+      - step: "Create the cancel reason"
+        action: "create"
+        model: "base.cancel_reason"
+        save_as: "cancel_reason"
+        values:
+          name: "MPPT Cancel Reason"
+          code: "EVAL: 'MPPTCR%d' % env['base.cancel_reason'].search_count([])"
+      - step: "Cancel the session s_cancel through the reason wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "s_cancel"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Run the import"
+        action: "call"
+        target: "planning"
+        method: "action_import_talent_development"
+      - step: "Find the line of the first teacher"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "line_x"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+        expect_count: 1
+      - step: "Only the draft session counts: 4 hours over 2 weeks"
+        action: "assert"
+        target: "line_x"
+        asserts:
+          hours:
+            type: "value"
+            expected: 2
+  - name: "Import Talent Development - Draft and done sessions still add hours"
+    steps:
+      - step: "Create the talent development d_x"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_x"
+        values:
+          program_id: "REC: prog_acad.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+      - step: "Add the coach c_x to d_x"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "c_x"
+        values:
+          development_id: "REC: d_x.id"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the participant to d_x"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: d_x.id"
+          student_id: "REC: student_1.id"
+      - step: "Confirm d_x"
+        action: "call"
+        target: "d_x"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve d_x, which opens it"
+        action: "call"
+        target: "d_x"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the session s_draft of d_x"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_draft"
+        values:
+          development_id: "REC: d_x.id"
+          topic: "MPPT s_draft"
+          date: 2026-08-04
+          time_start: 12.0
+          time_end: 16.0
+      - step: "Create the session s_done of d_x"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_done"
+        values:
+          development_id: "REC: d_x.id"
+          topic: "MPPT s_done"
+          date: 2026-08-11
+          time_start: 12.0
+          time_end: 16.0
+      - step: "Finish the session s_done"
+        action: "call"
+        target: "s_done"
+        method: "action_done"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Run the import"
+        action: "call"
+        target: "planning"
+        method: "action_import_talent_development"
+      - step: "Find the line of the first teacher"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "line_x"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+        expect_count: 1
+      - step: "The draft and the done sessions count: 8 hours over 2 weeks"
+        action: "assert"
+        target: "line_x"
+        asserts:
+          hours:
+            type: "value"
+            expected: 4
