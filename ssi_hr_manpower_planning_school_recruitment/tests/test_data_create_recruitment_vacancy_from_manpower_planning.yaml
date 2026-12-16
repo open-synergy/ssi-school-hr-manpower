@@ -380,3 +380,247 @@ scenarios:
           teaching_id: "REC: teaching_math.id"
           quantity: 1
           expected_join_date: 2026-03-01
+
+  - name:
+      "School Recruitment - Wizard defaults to the teacher job of the school and
+      proposes the final weekly hours"
+    steps:
+      - step: "Create job grade category"
+        action: "create"
+        model: "hr.job_grade_category"
+        save_as: "grade_cat"
+        values:
+          name: "MPPSR Default Category"
+          code: "MPPSRDCAT"
+      - step: "Create job grade A"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade_a"
+        values:
+          name: "MPPSR Default Grade A"
+          code: "MPPSRDGA"
+          sequence: 10
+          category_id: "REC: grade_cat.id"
+      - step: "Create job grade B"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade_b"
+        values:
+          name: "MPPSR Default Grade B"
+          code: "MPPSRDGB"
+          sequence: 20
+          category_id: "REC: grade_cat.id"
+      - step: "Create job family grade"
+        action: "create"
+        model: "hr.job_family_grade"
+        save_as: "family_grade"
+        values:
+          name: "MPPSR Default Family Grade"
+          code: "MPPSRDFG"
+      - step: "Create the teacher job family"
+        action: "create"
+        model: "hr.job_family"
+        save_as: "family"
+        values:
+          name: "MPPSR Default Teacher Family"
+          code: "MPPSRDF1"
+          min_job_grade_id: "REC: grade_a.id"
+          max_job_grade_id: "REC: grade_b.id"
+      - step: "Create the level of the teacher job family"
+        action: "create"
+        model: "hr.job_family_level"
+        save_as: "level"
+        values:
+          name: "MPPSR Default Teacher Level"
+          code: "MPPSRDL1"
+          job_family_id: "REC: family.id"
+          job_family_grade_id: "REC: family_grade.id"
+          min_job_grade_id: "REC: grade_a.id"
+          max_job_grade_id: "REC: grade_b.id"
+      - step: "Configure the family as a teacher family of the company"
+        action: "write"
+        target: "company"
+        values:
+          teacher_job_family_ids: "EVAL: [(4, registry['family'].id)]"
+      - step: "Create the teacher job position"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_teacher"
+        values:
+          name: "MPPSR Default Teacher Job"
+          company_id: "REC: company.id"
+          job_family_level_id: "REC: level.id"
+
+      - step: "Create a school with the teacher job position"
+        action: "create"
+        model: "school"
+        save_as: "school_job"
+        values:
+          name: "MPPSR School With Job"
+          code: "/"
+          grade_type_id: "REC: grade_type.id"
+          manpower_teacher_job_id: "REC: job_teacher.id"
+      - step: "Create the class of the school"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_job"
+        values:
+          name: "MPPSR X-J"
+          code: "/"
+          school_id: "REC: school_job.id"
+          grade_id: "REC: grade_x.id"
+
+      - step: "Create planning of the school"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: dept.id"
+          school_id: "REC: school_job.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+
+      - step: "Create the vacant teaching line, total 8 and correction -2"
+        action: "create"
+        model: "manpower_planning_teaching"
+        save_as: "teaching_math"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: subject_math.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_ids:
+            - - 6
+              - 0
+              - - "REC: class_job.id"
+          weekly_hours: 8
+          correction_weekly_hours: -2
+
+      - step: "Confirm planning"
+        action: "call"
+        target: "planning"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve planning"
+        action: "call"
+        target: "planning"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Wizard opens with the teacher job of the school and the final hours"
+        action: "form"
+        model: "create_recruitment_vacancy_from_manpower_planning"
+        as_user: "base.user_admin"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - assert:
+              teaching_job_id:
+                type: "m2o"
+                expected: "REC: job_teacher"
+              line_ids:
+                type: "o2m"
+                check: "count"
+                expected_count: 1
+          - set:
+              date_start: 2026-01-01
+          - edit:
+              field: "line_ids"
+              index: 0
+              values:
+                expected_join_date: 2026-06-01
+
+      - step: "Confirm the wizard"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+
+      - step: "Find the vacancy of the teaching line"
+        action: "search"
+        model: "recruitment_vacancy"
+        domain:
+          - ["manpower_planning_teaching_id", "=", "REC: teaching_math.id"]
+        save_as: "vacancy_math"
+        expect_count: 1
+
+      - step: "Vacancy has the school teacher job and the final weekly hours"
+        action: "assert"
+        target: "vacancy_math"
+        asserts:
+          job_id:
+            type: "m2o"
+            expected: "REC: job_teacher"
+          weekly_hours:
+            type: "value"
+            expected: 6
+
+  - name:
+      "School Recruitment - A school without teacher job leaves the teacher job position
+      of the wizard empty"
+    steps:
+      - step: "Create planning of the school without teacher job"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: dept.id"
+          school_id: "REC: school.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+
+      - step: "Create the vacant teaching line of mathematics"
+        action: "create"
+        model: "manpower_planning_teaching"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: subject_math.id"
+          grade_id: "REC: grade_x.id"
+          weekly_hours: 3
+
+      - step: "Confirm planning"
+        action: "call"
+        target: "planning"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve planning"
+        action: "call"
+        target: "planning"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Wizard opens with an empty teacher job position"
+        action: "form"
+        model: "create_recruitment_vacancy_from_manpower_planning"
+        as_user: "base.user_admin"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        ops:
+          - assert:
+              teaching_job_id:
+                type: "value"
+                operator: "is_falsy"
+              line_ids:
+                type: "o2m"
+                check: "count"
+                expected_count: 1

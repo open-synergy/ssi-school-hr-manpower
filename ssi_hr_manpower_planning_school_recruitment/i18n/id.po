@@ -48,11 +48,13 @@ msgstr "Jabatan"
 #. module: ssi_hr_manpower_planning_school_recruitment
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school_recruitment.field_create_recruitment_vacancy_from_manpower_planning__teaching_job_id
 msgid ""
-"Job position of the vacancies requested for the teaching lines. It is copied "
-"to every teaching line of the wizard."
+"Job position of the vacancies requested for the teaching lines. It is "
+"proposed from the teacher job position of the school of the planning and is "
+"copied to every teaching line of the wizard."
 msgstr ""
-"Jabatan lowongan yang diminta untuk baris pengajaran. Disalin ke setiap "
-"baris pengajaran pada wizard."
+"Jabatan lowongan yang diminta untuk baris pengajaran. Diusulkan dari jabatan "
+"guru sekolah pada perencanaan dan disalin ke setiap baris pengajaran pada "
+"wizard."
 
 #. module: ssi_hr_manpower_planning_school_recruitment
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school_recruitment.field_create_recruitment_vacancy_from_manpower_planning_line__job_id
