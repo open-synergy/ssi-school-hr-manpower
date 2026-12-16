@@ -17,6 +17,25 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: ssi_hr_manpower_planning_school_duty_roster
+#: code:addons/ssi_hr_manpower_planning_school_duty_roster/models/manpower_planning_assignment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update an additional assignment plan line\n"
+"Database ID: %s\n"
+"Problem: A picket line is not linked to a duty roster line\n"
+"Solution: Use the Import Duty Roster button of the manpower planning to\n"
+"add the picket lines, and do not select a picket assignment type by hand\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau mengubah baris rencana penugasan tambahan\n"
+"ID Basis Data: %s\n"
+"Masalah: Baris piket tidak terhubung ke baris penugasan piket\n"
+"Solusi: Gunakan tombol Impor Penugasan Piket pada perencanaan tenaga kerja "
+"untuk menambah baris piket, dan jangan memilih jenis penugasan piket secara "
+"manual\n"
+
+#. module: ssi_hr_manpower_planning_school_duty_roster
 #: code:addons/ssi_hr_manpower_planning_school_duty_roster/models/manpower_planning.py:0
 #, python-format
 msgid ""
@@ -36,25 +55,6 @@ msgstr ""
 "piket\n"
 "Solusi: Pilih sekolah dan tahun ajaran pada perencanaan tenaga kerja "
 "berstatus draf, dan atur Jenis Piket MPP pada sekolah sebelum impor\n"
-
-#. module: ssi_hr_manpower_planning_school_duty_roster
-#: code:addons/ssi_hr_manpower_planning_school_duty_roster/models/manpower_planning_assignment.py:0
-#, python-format
-msgid ""
-"\n"
-"Context: Create or update an additional assignment plan line\n"
-"Database ID: %s\n"
-"Problem: A picket line is not linked to a duty roster line\n"
-"Solution: Use the Import Duty Roster button of the manpower planning to\n"
-"add the picket lines, and do not select a picket assignment type by hand\n"
-msgstr ""
-"\n"
-"Konteks: Membuat atau mengubah baris rencana penugasan tambahan\n"
-"ID Basis Data: %s\n"
-"Masalah: Baris piket tidak terhubung ke baris penugasan piket\n"
-"Solusi: Gunakan tombol Impor Penugasan Piket pada perencanaan tenaga kerja "
-"untuk menambah baris piket, dan jangan memilih jenis penugasan piket secara "
-"manual\n"
 
 #. module: ssi_hr_manpower_planning_school_duty_roster
 #: model:ir.model,name:ssi_hr_manpower_planning_school_duty_roster.model_manpower_planning_assignment
