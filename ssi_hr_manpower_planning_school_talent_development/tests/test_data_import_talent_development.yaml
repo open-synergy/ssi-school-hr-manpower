@@ -1,0 +1,1026 @@
+# T-01: the `setup:` block replays before every scenario inside one
+# transaction that is not rolled back, so every unique code is generated per
+# replay and aliases never carry over between the scenarios.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "MPPT Grade Type"
+        code: "EVAL: 'MPPTGT%d' % env['school_grade_type'].search_count([])"
+        sequence: 10
+    - step: "Create the school of the planning"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "MPPT School"
+        code: "EVAL: 'MPPTSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create another school that only has the academic coaching type"
+      action: "create"
+      model: "school"
+      save_as: "school_partial"
+      values:
+        name: "MPPT Partial School"
+        code: "EVAL: 'MPPTSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year of the planning"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "MPPT Year"
+        code: "EVAL: 'MPPTAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create another academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year_other"
+      values:
+        name: "MPPT Other Year"
+        code: "EVAL: 'MPPTAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2027-07-01
+        date_end: 2028-06-30
+    - step: "Create the first term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_1"
+      values:
+        name: "MPPT Term 1"
+        code: "EVAL: 'MPPTTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: year.id"
+    - step: "Create the second term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_2"
+      values:
+        name: "MPPT Term 2"
+        code: "EVAL: 'MPPTTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-01-01
+        date_end: 2027-06-30
+        year_id: "REC: year.id"
+    - step: "Create the term of the other year"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_other"
+      values:
+        name: "MPPT Other Term"
+        code: "EVAL: 'MPPTTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-07-01
+        date_end: 2027-12-31
+        year_id: "REC: year_other.id"
+    - step: "Create the home address of the first teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_1"
+      values:
+        name: "MPPT Teacher Home 1"
+    - step: "Create the employee of the first teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "MPPT Teacher Employee 1"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_1.id"
+    - step: "Create the first teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "MPPT Teacher 1"
+        code: "EVAL: 'MPPTTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+    - step: "Create the home address of the second teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_2"
+      values:
+        name: "MPPT Teacher Home 2"
+    - step: "Create the employee of the second teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "MPPT Teacher Employee 2"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_2.id"
+    - step: "Create the second teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_2"
+      values:
+        name: "MPPT Teacher 2"
+        code: "EVAL: 'MPPTTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_2.id"
+    - step: "Create the external coach"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_ext"
+      values:
+        name: "MPPT External Coach"
+    - step: "Create the contact of the student"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_1"
+      values:
+        name: "MPPT Student Contact"
+    - step: "Create the student of the participants"
+      action: "create"
+      model: "school_student"
+      save_as: "student_1"
+      values:
+        name: "MPPT Student"
+        code: "EVAL: 'MPPTST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_1.id"
+        school_id: "REC: school.id"
+    - step: "Create the academic coaching assignment type"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_acad"
+      values:
+        name: "MPPT Academic Coaching Type"
+        code: "/"
+        category: "binpres_academic"
+        hour_basis: "week"
+        default_hours: 1
+    - step: "Create the non-academic coaching assignment type"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_non"
+      values:
+        name: "MPPT Non-Academic Coaching Type"
+        code: "/"
+        category: "binpres_non_academic"
+        hour_basis: "week"
+        default_hours: 1
+    - step: "Save both coaching types on the school"
+      action: "write"
+      target: "school"
+      values:
+        manpower_binpres_academic_type_id: "REC: type_acad.id"
+        manpower_binpres_non_academic_type_id: "REC: type_non.id"
+    - step: "Save only the academic coaching type on the other school"
+      action: "write"
+      target: "school_partial"
+      values:
+        manpower_binpres_academic_type_id: "REC: type_acad.id"
+    - step: "Create the academic talent program of the school"
+      action: "create"
+      model: "school_talent_program"
+      save_as: "prog_acad"
+      values:
+        name: "MPPT Mathematics Olympiad"
+        code: "EVAL: 'MPPTPR%d' % env['school_talent_program'].search_count([])"
+        school_id: "REC: school.id"
+        talent_type: "academic"
+        field_area: "Mathematics olympiad"
+    - step: "Create the non-academic talent program of the school"
+      action: "create"
+      model: "school_talent_program"
+      save_as: "prog_non"
+      values:
+        name: "MPPT Badminton"
+        code: "EVAL: 'MPPTPR%d' % env['school_talent_program'].search_count([])"
+        school_id: "REC: school.id"
+        talent_type: "non_academic"
+        field_area: "Badminton"
+    - step: "Create the non-academic talent program of the other school"
+      action: "create"
+      model: "school_talent_program"
+      save_as: "prog_partial"
+      values:
+        name: "MPPT Other Badminton"
+        code: "EVAL: 'MPPTPR%d' % env['school_talent_program'].search_count([])"
+        school_id: "REC: school_partial.id"
+        talent_type: "non_academic"
+        field_area: "Badminton"
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "MPPT Department"
+    - step: "Create the planning of 14 days, that is 2 weeks"
+      action: "create"
+      model: "manpower_planning"
+      save_as: "planning"
+      values:
+        department_id: "REC: department.id"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        date_start: 2026-08-03
+        date_end: 2026-08-16
+
+scenarios:
+  - name:
+      "Import Talent Development - Academic coach lines with the hours of the sessions"
+    steps:
+      - step: "Create the talent development d_1"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_1"
+        values:
+          program_id: "REC: prog_acad.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+      - step: "Add the coach c_1 to d_1"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "c_1"
+        values:
+          development_id: "REC: d_1.id"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the coach c_2 to d_1"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "c_2"
+        values:
+          development_id: "REC: d_1.id"
+          teacher_id: "REC: teacher_2.id"
+      - step: "Add the coach c_ext to d_1"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "c_ext"
+        values:
+          development_id: "REC: d_1.id"
+          coach_partner_id: "REC: partner_ext.id"
+      - step: "Add the participant to d_1"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: d_1.id"
+          student_id: "REC: student_1.id"
+      - step: "Confirm d_1"
+        action: "call"
+        target: "d_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve d_1, which opens it"
+        action: "call"
+        target: "d_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the session s_1 of d_1"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_1"
+        values:
+          development_id: "REC: d_1.id"
+          topic: "MPPT s_1"
+          date: 2026-08-04
+          time_start: 13.0
+          time_end: 16.0
+      - step: "Create the session s_2 of d_1"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_2"
+        values:
+          development_id: "REC: d_1.id"
+          topic: "MPPT s_2"
+          date: 2026-08-11
+          time_start: 13.0
+          time_end: 16.0
+      - step: "Create the session s_outside of d_1"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_outside"
+        values:
+          development_id: "REC: d_1.id"
+          topic: "MPPT s_outside"
+          date: 2026-09-01
+          time_start: 13.0
+          time_end: 16.0
+      - step: "Create the session s_noend of d_1"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_noend"
+        values:
+          development_id: "REC: d_1.id"
+          topic: "MPPT s_noend"
+          date: 2026-08-05
+          time_start: 8.0
+      - step: "Create the talent development d_draft"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_draft"
+        values:
+          program_id: "REC: prog_acad.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+      - step: "Add the coach c_draft to d_draft"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "c_draft"
+        values:
+          development_id: "REC: d_draft.id"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the participant to d_draft"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: d_draft.id"
+          student_id: "REC: student_1.id"
+      - step: "Create the talent development d_other_year"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_other_year"
+        values:
+          program_id: "REC: prog_acad.id"
+          academic_year_id: "REC: year_other.id"
+          academic_term_id: "REC: term_other.id"
+          date_start: 2027-07-01
+          date_end: 2027-12-31
+      - step: "Add the coach c_oy to d_other_year"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "c_oy"
+        values:
+          development_id: "REC: d_other_year.id"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the participant to d_other_year"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: d_other_year.id"
+          student_id: "REC: student_1.id"
+      - step: "Confirm d_other_year"
+        action: "call"
+        target: "d_other_year"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve d_other_year, which opens it"
+        action: "call"
+        target: "d_other_year"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the talent development d_done"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_done"
+        values:
+          program_id: "REC: prog_acad.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          state: "done"
+      - step: "Create the talent development d_school_other"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_school_other"
+        values:
+          program_id: "REC: prog_partial.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          state: "open"
+      - step: "Run the import"
+        action: "call"
+        target: "planning"
+        method: "action_import_talent_development"
+      - step: "Find lines"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "lines"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        expect_count: 2
+      - step: "Find line_1"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "line_1"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+        expect_count: 1
+      - step: "The line of the first teacher is a locked academic coaching line"
+        action: "assert"
+        target: "line_1"
+        asserts:
+          type_id:
+            type: "m2o"
+            expected: "REC: type_acad"
+          category:
+            type: "value"
+            expected: "binpres_academic"
+          position:
+            type: "value"
+            expected: "coach"
+          hours:
+            type: "value"
+            expected: 3
+          final_hours:
+            type: "value"
+            expected: 3
+          class_count:
+            type: "value"
+            expected: 1
+          is_imported:
+            type: "value"
+            expected: true
+          is_vacant:
+            type: "value"
+            expected: false
+          talent_development_coach_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: c_1"
+      - step: "Find line_2"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "line_2"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_2.id"]
+        expect_count: 1
+      - step: "The line of the second teacher has the same sessions"
+        action: "assert"
+        target: "line_2"
+        asserts:
+          hours:
+            type: "value"
+            expected: 3
+          talent_development_coach_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: c_2"
+  - name:
+      "Import Talent Development - Non-academic program, vacant document and external
+      coach"
+    steps:
+      - step: "Create the talent development d_non"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_non"
+        values:
+          program_id: "REC: prog_non.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+      - step: "Add the coach c_non to d_non"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "c_non"
+        values:
+          development_id: "REC: d_non.id"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the participant to d_non"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: d_non.id"
+          student_id: "REC: student_1.id"
+      - step: "Confirm d_non"
+        action: "call"
+        target: "d_non"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve d_non, which opens it"
+        action: "call"
+        target: "d_non"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the session s_non of d_non"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_non"
+        values:
+          development_id: "REC: d_non.id"
+          topic: "MPPT s_non"
+          date: 2026-08-04
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the talent development d_vacant"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_vacant"
+        values:
+          program_id: "REC: prog_non.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          state: "open"
+      - step: "Create the session s_vacant of d_vacant"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_vacant"
+        values:
+          development_id: "REC: d_vacant.id"
+          topic: "MPPT s_vacant"
+          date: 2026-08-05
+          time_start: 14.0
+          time_end: 18.0
+      - step: "Create the talent development d_external"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_external"
+        values:
+          program_id: "REC: prog_acad.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+      - step: "Add the coach c_external to d_external"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "c_external"
+        values:
+          development_id: "REC: d_external.id"
+          coach_partner_id: "REC: partner_ext.id"
+      - step: "Add the participant to d_external"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: d_external.id"
+          student_id: "REC: student_1.id"
+      - step: "Confirm d_external"
+        action: "call"
+        target: "d_external"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve d_external, which opens it"
+        action: "call"
+        target: "d_external"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Run the import"
+        action: "call"
+        target: "planning"
+        method: "action_import_talent_development"
+      - step: "Find lines"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "lines"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        expect_count: 2
+      - step: "Find line_non"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "line_non"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+        expect_count: 1
+      - step: "The coach line has the non-academic coaching type"
+        action: "assert"
+        target: "line_non"
+        asserts:
+          type_id:
+            type: "m2o"
+            expected: "REC: type_non"
+          category:
+            type: "value"
+            expected: "binpres_non_academic"
+          hours:
+            type: "value"
+            expected: 1
+          talent_development_coach_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: c_non"
+      - step: "Find line_vacant"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "line_vacant"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["is_vacant", "=", True]
+        expect_count: 1
+      - step: "The document without coach gives a vacant locked line"
+        action: "assert"
+        target: "line_vacant"
+        asserts:
+          type_id:
+            type: "m2o"
+            expected: "REC: type_non"
+          position:
+            type: "value"
+            expected: "coach"
+          hours:
+            type: "value"
+            expected: 2
+          class_count:
+            type: "value"
+            expected: 1
+          is_imported:
+            type: "value"
+            expected: true
+          talent_development_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: d_vacant"
+  - name:
+      "Import Talent Development - Importing again adds nothing and a document of the
+      same key joins the line"
+    steps:
+      - step: "Create the talent development d_a"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_a"
+        values:
+          program_id: "REC: prog_acad.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+      - step: "Add the coach c_a to d_a"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "c_a"
+        values:
+          development_id: "REC: d_a.id"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the participant to d_a"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: d_a.id"
+          student_id: "REC: student_1.id"
+      - step: "Confirm d_a"
+        action: "call"
+        target: "d_a"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve d_a, which opens it"
+        action: "call"
+        target: "d_a"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the session s_a1 of d_a"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_a1"
+        values:
+          development_id: "REC: d_a.id"
+          topic: "MPPT s_a1"
+          date: 2026-08-04
+          time_start: 13.0
+          time_end: 16.0
+      - step: "Create the session s_a2 of d_a"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_a2"
+        values:
+          development_id: "REC: d_a.id"
+          topic: "MPPT s_a2"
+          date: 2026-08-11
+          time_start: 13.0
+          time_end: 16.0
+      - step: "Create the talent development d_v1"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_v1"
+        values:
+          program_id: "REC: prog_non.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          state: "open"
+      - step: "Create the session s_v1 of d_v1"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_v1"
+        values:
+          development_id: "REC: d_v1.id"
+          topic: "MPPT s_v1"
+          date: 2026-08-05
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Run the import"
+        action: "call"
+        target: "planning"
+        method: "action_import_talent_development"
+      - step: "Find lines_1"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "lines_1"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        expect_count: 2
+      - step: "Find line_a"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "line_a"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+        expect_count: 1
+      - step: "The first import gives the hours of the first document"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          hours:
+            type: "value"
+            expected: 3
+          talent_development_coach_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: c_a"
+      - step: "Enter a correction on the line"
+        action: "write"
+        target: "line_a"
+        values:
+          correction_hours: 1
+      - step: "Run the import again"
+        action: "call"
+        target: "planning"
+        method: "action_import_talent_development"
+      - step: "Importing again adds no line"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "lines_2"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        expect_count: 2
+      - step: "Find line_a_2"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "line_a_2"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+        expect_count: 1
+      - step: "Importing again changes nothing on the line"
+        action: "assert"
+        target: "line_a_2"
+        asserts:
+          hours:
+            type: "value"
+            expected: 3
+          correction_hours:
+            type: "value"
+            expected: 1
+          talent_development_coach_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: c_a"
+      - step: "Create the talent development d_b"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_b"
+        values:
+          program_id: "REC: prog_acad.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_2.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+      - step: "Add the coach c_b to d_b"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "c_b"
+        values:
+          development_id: "REC: d_b.id"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the participant to d_b"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: d_b.id"
+          student_id: "REC: student_1.id"
+      - step: "Confirm d_b"
+        action: "call"
+        target: "d_b"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve d_b, which opens it"
+        action: "call"
+        target: "d_b"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the session s_b1 of d_b"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_b1"
+        values:
+          development_id: "REC: d_b.id"
+          topic: "MPPT s_b1"
+          date: 2026-08-12
+          time_start: 13.0
+          time_end: 15.0
+      - step: "Create the talent development d_v2"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_v2"
+        values:
+          program_id: "REC: prog_non.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          state: "open"
+      - step: "Create the session s_v2 of d_v2"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_v2"
+        values:
+          development_id: "REC: d_v2.id"
+          topic: "MPPT s_v2"
+          date: 2026-08-12
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Run the import for the documents of the second term"
+        action: "call"
+        target: "planning"
+        method: "action_import_talent_development"
+      - step: "The documents of the same key add no line"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "lines_3"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        expect_count: 2
+      - step: "Find line_a_3"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "line_a_3"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+        expect_count: 1
+      - step: "The second document joins the line and the hours are calculated again"
+        action: "assert"
+        target: "line_a_3"
+        asserts:
+          talent_development_coach_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: c_a"
+              - "REC: c_b"
+          hours:
+            type: "value"
+            expected: 4
+          correction_hours:
+            type: "value"
+            expected: 1
+          final_hours:
+            type: "value"
+            expected: 5
+          class_count:
+            type: "value"
+            expected: 1
+      - step: "Find line_v_3"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "line_v_3"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["is_vacant", "=", True]
+        expect_count: 1
+      - step: "The vacant document joins the vacant line"
+        action: "assert"
+        target: "line_v_3"
+        asserts:
+          talent_development_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: d_v1"
+              - "REC: d_v2"
+          hours:
+            type: "value"
+            expected: 2
+  - name: "Import Talent Development - A planning that is not draft is rejected"
+    steps:
+      - step: "Create a job"
+        action: "create"
+        model: "hr.job"
+        save_as: "job"
+        values:
+          name: "MPPT Job"
+      - step: "Create a school planning with a formation only"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_formation"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-16
+          formation_ids:
+            - - 0
+              - 0
+              - job_id: "REC: job.id"
+                quantity: 1
+      - step: "Confirm the planning"
+        action: "call"
+        target: "planning_formation"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "The import of the confirmed planning is rejected"
+        action: "call"
+        target: "planning_formation"
+        method: "action_import_talent_development"
+        expect_error:
+          type: "UserError"
+          message_contains: "Context: Import talent development coaches"
+  - name:
+      "Import Talent Development - A school without the assignment type of the talent
+      type is rejected"
+    steps:
+      - step: "Create the talent development d_partial"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_partial"
+        values:
+          program_id: "REC: prog_partial.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-07-01
+          date_end: 2026-12-31
+          state: "open"
+      - step: "Create a planning of the school without the non-academic type"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_partial"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school_partial.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-16
+      - step: "The import is rejected and names the empty setting"
+        action: "call"
+        target: "planning_partial"
+        method: "action_import_talent_development"
+        expect_error:
+          type: "UserError"
+          message_contains: "MPP Non-Academic Coaching Type"
