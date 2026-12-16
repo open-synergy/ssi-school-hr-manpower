@@ -279,12 +279,15 @@ before the import
 
         :param offerings: the ``school_extracurricular_offering``
             records of one line
-        :return: the largest number of active groups of one offering
+        :return: the largest number of active groups of one offering,
+            where an offering without an active group counts as one
+            class; 0 when there is no offering
         """
         self.ensure_one()
         result = 0
         for offering in offerings:
-            result = max(result, len(offering.group_ids.filtered("active")))
+            group_count = len(offering.group_ids.filtered("active"))
+            result = max(result, group_count, 1)
         return result
 
     def _update_extracurricular_assignment(self, line, group):
