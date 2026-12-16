@@ -18,14 +18,15 @@
 - The report shows the following parts before the contract review lines; a part with no
   line is not printed, and its title is not printed either:
   - **Teaching**: subject, grade, classes, weekly hours per class, total classes, total
-    weekly hours, teacher and co-teacher of each line. A line without a teacher shows
-    **Vacant**.
-  - **Additional Assignments**: assignment type, category, hour basis, employee, hours
-    and number of classes of each line. A line without an employee shows **Vacant**.
-  - **Workload**: per employee, the teaching hours, co-teaching hours, assignment hours
-    per week, picket hours per week, total weekly hours, mandatory weekly hours and the
-    lacking and excess weekly hours. The row of the lines without an employee shows
-    **Vacant**.
+    weekly hours, correction hours, final weekly hours, teacher and co-teacher of each
+    line. A line without a teacher shows **Vacant**.
+  - **Additional Assignments**: assignment type, category, hour basis, employee, hours,
+    correction hours, final hours and number of classes of each line. A line without an
+    employee shows **Vacant**.
+  - **Workload**: per employee, calculated from the final hours of the lines above, the
+    teaching hours, co-teaching hours, assignment hours per week, picket hours per week,
+    total weekly hours, mandatory weekly hours and the lacking and excess weekly hours.
+    The row of the lines without an employee shows **Vacant**.
 - The **Manpower Planning Summary XLSX** workbook has the same **Teaching**,
   **Additional Assignments** and **Workload** parts on the worksheet of the planning,
   before the contract review. It also has a **School Recap** worksheet that sums the

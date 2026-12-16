@@ -309,3 +309,78 @@ scenarios:
               - 0
               - - "REC: class_2.id"
           weekly_hours: 4
+
+  - name: "Teaching - Correction hours give the final weekly hours"
+    steps:
+      - step: "Create a line of two classes with a correction of minus 2"
+        action: "create"
+        model: "manpower_planning_teaching"
+        save_as: "line"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: subject_math.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_ids:
+            - - 6
+              - 0
+              - - "REC: class_1.id"
+                - "REC: class_2.id"
+          weekly_hours: 4
+          correction_weekly_hours: -2
+          employee_id: "REC: teacher_a.id"
+      - step: "The total stays 8 and the final weekly hours are 6"
+        action: "assert"
+        target: "line"
+        asserts:
+          total_weekly_hours:
+            type: "value"
+            expected: 8
+          correction_weekly_hours:
+            type: "value"
+            expected: -2
+          final_weekly_hours:
+            type: "value"
+            expected: 6
+      - step: "Without correction the final equals the total"
+        action: "create"
+        model: "manpower_planning_teaching"
+        save_as: "line_plain"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: subject_math.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_ids:
+            - - 6
+              - 0
+              - - "REC: class_3.id"
+          weekly_hours: 4
+      - step: "The final weekly hours of the plain line are 4"
+        action: "assert"
+        target: "line_plain"
+        asserts:
+          correction_weekly_hours:
+            type: "value"
+            expected: 0
+          final_weekly_hours:
+            type: "value"
+            expected: 4
+
+  - name: "Teaching - A correction that makes the final negative is rejected"
+    steps:
+      - step: "Minus 9 on a total of 8 hours is refused"
+        action: "create"
+        model: "manpower_planning_teaching"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "final weekly hours are lower than zero"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: subject_math.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_ids:
+            - - 6
+              - 0
+              - - "REC: class_1.id"
+                - "REC: class_2.id"
+          weekly_hours: 4
+          correction_weekly_hours: -9

@@ -164,6 +164,16 @@ msgid "Checked automatically when no teacher is selected."
 msgstr "Dicentang otomatis bila tidak ada guru yang dipilih."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__is_imported
+msgid ""
+"Checked when the line was created by an import. An imported line is "
+"locked on the employee and the hours; use the correction hours to adjust "
+"the figure."
+msgstr ""
+"Dicentang bila baris dibuat oleh impor. Baris hasil impor terkunci pada "
+"pegawai dan jam; gunakan jam koreksi untuk menyesuaikan angkanya."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__grade_class_ids
 msgid "Classes"
 msgstr "Kelas"
@@ -209,6 +219,33 @@ msgid "Company of the manpower planning."
 msgstr "Perusahaan pemilik perencanaan tenaga kerja."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__correction_hours
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__correction_weekly_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.report_ssi_hr_manpower_planning_manpower_planning_summary_templates
+msgid "Correction Hours"
+msgstr "Jam Koreksi"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__correction_hours
+msgid ""
+"Correction of the Hours. It can be negative. The Hours stay as "
+"calculated; only the Final Hours include the correction."
+msgstr ""
+"Koreksi atas Jam. Dapat bernilai negatif. Jam tetap sesuai hasil hitung; "
+"hanya Jam Final yang memuat koreksi."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__correction_weekly_hours
+msgid ""
+"Correction of the Total Weekly Hours. It can be negative. The Total "
+"Weekly Hours stay as calculated; only the Final Weekly Hours include the "
+"correction."
+msgstr ""
+"Koreksi atas Total Jam per Minggu. Dapat bernilai negatif. Total Jam per "
+"Minggu tetap sesuai hasil hitung; hanya Jam per Minggu Final yang memuat "
+"koreksi."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__create_uid
@@ -229,6 +266,11 @@ msgstr "Dibuat pada"
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_curriculum_view_form
 msgid "Curriculum"
 msgstr "Kurikulum"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__curriculum_line_id
+msgid "Curriculum Line"
+msgstr "Baris Kurikulum"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__curriculum_id
@@ -314,6 +356,16 @@ msgstr "Pegawai yang mengajar. Kosongkan bila baris ini lowong."
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_assignment_type__category__extracurricular
 msgid "Extracurricular Coach"
 msgstr "Pelatih Ekstrakurikuler"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__final_hours
+msgid "Final Hours"
+msgstr "Jam Final"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__final_weekly_hours
+msgid "Final Weekly Hours"
+msgstr "Jam per Minggu Final"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__date_start
@@ -414,6 +466,15 @@ msgstr ""
 "dengan jam bawaan jenisnya dan dapat diubah."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__final_hours
+msgid ""
+"Hours plus the correction hours. Only this figure is used by the workload "
+"and the printed report."
+msgstr ""
+"Jam ditambah jam koreksi. Hanya angka ini yang dipakai oleh beban kerja "
+"dan laporan cetak."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__id
@@ -448,6 +509,11 @@ msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__is_imported
+msgid "Imported"
+msgstr "Diimpor"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_is_follower
@@ -510,6 +576,29 @@ msgstr "Hari terakhir penugasan. Opsional."
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__weekly_hours
 msgid "Lesson hours per week taught in each class. It must be at least 1."
 msgstr "Jam pelajaran per minggu yang diajarkan di setiap kelas. Minimal 1."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__curriculum_line_id
+msgid ""
+"Line of the school curriculum this plan line was generated from. A "
+"generated line is locked on the subject, the grade, the classes and the "
+"hours; use the correction hours to adjust the figure."
+msgstr ""
+"Baris kurikulum sekolah tempat baris rencana ini dibuat. Baris hasil "
+"pembuatan terkunci pada mata pelajaran, tingkat, kelas, dan jam; gunakan "
+"jam koreksi untuk menyesuaikan angkanya."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__teaching_assignment_line_ids
+msgid ""
+"Lines of the school teaching assignment this plan line was imported from. "
+"A line with imported lines is locked on the teacher, the subject, the "
+"grade, the classes and the hours; use the correction hours to adjust the "
+"figure."
+msgstr ""
+"Baris penugasan mengajar sekolah tempat baris rencana ini diimpor. Baris "
+"yang memiliki baris impor terkunci pada guru, mata pelajaran, tingkat, "
+"kelas, dan jam; gunakan jam koreksi untuk menyesuaikan angkanya."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_main_attachment_id
@@ -893,6 +982,15 @@ msgid "Total Weekly Hours"
 msgstr "Total Jam per Minggu"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__final_weekly_hours
+msgid ""
+"Total weekly hours plus the correction hours. Only this figure is used by "
+"the workload and the printed report."
+msgstr ""
+"Total jam per minggu ditambah jam koreksi. Hanya angka ini yang dipakai "
+"oleh beban kerja dan laporan cetak."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__type_id
 msgid ""
 "Type of the assignment. It gives the category, the hour basis and the "
@@ -1102,6 +1200,42 @@ msgstr ""
 "ID Basis Data: %s\n"
 "Masalah: Jenis penugasan %s memiliki kategori atau basis jam yang salah\n"
 "Solusi: Pilih jenis dengan kategori yang dibutuhkan dan dihitung per minggu\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_assignment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update an additional assignment plan line\n"
+"Database ID: %s\n"
+"Problem: The final hours are lower than zero\n"
+"Solution: Reduce the negative correction hours so that the final hours\n"
+"are zero or more\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau mengubah baris rencana penugasan tambahan\n"
+"ID Basis Data: %s\n"
+"Masalah: Jam final lebih kecil dari nol\n"
+"Solusi: Kurangi jam koreksi yang negatif agar jam final bernilai nol atau "
+"lebih\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_teaching.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a teaching assignment plan line\n"
+"Database ID: %s\n"
+"Problem: The final weekly hours are lower than zero\n"
+"Solution: Reduce the negative correction hours so that the final weekly\n"
+"hours are zero or more\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau mengubah baris rencana penugasan mengajar\n"
+"ID Basis Data: %s\n"
+"Masalah: Jam per minggu final lebih kecil dari nol\n"
+"Solusi: Kurangi jam koreksi yang negatif agar jam per minggu final bernilai "
+"nol atau lebih\n"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/school.py:0

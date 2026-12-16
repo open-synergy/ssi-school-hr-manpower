@@ -70,6 +70,8 @@
                             <th class="text-right">Weekly Hours per Class</th>
                             <th class="text-right">Total Classes</th>
                             <th class="text-right">Total Weekly Hours</th>
+                            <th class="text-right">Correction Hours</th>
+                            <th class="text-right">Final Weekly Hours</th>
                             <th>Teacher</th>
                             <th>Co-Teacher</th>
                         </tr>
@@ -94,6 +96,12 @@
                             <td class="text-right">
                                 <t t-esc="line['total_weekly_hours']" />
                             </td>
+                            <td class="text-right">
+                                <t t-esc="line['correction_weekly_hours']" />
+                            </td>
+                            <td class="text-right">
+                                <t t-esc="line['final_weekly_hours']" />
+                            </td>
                             <td>
                                 <t t-if="line['teacher']">
                                     <t t-esc="line['teacher'].name" />
@@ -117,6 +125,8 @@
                             <th>Hour Basis</th>
                             <th>Employee</th>
                             <th class="text-right">Hours</th>
+                            <th class="text-right">Correction Hours</th>
+                            <th class="text-right">Final Hours</th>
                             <th class="text-right">Number of Classes</th>
                         </tr>
                     </thead>
@@ -139,6 +149,12 @@
                             </td>
                             <td class="text-right">
                                 <t t-esc="line['hours']" />
+                            </td>
+                            <td class="text-right">
+                                <t t-esc="line['correction_hours']" />
+                            </td>
+                            <td class="text-right">
+                                <t t-esc="line['final_hours']" />
                             </td>
                             <td class="text-right">
                                 <t t-esc="line['class_count']" />

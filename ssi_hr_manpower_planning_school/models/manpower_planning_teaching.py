@@ -82,6 +82,21 @@ class ManpowerPlanningTeaching(models.Model):
         store=True,
         help="Weekly hours per class multiplied by the number of classes.",
     )
+    correction_weekly_hours = fields.Integer(
+        string="Correction Hours",
+        default=0,
+        help="Correction of the Total Weekly Hours. It can be negative. "
+        "The Total Weekly Hours stay as calculated; only the Final "
+        "Weekly Hours include the correction.",
+    )
+    final_weekly_hours = fields.Integer(
+        string="Final Weekly Hours",
+        compute="_compute_final_weekly_hours",
+        compute_sudo=True,
+        store=True,
+        help="Total weekly hours plus the correction hours. Only this "
+        "figure is used by the workload and the printed report.",
+    )
     employee_id = fields.Many2one(
         string="Teacher",
         comodel_name="hr.employee",
@@ -108,7 +123,20 @@ class ManpowerPlanningTeaching(models.Model):
         column2="assignment_line_id",
         copy=False,
         help="Lines of the school teaching assignment this plan line was "
-        "imported from. Optional; the line stays a plan that can be edited.",
+        "imported from. A line with imported lines is locked on the "
+        "teacher, the subject, the grade, the classes and the hours; use "
+        "the correction hours to adjust the figure.",
+    )
+    curriculum_line_id = fields.Many2one(
+        string="Curriculum Line",
+        comodel_name="school_curriculum_line",
+        copy=False,
+        readonly=True,
+        ondelete="set null",
+        help="Line of the school curriculum this plan line was generated "
+        "from. A generated line is locked on the subject, the grade, the "
+        "classes and the hours; use the correction hours to adjust the "
+        "figure.",
     )
     notes = fields.Text(
         string="Notes",
@@ -128,6 +156,13 @@ class ManpowerPlanningTeaching(models.Model):
         for record in self:
             result = record.weekly_hours * record.total_class
             record.total_weekly_hours = result
+
+    @api.depends("total_weekly_hours", "correction_weekly_hours")
+    def _compute_final_weekly_hours(self):
+        """Add the correction hours to the total weekly hours."""
+        for record in self:
+            result = record.total_weekly_hours + record.correction_weekly_hours
+            record.final_weekly_hours = result
 
     @api.depends("employee_id")
     def _compute_is_vacant(self):
@@ -192,6 +227,35 @@ Solution: Set the weekly hours per class to 1 or more
         """
         self.ensure_one()
         return self.weekly_hours >= 1
+
+    @api.constrains("final_weekly_hours")
+    def _check_final_weekly_hours(self):
+        """Reject lines whose final weekly hours are negative.
+
+        :raises ValidationError: when the condition method returns False
+        """
+        for record in self.sudo():
+            if not record._check_final_weekly_hours_condition():
+                raise ValidationError(
+                    _(
+                        """
+Context: Create or update a teaching assignment plan line
+Database ID: %s
+Problem: The final weekly hours are lower than zero
+Solution: Reduce the negative correction hours so that the final weekly
+hours are zero or more
+"""
+                    )
+                    % (record.id,)
+                )
+
+    def _check_final_weekly_hours_condition(self):
+        """Tell whether the final weekly hours are zero or more.
+
+        :return: True when valid; never raises
+        """
+        self.ensure_one()
+        return self.final_weekly_hours >= 0
 
     @api.constrains("employee_id", "co_employee_id")
     def _check_co_employee(self):

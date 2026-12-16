@@ -44,6 +44,10 @@ as needed:
 - **Total Classes**: Automatically counted from **Classes**. Read-only.
 - **Total Weekly Hours**: Automatically calculated as **Weekly Hours per Class** times
   **Total Classes**. Read-only.
+- **Correction Hours**: Enter a correction of **Total Weekly Hours**. It can be
+  negative; leave 0 when no correction is needed. The final hours cannot be negative.
+- **Final Weekly Hours**: Automatically calculated as **Total Weekly Hours** plus
+  **Correction Hours**. Read-only. The workload and the printed report use this figure.
 - **Teacher**: Select the employee who teaches. Leave empty when the line is vacant.
 - **Co-Teacher**: Select the employee who assists the teacher. It must be a different
   employee than the teacher.
@@ -51,7 +55,11 @@ as needed:
   line is imported from a teaching assignment (see the Import Teaching Lines from
   Teaching Assignment work instruction); leave it empty for a manual line. A line can
   also be generated from the curriculum (see the Generate Teaching Lines from Curriculum
-  work instruction).
+  work instruction). On such a line the **Subject**, **Grade**, **Classes** and **Weekly
+  Hours per Class** are read-only, and so are the **Teacher** and **Co-Teacher** of an
+  imported line; use **Correction Hours** to adjust the figure.
+- **Curriculum Line**: Shown at the end of the line. Filled when the line is generated
+  from the curriculum. Read-only.
 
 On the **Additional Assignments** tab, click **Add a line**. Repeat the following steps
 as many times as needed:
@@ -64,7 +72,12 @@ as many times as needed:
 - **Position**: Select Coach or Assistant Coach. Shown only for the achievement coaching
   and extracurricular categories.
 - **Hours**: Automatically filled from the default hours of **Assignment Type**. Change
-  if needed.
+  if needed. On a line created by an import, **Assignment Type**, **Employee**,
+  **Position**, **Hours** and **Number of Classes** are read-only.
+- **Correction Hours**: Enter a correction of **Hours**. It can be negative; leave 0
+  when no correction is needed. The final hours cannot be negative.
+- **Final Hours**: Automatically calculated as **Hours** plus **Correction Hours**.
+  Read-only. The workload and the printed report use this figure.
 - **Number of Classes**: Enter the number of classes handled. Shown only for the
   achievement coaching and extracurricular categories.
 

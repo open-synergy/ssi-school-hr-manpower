@@ -2,7 +2,8 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class ManpowerPlanningAssignment(models.Model):
@@ -76,6 +77,30 @@ class ManpowerPlanningAssignment(models.Model):
         "following the hour basis. Filled with the default hours of the "
         "type and can be changed.",
     )
+    correction_hours = fields.Integer(
+        string="Correction Hours",
+        default=0,
+        help="Correction of the Hours. It can be negative. The Hours "
+        "stay as calculated; only the Final Hours include the "
+        "correction.",
+    )
+    final_hours = fields.Integer(
+        string="Final Hours",
+        compute="_compute_final_hours",
+        compute_sudo=True,
+        store=True,
+        help="Hours plus the correction hours. Only this figure is used "
+        "by the workload and the printed report.",
+    )
+    is_imported = fields.Boolean(
+        string="Imported",
+        readonly=True,
+        copy=False,
+        default=False,
+        help="Checked when the line was created by an import. An "
+        "imported line is locked on the employee and the hours; use the "
+        "correction hours to adjust the figure.",
+    )
     class_count = fields.Integer(
         string="Number of Classes",
         help="Number of classes handled by the coaching or the "
@@ -102,6 +127,42 @@ class ManpowerPlanningAssignment(models.Model):
             if record.employee_id:
                 result = False
             record.is_vacant = result
+
+    @api.depends("hours", "correction_hours")
+    def _compute_final_hours(self):
+        """Add the correction hours to the hours."""
+        for record in self:
+            result = record.hours + record.correction_hours
+            record.final_hours = result
+
+    @api.constrains("final_hours")
+    def _check_final_hours(self):
+        """Reject lines whose final hours are negative.
+
+        :raises ValidationError: when the condition method returns False
+        """
+        for record in self.sudo():
+            if not record._check_final_hours_condition():
+                raise ValidationError(
+                    _(
+                        """
+Context: Create or update an additional assignment plan line
+Database ID: %s
+Problem: The final hours are lower than zero
+Solution: Reduce the negative correction hours so that the final hours
+are zero or more
+"""
+                    )
+                    % (record.id,)
+                )
+
+    def _check_final_hours_condition(self):
+        """Tell whether the final hours are zero or more.
+
+        :return: True when valid; never raises
+        """
+        self.ensure_one()
+        return self.final_hours >= 0
 
     @api.onchange("type_id")
     def onchange_hours(self):

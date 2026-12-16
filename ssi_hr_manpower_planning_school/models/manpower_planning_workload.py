@@ -36,14 +36,14 @@ class ManpowerPlanningWorkload(models.Model):
             "planning_id",
             "employee_id",
             "co_employee_id",
-            "total_weekly_hours",
+            "final_weekly_hours",
         ],
         "manpower_planning_assignment": [
             "planning_id",
             "employee_id",
             "category",
             "hour_basis",
-            "hours",
+            "final_hours",
         ],
         "school": [
             "manpower_picket_weekly_hours_per_day",
@@ -282,7 +282,7 @@ class ManpowerPlanningWorkload(models.Model):
             SELECT
                 t.planning_id AS planning_id,
                 t.employee_id AS employee_id,
-                COALESCE(t.total_weekly_hours, 0) AS teaching_hours,
+                COALESCE(t.final_weekly_hours, 0) AS teaching_hours,
                 0 AS co_teaching_count,
                 0 AS co_teaching_base_hours,
                 CASE WHEN t.employee_id IS NULL THEN 0 ELSE 1 END
@@ -297,7 +297,7 @@ class ManpowerPlanningWorkload(models.Model):
                 t.co_employee_id AS employee_id,
                 0 AS teaching_hours,
                 1 AS co_teaching_count,
-                COALESCE(t.total_weekly_hours, 0) AS co_teaching_base_hours,
+                COALESCE(t.final_weekly_hours, 0) AS co_teaching_base_hours,
                 1 AS teaching_line_count,
                 0 AS assignment_weekly_hours,
                 0 AS assignment_daily_hours,
@@ -313,13 +313,13 @@ class ManpowerPlanningWorkload(models.Model):
                 0 AS co_teaching_base_hours,
                 0 AS teaching_line_count,
                 CASE WHEN a.hour_basis = 'week'
-                    THEN COALESCE(a.hours, 0) ELSE 0
+                    THEN COALESCE(a.final_hours, 0) ELSE 0
                 END AS assignment_weekly_hours,
                 CASE WHEN a.hour_basis = 'day'
-                    THEN COALESCE(a.hours, 0) ELSE 0
+                    THEN COALESCE(a.final_hours, 0) ELSE 0
                 END AS assignment_daily_hours,
                 CASE WHEN a.hour_basis = 'day' AND a.category = 'picket'
-                    THEN COALESCE(a.hours, 0) ELSE 0
+                    THEN COALESCE(a.final_hours, 0) ELSE 0
                 END AS picket_daily_hours
             FROM manpower_planning_assignment a
         ) w

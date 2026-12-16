@@ -45,7 +45,11 @@
     teacher.
   - **Teaching Assignment Lines** shows the main lines, and the assistant lines used,
     the plan line was imported from.
-- The added lines stay plan lines that can be edited like any other **Teaching** line.
+- The added lines are locked: **Subject**, **Grade**, **Classes**, **Weekly Hours per
+  Class**, **Teacher** and **Co-Teacher** are read-only on them, so the figures stay in
+  line with the teaching assignment. To adjust the hours of such a line, enter
+  **Correction Hours**; **Final Weekly Hours** is **Total Weekly Hours** plus the
+  correction.
 - Lines of teaching assignments that are not **On Progress** or **Done** (for example
   **Draft**, **Waiting for Approval**, **Rejected**, **Terminated** or **Cancelled**)
   are not imported and are not linked to any line of the planning.
