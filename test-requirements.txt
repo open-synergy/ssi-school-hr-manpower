@@ -34,3 +34,4 @@ odoo14-addon-ssi-hr-manpower-planning-recruitment
 odoo14-addon-ssi-hr-recruitment>=14.0.1.3.0
 odoo14-addon-ssi-school-extracurricular-session
 odoo14-addon-ssi-school-talent-development
+odoo14-addon-ssi-school-duty-roster>=14.0.1.1.0

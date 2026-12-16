@@ -1,0 +1,573 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "MPPD Grade Type"
+        code: "EVAL: 'MPPDGT%d' % env['school_grade_type'].search_count([])"
+        sequence: 10
+    - step: "Create the school of the planning"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "MPPD School"
+        code: "EVAL: 'MPPDSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create another school without a picket type"
+      action: "create"
+      model: "school"
+      save_as: "school_other"
+      values:
+        name: "MPPD Other School"
+        code: "EVAL: 'MPPDSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year of the planning"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "MPPD Year"
+        code: "EVAL: 'MPPDAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create another academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year_other"
+      values:
+        name: "MPPD Other Year"
+        code: "EVAL: 'MPPDAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2027-07-01
+        date_end: 2028-06-30
+    - step: "Create the first employee"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "MPPD Employee 1"
+        company_id: "base.main_company"
+    - step: "Create the second employee"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "MPPD Employee 2"
+        company_id: "base.main_company"
+    - step: "Create the duty position of the school"
+      action: "create"
+      model: "school_duty_position"
+      save_as: "position"
+      values:
+        name: "MPPD Gate Duty"
+        code: "EVAL: 'MPPDDP%d' % env['school_duty_position'].search_count([])"
+        school_id: "REC: school.id"
+    - step: "Create the duty position of the other school"
+      action: "create"
+      model: "school_duty_position"
+      save_as: "position_other"
+      values:
+        name: "MPPD Other Duty"
+        code: "EVAL: 'MPPDDP%d' % env['school_duty_position'].search_count([])"
+        school_id: "REC: school_other.id"
+    - step: "Create the picket assignment type, counted per week"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_picket"
+      values:
+        name: "MPPD Picket Type"
+        code: "/"
+        category: "picket"
+        hour_basis: "week"
+        default_hours: 1
+    - step: "Create a structural assignment type"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_structural"
+      values:
+        name: "MPPD Structural Type"
+        code: "/"
+        category: "structural"
+        hour_basis: "week"
+        default_hours: 1
+    - step: "Save the picket type on the school"
+      action: "write"
+      target: "school"
+      values:
+        manpower_picket_type_id: "REC: type_picket.id"
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "MPPD Department"
+    - step: "Create the planning of the school and the academic year"
+      action: "create"
+      model: "manpower_planning"
+      save_as: "planning"
+      values:
+        department_id: "REC: department.id"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        date_start: 2026-08-03
+        date_end: 2026-08-16
+
+scenarios:
+  - name: "Import Duty Roster - Locked picket lines with the weekly duty hours"
+    steps:
+      - step: "Create the duty roster"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster"
+        values:
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create the line of employee 1, three days of two hours"
+        action: "create"
+        model: "school_duty_roster_line"
+        save_as: "line_1"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee_1.id"
+          weekly_duty_days: 3
+          daily_hours: 2
+          date_start: 2026-08-01
+          date_end: 2026-12-31
+      - step: "Create the vacant line"
+        action: "create"
+        model: "school_duty_roster_line"
+        save_as: "line_v"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position.id"
+          is_vacant: true
+          weekly_duty_days: 2
+          daily_hours: 1
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Import the duty roster"
+        action: "call"
+        target: "planning"
+        method: "action_import_duty_roster"
+      - step: "Find the picket line of employee 1"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["duty_roster_line_id", "=", "REC: line_1.id"]
+        save_as: "assignment_1"
+        expect_count: 1
+      - step: "The line is locked on the type, the employee and the hours"
+        action: "assert"
+        target: "assignment_1"
+        asserts:
+          type_id:
+            type: "m2o"
+            expected: "REC: type_picket"
+          employee_id:
+            type: "m2o"
+            expected: "REC: employee_1"
+          hours:
+            type: "value"
+            expected: 6
+          final_hours:
+            type: "value"
+            expected: 6
+          is_imported:
+            type: "value"
+            expected: true
+          is_vacant:
+            type: "value"
+            expected: false
+          notes:
+            type: "value"
+            expected: "MPPD Gate Duty"
+          date_start:
+            type: "value"
+            expected: 2026-08-01
+          date_end:
+            type: "value"
+            expected: 2026-12-31
+      - step: "Find the picket line of the vacant duty roster line"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["duty_roster_line_id", "=", "REC: line_v.id"]
+        save_as: "assignment_v"
+        expect_count: 1
+      - step: "The line of the vacant duty roster line is vacant"
+        action: "assert"
+        target: "assignment_v"
+        asserts:
+          employee_id:
+            type: "value"
+            operator: "is_falsy"
+          is_vacant:
+            type: "value"
+            expected: true
+          hours:
+            type: "value"
+            expected: 2
+
+  - name: "Import Duty Roster - Importing again adds only the new lines"
+    steps:
+      - step: "Create the duty roster"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster"
+        values:
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create the first line"
+        action: "create"
+        model: "school_duty_roster_line"
+        save_as: "line_1"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee_1.id"
+          weekly_duty_days: 3
+          daily_hours: 2
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Import the duty roster"
+        action: "call"
+        target: "planning"
+        method: "action_import_duty_roster"
+      - step: "Find the picket line of the first line"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["duty_roster_line_id", "=", "REC: line_1.id"]
+        save_as: "assignment_1"
+        expect_count: 1
+      - step: "A correction is entered on the imported line"
+        action: "write"
+        target: "assignment_1"
+        values:
+          correction_hours: -1
+      - step: "Import the duty roster again"
+        action: "call"
+        target: "planning"
+        method: "action_import_duty_roster"
+      - step: "The planning has still one picket line"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "lines_after_second_import"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        expect_count: 1
+      - step: "The line and its correction are kept"
+        action: "assert"
+        target: "assignment_1"
+        asserts:
+          hours:
+            type: "value"
+            expected: 6
+          correction_hours:
+            type: "value"
+            expected: -1
+          final_hours:
+            type: "value"
+            expected: 5
+      - step: "A line is added to the duty roster"
+        action: "create"
+        model: "school_duty_roster_line"
+        save_as: "line_2"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee_2.id"
+          weekly_duty_days: 1
+          daily_hours: 4
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Import the duty roster once more"
+        action: "call"
+        target: "planning"
+        method: "action_import_duty_roster"
+      - step: "Only the new duty roster line is added"
+        action: "search"
+        model: "manpower_planning_assignment"
+        save_as: "lines_after_third_import"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        expect_count: 2
+      - step: "Find the picket line of the new line"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["duty_roster_line_id", "=", "REC: line_2.id"]
+        save_as: "assignment_2"
+        expect_count: 1
+      - step: "The new line has the hours of the duty roster line"
+        action: "assert"
+        target: "assignment_2"
+        asserts:
+          hours:
+            type: "value"
+            expected: 4
+          employee_id:
+            type: "m2o"
+            expected: "REC: employee_2"
+
+  - name:
+      "Import Duty Roster - Cancelled rosters, other schools and other years are skipped"
+    steps:
+      - step: "Create the roster that is cancelled later"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster_cancelled"
+        values:
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create the line of the cancelled roster"
+        action: "create"
+        model: "school_duty_roster_line"
+        save_as: "line_cancelled"
+        values:
+          roster_id: "REC: roster_cancelled.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee_1.id"
+          weekly_duty_days: 5
+          daily_hours: 5
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create a cancel reason"
+        action: "create"
+        model: "base.cancel_reason"
+        save_as: "reason"
+        values:
+          name: "MPPD cancel reason"
+          code: "EVAL: 'MPPDCR%d' % env['base.cancel_reason'].search_count([])"
+      - step: "Cancel the roster through the reason wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "roster_cancelled"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: reason"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Create the roster of the planning school and year"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster"
+        values:
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create the line of the roster"
+        action: "create"
+        model: "school_duty_roster_line"
+        save_as: "line_ok"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee_2.id"
+          weekly_duty_days: 2
+          daily_hours: 3
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create the roster of the other school"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster_school"
+        values:
+          school_id: "REC: school_other.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create the line of the other school"
+        action: "create"
+        model: "school_duty_roster_line"
+        values:
+          roster_id: "REC: roster_school.id"
+          position_id: "REC: position_other.id"
+          employee_id: "REC: employee_1.id"
+          weekly_duty_days: 4
+          daily_hours: 4
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create the roster of the other academic year"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster_year"
+        values:
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_other.id"
+          date_start: 2027-07-01
+          date_end: 2028-06-30
+      - step: "Create the line of the other academic year"
+        action: "create"
+        model: "school_duty_roster_line"
+        values:
+          roster_id: "REC: roster_year.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee_1.id"
+          weekly_duty_days: 4
+          daily_hours: 4
+          date_start: 2027-07-01
+          date_end: 2028-06-30
+      - step: "Import the duty roster"
+        action: "call"
+        target: "planning"
+        method: "action_import_duty_roster"
+      - step: "Only the line of the active roster is imported"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "assignment_ok"
+        expect_count: 1
+      - step: "It is the line of the active roster"
+        action: "assert"
+        target: "assignment_ok"
+        asserts:
+          duty_roster_line_id:
+            type: "m2o"
+            expected: "REC: line_ok"
+          hours:
+            type: "value"
+            expected: 6
+
+  - name: "Import Duty Roster - A picket line cannot be made by hand"
+    steps:
+      - step: "A picket line without a duty roster line is rejected"
+        action: "create"
+        model: "manpower_planning_assignment"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "A picket line is not linked to a duty roster line"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_picket.id"
+          employee_id: "REC: employee_1.id"
+          hours: 4
+      - step: "A structural line without a duty roster line is accepted"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_structural"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_structural.id"
+          employee_id: "REC: employee_1.id"
+          hours: 4
+      - step: "Changing the type of the line to picket is rejected"
+        action: "write"
+        target: "line_structural"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "A picket line is not linked to a duty roster line"
+        values:
+          type_id: "REC: type_picket.id"
+      - step: "The check is switched off by its context key"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_picket"
+        context:
+          skip_picket_roster_check: true
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_picket.id"
+          employee_id: "REC: employee_1.id"
+          hours: 4
+      - step: "The line is created"
+        action: "assert"
+        target: "line_picket"
+        asserts:
+          category:
+            type: "value"
+            expected: "picket"
+
+  - name: "Import Duty Roster - The import is rejected when its condition fails"
+    steps:
+      - step: "Create a planning of the school without the picket type"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_no_type"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school_other.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-16
+      - step: "The import of the school without the type is rejected"
+        action: "call"
+        target: "planning_no_type"
+        method: "action_import_duty_roster"
+        expect_error:
+          type: "UserError"
+          message_contains: "Context: Import duty roster"
+      - step: "Create a planning without an academic year"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_no_year"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-16
+      - step: "The import without the academic year is rejected"
+        action: "call"
+        target: "planning_no_year"
+        method: "action_import_duty_roster"
+        expect_error:
+          type: "UserError"
+          message_contains: "Context: Import duty roster"
+      - step: "Create a job"
+        action: "create"
+        model: "hr.job"
+        save_as: "job"
+        values:
+          name: "MPPD Job"
+      - step: "Create a school planning with a formation only"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_formation"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-16
+          formation_ids:
+            - - 0
+              - 0
+              - job_id: "REC: job.id"
+                quantity: 1
+      - step: "Confirm the planning"
+        action: "call"
+        target: "planning_formation"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "The import of the confirmed planning is rejected"
+        action: "call"
+        target: "planning_formation"
+        method: "action_import_duty_roster"
+        expect_error:
+          type: "UserError"
+          message_contains: "Context: Import duty roster"
