@@ -108,7 +108,7 @@ class ImportTeachingAssignment(models.TransientModel):
         :return: search domain of the lines of the selected term in the
             school of the planning, taken from the teaching assignments
             that are on progress or done, that no line of the planning
-            links yet
+            links yet and that no amendment has ended
         """
         self.ensure_one()
         linked = self.planning_id.teaching_ids.mapped("teaching_assignment_line_ids")
@@ -116,6 +116,7 @@ class ImportTeachingAssignment(models.TransientModel):
             ("academic_term_id", "=", self.academic_term_id.id),
             ("homeroom_id.school_id", "=", self.planning_id.school_id.id),
             ("assignment_id.state", "in", ["open", "done"]),
+            ("ended", "=", False),
             ("id", "not in", linked.ids),
         ]
 

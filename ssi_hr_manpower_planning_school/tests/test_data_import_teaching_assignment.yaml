@@ -984,6 +984,209 @@ scenarios:
         save_as: "draft_plan_lines"
         expect_count: 0
 
+  - name: "Import Teaching - A main line ended by an amendment is not imported"
+    steps:
+      - step: "Create the teaching assignment header_1"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "header_1"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "Create the line line_math_1"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_math_1"
+        values:
+          assignment_id: "REC: header_1.id"
+          homeroom_id: "REC: hr_1.id"
+          subject_id: "REC: subject_math.id"
+          role: "main"
+          weekly_hours: 4
+      - step: "Create the line line_physics"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_physics"
+        values:
+          assignment_id: "REC: header_1.id"
+          homeroom_id: "REC: hr_1.id"
+          subject_id: "REC: subject_physics.id"
+          role: "main"
+          weekly_hours: 3
+      - step: "An amendment ends the line line_physics"
+        action: "write"
+        target: "line_physics"
+        values:
+          ended: true
+      - step: "Confirm the teaching assignment header_1"
+        action: "call"
+        target: "header_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_1, which opens it"
+        action: "call"
+        target: "header_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Open the import wizard and select the term"
+        action: "form"
+        model: "import_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the import"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "Find the plan line of subject_math"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+        save_as: "plan_math"
+        expect_count: 1
+      - step: "The active line is linked"
+        action: "assert"
+        target: "plan_math"
+        asserts:
+          teaching_assignment_line_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: line_math_1"
+      - step: "The ended line gets no plan line"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["subject_id", "=", "REC: subject_physics.id"]
+        save_as: "plan_physics"
+        expect_count: 0
+
+  - name:
+      "Import Teaching - An assistant line ended by an amendment is not a co-teacher"
+    steps:
+      - step: "Create the teaching assignment header_1"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "header_1"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "Create the line line_math_1"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_math_1"
+        values:
+          assignment_id: "REC: header_1.id"
+          homeroom_id: "REC: hr_1.id"
+          subject_id: "REC: subject_math.id"
+          role: "main"
+          weekly_hours: 4
+      - step: "Create the teaching assignment header_3"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "header_3"
+        values:
+          teacher_id: "REC: teacher_3.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "Create the line assistant_1"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "assistant_1"
+        values:
+          assignment_id: "REC: header_3.id"
+          homeroom_id: "REC: hr_1.id"
+          subject_id: "REC: subject_math.id"
+          role: "assistant"
+          weekly_hours: 4
+      - step: "An amendment ends the line assistant_1"
+        action: "write"
+        target: "assistant_1"
+        values:
+          ended: true
+      - step: "Confirm the teaching assignment header_1"
+        action: "call"
+        target: "header_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_1, which opens it"
+        action: "call"
+        target: "header_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Confirm the teaching assignment header_3"
+        action: "call"
+        target: "header_3"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_3, which opens it"
+        action: "call"
+        target: "header_3"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Open the import wizard and select the term"
+        action: "form"
+        model: "import_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the import"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "Find the plan line of subject_math"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+        save_as: "plan_math"
+        expect_count: 1
+      - step: "No co-teacher is set and the ended assistant line is not linked"
+        action: "assert"
+        target: "plan_math"
+        asserts:
+          co_employee_id:
+            type: "value"
+            operator: "is_falsy"
+          teaching_assignment_line_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: line_math_1"
+
   - name: "Import Teaching - A term is required"
     steps:
       - step: "The wizard cannot be saved without an academic term"

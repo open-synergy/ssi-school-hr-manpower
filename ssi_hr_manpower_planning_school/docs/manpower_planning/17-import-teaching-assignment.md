@@ -49,6 +49,9 @@
 - Lines of teaching assignments that are not **On Progress** or **Done** (for example
   **Draft**, **Waiting for Approval**, **Rejected**, **Terminated** or **Cancelled**)
   are not imported and are not linked to any line of the planning.
+- Lines that an amendment has ended (**Ended** is set), main or assistant, are not
+  imported either: they give no plan line, an ended assistant line is not used as
+  co-teacher, and they are not linked to any line of the planning.
 - Lines already linked to a line of the planning are skipped, so importing again adds
   nothing. Existing lines are never changed or removed.
 
