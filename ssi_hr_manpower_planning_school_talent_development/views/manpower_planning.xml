@@ -12,7 +12,10 @@
         />
     <field name="arch" type="xml">
         <data>
-            <xpath expr="//button[@name='action_import_homeroom']" position="after">
+            <xpath
+                    expr="//button[@name='action_generate_teaching_from_curriculum']"
+                    position="before"
+                >
                 <button
                         name="action_import_talent_development"
                         type="object"
@@ -22,8 +25,8 @@
                     />
             </xpath>
             <xpath
-                    expr="//field[@name='assignment_ids']/tree/field[@name='homeroom_ids']"
-                    position="after"
+                    expr="//field[@name='assignment_ids']/tree/field[@name='date_start']"
+                    position="before"
                 >
                 <field
                         name="talent_development_coach_ids"
@@ -39,8 +42,8 @@
                     />
             </xpath>
             <xpath
-                    expr="//field[@name='assignment_ids']/form//field[@name='homeroom_ids']"
-                    position="after"
+                    expr="//field[@name='assignment_ids']/form//field[@name='date_start']"
+                    position="before"
                 >
                 <field
                         name="talent_development_coach_ids"
