@@ -58,6 +58,22 @@
         />
     <field name="arch" type="xml">
         <data>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                        name="%(manpower_planning_teaching_realization_action)d"
+                        type="action"
+                        class="oe_stat_button"
+                        icon="fa-balance-scale"
+                        context="{'search_default_planning_id': active_id, 'search_default_not_match': 1}"
+                        attrs="{'invisible': [('school_id', '=', False)]}"
+                    >
+                    <field
+                            name="teaching_realization_count"
+                            widget="statinfo"
+                            string="Teaching Realization"
+                        />
+                </button>
+            </xpath>
             <xpath expr="//header/field[@name='state']" position="before">
                 <button
                         name="action_generate_teaching_assignment"

@@ -19,7 +19,7 @@ have a job position, and the assignment type of each import source (homeroom tea
 extracurricular, academic and non-academic achievement coaching). Every teaching and assignment line has a correction and a final figure: the calculated hours stay as
 calculated, the correction (which can be negative) adjusts them, and only the final hours feed the
 workload and the printed report. Lines generated from the curriculum or imported from the source
-modules are locked on the figures of the source. A done planning generates the draft school teaching assignments of one term from its teaching lines, with a report of what was made and skipped. The homeroom teachers can be imported into the additional assignments from the open homerooms of the school and the academic year: one line per class and teacher, whatever the number of terms, with the type and the hours taken from the school settings. The picket hours per week of the workload are the final hours of the picket lines counted per week, which come from the import of the duty roster; the school no longer has a picket hours per day setting. Picket lines counted per day that already exist no longer add weekly hours (they were multiplied by that setting before); they only appear in the assignment hours per day. All school fields are optional, so
+modules are locked on the figures of the source. A smart button on the planning opens the teaching realization: for every term of the academic year, subject and class it compares the plan with the school teaching assignments and shows the planned and the actual teacher and hours with a status (Vacant Plan, Unplanned, Not Realized, Teacher Changed, Hours Changed, Match); the planning itself stays a plan. A done planning generates the draft school teaching assignments of one term from its teaching lines, with a report of what was made and skipped. The homeroom teachers can be imported into the additional assignments from the open homerooms of the school and the academic year: one line per class and teacher, whatever the number of terms, with the type and the hours taken from the school settings. The picket hours per week of the workload are the final hours of the picket lines counted per week, which come from the import of the duty roster; the school no longer has a picket hours per day setting. Picket lines counted per day that already exist no longer add weekly hours (they were multiplied by that setting before); they only appear in the assignment hours per day. All school fields are optional, so
 plannings without school data keep working as before.
 
 
@@ -32,6 +32,7 @@ Work Instruction
 * `Generate Teaching Lines from Curriculum <docs/manpower_planning/index.html>`_
 * `Import Homeroom Teachers <docs/manpower_planning/index.html>`_
 * `Print Manpower Planning Summary <docs/manpower_planning/index.html>`_
+* `View Teaching Realization <docs/manpower_planning/index.html>`_
 * `Create Assignment Type <docs/manpower_planning_assignment_type/index.html>`_
 * `Edit Assignment Type <docs/manpower_planning_assignment_type/index.html>`_
 * `Delete Assignment Type <docs/manpower_planning_assignment_type/index.html>`_

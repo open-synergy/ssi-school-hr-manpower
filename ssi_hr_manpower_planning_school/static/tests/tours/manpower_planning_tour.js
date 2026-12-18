@@ -519,4 +519,91 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
             ]
         )
     );
+
+    // IK: docs/manpower_planning/24-view-teaching-realization.md
+    tour.register(
+        "ssi_hr_manpower_planning_school_manpower_planning_view_teaching_realization",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Human Resource > Manpower Planning >
+            // Manpower Plannings menu.
+            openPlanningList(),
+            [
+                // Flow 2 -- Open the planning, told apart by the unique
+                // department name.
+                {
+                    content: "Open the manpower planning",
+                    trigger: ".o_data_row:contains(Tour MPPR Dept) .o_data_cell:first",
+                    extra_trigger: ".o_list_view",
+                },
+                {
+                    content: "Form is open",
+                    trigger: ".o_form_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 3 -- Read the Teaching Realization button.
+                {
+                    content: "The Teaching Realization button is shown",
+                    trigger:
+                        ".oe_button_box .oe_stat_button:contains(Teaching Realization)",
+                    extra_trigger: ".o_form_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 4 -- Click the Teaching Realization button.
+                {
+                    content: "Click the Teaching Realization button",
+                    trigger:
+                        ".oe_button_box .oe_stat_button:contains(Teaching Realization)",
+                },
+
+                // Flow 5 -- Read the list, filtered on Not Match.
+                {
+                    content: "The Teaching Realization list is displayed",
+                    trigger:
+                        ".o_control_panel .breadcrumb-item.active:contains(Teaching Realization)",
+                    extra_trigger: ".o_list_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "The list is filtered on Not Match",
+                    trigger: ".o_searchview .o_facet_values:contains(Not Match)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "The planned subject is shown as not realized",
+                    trigger:
+                        ".o_list_view .o_data_row:contains(Tour MPPR Subject):contains(Not Realized)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 6 -- Click the pivot view button.
+                {
+                    content: "Click the pivot view button",
+                    trigger: "button.o_switch_view.o_pivot",
+                },
+                {
+                    content: "The pivot view is displayed",
+                    trigger: "div.o_pivot",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
 });
