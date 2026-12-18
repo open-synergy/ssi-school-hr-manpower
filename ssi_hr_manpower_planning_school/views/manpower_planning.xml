@@ -73,6 +73,34 @@
                             string="Teaching Realization"
                         />
                 </button>
+                <button
+                        name="%(manpower_planning_teacher_realization_action)d"
+                        type="action"
+                        class="oe_stat_button"
+                        icon="fa-user"
+                        context="{'search_default_planning_id': active_id}"
+                        attrs="{'invisible': [('school_id', '=', False)]}"
+                    >
+                    <field
+                            name="teacher_realization_count"
+                            widget="statinfo"
+                            string="Teacher Realization"
+                        />
+                </button>
+                <button
+                        name="%(manpower_planning_subject_realization_action)d"
+                        type="action"
+                        class="oe_stat_button"
+                        icon="fa-book"
+                        context="{'search_default_planning_id': active_id}"
+                        attrs="{'invisible': [('school_id', '=', False)]}"
+                    >
+                    <field
+                            name="subject_realization_count"
+                            widget="statinfo"
+                            string="Subject Realization"
+                        />
+                </button>
             </xpath>
             <xpath expr="//header/field[@name='state']" position="before">
                 <button

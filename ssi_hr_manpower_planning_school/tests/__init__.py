@@ -14,6 +14,8 @@ from . import test_manpower_planning_assignment  # noqa: F401
 from . import test_manpower_planning_workload  # noqa: F401
 from . import test_manpower_planning_teaching_realization  # noqa: F401
 from . import test_manpower_planning_subject_need  # noqa: F401
+from . import test_manpower_planning_teacher_realization  # noqa: F401
+from . import test_manpower_planning_subject_realization  # noqa: F401
 from . import test_manpower_planning_summary  # noqa: F401
 from . import test_manpower_planning_quantity  # noqa: F401
 from . import test_manpower_planning_report  # noqa: F401
