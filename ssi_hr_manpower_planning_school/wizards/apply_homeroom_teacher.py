@@ -342,16 +342,14 @@ Solution: Select an academic term of the academic year of the planning
 
     @api.model
     def _add_report(self, report, key, text):
-        """Add one entry to a section of the report, once.
+        """Add one entry to a section of the report.
 
         :param report: the report dict that collects the result
         :param key: name of the section
         :param text: text of the entry
         :return: nothing
         """
-        entries = report.setdefault(key, [])
-        if text not in entries:
-            entries.append(text)
+        report.setdefault(key, []).append(text)
 
     def _render_report(self, report):
         """Render the report as html.
