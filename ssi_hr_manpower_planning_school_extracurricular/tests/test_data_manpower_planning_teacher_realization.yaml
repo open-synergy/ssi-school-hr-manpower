@@ -1,0 +1,486 @@
+# T-01: the setup block replays before every scenario, so every unique code
+# is generated per replay and every search is limited to its own planning.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "MPPE Grade Type"
+        code: "EVAL: 'MPPEGT%d' % env['school_grade_type'].search_count([])"
+        sequence: 10
+    - step: "Create the school of the planning"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "MPPE School"
+        code: "EVAL: 'MPPESC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create another school"
+      action: "create"
+      model: "school"
+      save_as: "school_other"
+      values:
+        name: "MPPE Other School"
+        code: "EVAL: 'MPPESC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year of the planning"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "MPPE Year"
+        code: "EVAL: 'MPPEAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-08-03
+        date_end: 2026-08-30
+    - step: "Create the first term of two weeks"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_1"
+      values:
+        name: "MPPE Term 1"
+        code: "EVAL: 'MPPET1%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-08-03
+        date_end: 2026-08-16
+        year_id: "REC: year.id"
+    - step: "Create the second term of two weeks"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_2"
+      values:
+        name: "MPPE Term 2"
+        code: "EVAL: 'MPPET2%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-08-17
+        date_end: 2026-08-30
+        year_id: "REC: year.id"
+    - step: "Create the extracurricular category"
+      action: "create"
+      model: "school_extracurricular_category"
+      save_as: "category"
+      values:
+        name: "MPPE Category"
+        code:
+          "EVAL: 'MPPECT%d' % env['school_extracurricular_category'].search_count([])"
+    - step: "Create the extracurricular futsal of the school"
+      action: "create"
+      model: "school_extracurricular"
+      save_as: "futsal"
+      values:
+        name: "MPPE Futsal"
+        code: "EVAL: 'MPPEEX%d' % env['school_extracurricular'].search_count([])"
+        category_id: "REC: category.id"
+        school_id: "REC: school.id"
+    - step: "Create the extracurricular of the other school"
+      action: "create"
+      model: "school_extracurricular"
+      save_as: "futsal_other"
+      values:
+        name: "MPPE Other Futsal"
+        code: "EVAL: 'MPPEEX%d' % env['school_extracurricular'].search_count([])"
+        category_id: "REC: category.id"
+        school_id: "REC: school_other.id"
+    - step: "Create the home address of the teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_1"
+      values:
+        name: "MPPE Teacher Home 1"
+    - step: "Create the employee of the teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "MPPE Teacher Employee 1"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_1.id"
+    - step: "Create the teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "MPPE Teacher 1"
+        code: "EVAL: 'MPPETC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+    - step: "Create the external coach"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_ext"
+      values:
+        name: "MPPE External Coach"
+    - step: "Create the fee product"
+      action: "create"
+      model: "product.product"
+      save_as: "product"
+      values:
+        name: "MPPE Extracurricular Fee"
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "MPPE Department"
+    - step: "Create the planning of the school and the academic year"
+      action: "create"
+      model: "manpower_planning"
+      save_as: "planning"
+      values:
+        department_id: "REC: department.id"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        date_start: 2026-08-03
+        date_end: 2026-08-16
+
+scenarios:
+  - name:
+      "Teacher Realization - The hours of the sessions in the term over the weeks of the
+      term"
+    steps:
+      - step: "Create the offering off_1"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_1"
+        values:
+          extracurricular_id: "REC: futsal.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-30
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Add the instructor ins_head to off_1"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_head"
+        values:
+          offering_id: "REC: off_1.id"
+          role: "head"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the instructor ins_ext to off_1"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_ext"
+        values:
+          offering_id: "REC: off_1.id"
+          role: "head"
+          partner_id: "REC: partner_ext.id"
+      - step: "Create the session ses_1 of off_1"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_1"
+        values:
+          offering_id: "REC: off_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-04
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the session ses_2 of off_1"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_2"
+        values:
+          offering_id: "REC: off_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-11
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the session ses_cancelled of off_1"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_cancelled"
+        values:
+          offering_id: "REC: off_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-05
+          time_start: 14.0
+          time_end: 16.0
+          state: "cancelled"
+      - step: "Create the session ses_t2 of off_1"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_t2"
+        values:
+          offering_id: "REC: off_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-18
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Confirm the offering off_1"
+        action: "call"
+        target: "off_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the offering off_1"
+        action: "call"
+        target: "off_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Only the two rows of the teacher exist, the external coach has none"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "rows"
+        expect_count: 2
+      - step: "Find the row of the teacher in term 1"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+        save_as: "row_t1"
+        expect_count: 1
+      - step:
+          "Term 1 has four hours over two weeks, the cancelled session is not counted"
+        action: "assert"
+        target: "row_t1"
+        asserts:
+          extracurricular_realization_hours:
+            type: "value"
+            expected: 2
+          extracurricular_plan_hours:
+            type: "value"
+            expected: 0
+          teaching_realization_hours:
+            type: "value"
+            expected: 0
+          picket_realization_hours:
+            type: "value"
+            expected: 0
+      - step: "Find the row of the teacher in term 2"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_2.id"]
+        save_as: "row_t2"
+        expect_count: 1
+      - step: "Term 2 has two hours over two weeks"
+        action: "assert"
+        target: "row_t2"
+        asserts:
+          extracurricular_realization_hours:
+            type: "value"
+            expected: 1
+  - name: "Teacher Realization - Several offerings are summed and the result is rounded"
+    steps:
+      - step: "Create the offering off_a"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_a"
+        values:
+          extracurricular_id: "REC: futsal.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-30
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Add the instructor ins_a to off_a"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_a"
+        values:
+          offering_id: "REC: off_a.id"
+          role: "head"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Create the session ses_a of off_a"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_a"
+        values:
+          offering_id: "REC: off_a.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-04
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Confirm the offering off_a"
+        action: "call"
+        target: "off_a"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the offering off_a"
+        action: "call"
+        target: "off_a"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the offering off_b"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_b"
+        values:
+          extracurricular_id: "REC: futsal.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-30
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Add the instructor ins_b to off_b"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_b"
+        values:
+          offering_id: "REC: off_b.id"
+          role: "head"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Create the session ses_b of off_b"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_b"
+        values:
+          offering_id: "REC: off_b.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-05
+          time_start: 9.0
+          time_end: 12.0
+      - step: "Confirm the offering off_b"
+        action: "call"
+        target: "off_b"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the offering off_b"
+        action: "call"
+        target: "off_b"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Find the row of the teacher in term 1"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+        save_as: "row_t1"
+        expect_count: 1
+      - step: "Five hours over two weeks is two and a half, rounded to three"
+        action: "assert"
+        target: "row_t1"
+        asserts:
+          extracurricular_realization_hours:
+            type: "value"
+            expected: 3
+  - name:
+      "Teacher Realization - A draft offering and an offering of another school have no
+      realization"
+    steps:
+      - step: "Create the offering off_draft"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_draft"
+        values:
+          extracurricular_id: "REC: futsal.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-30
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Add the instructor ins_draft to off_draft"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_draft"
+        values:
+          offering_id: "REC: off_draft.id"
+          role: "head"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Create the session ses_draft of off_draft"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_draft"
+        values:
+          offering_id: "REC: off_draft.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-04
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the offering off_other"
+        action: "create"
+        model: "school_extracurricular_offering"
+        save_as: "off_other"
+        values:
+          extracurricular_id: "REC: futsal_other.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          teacher_id: "REC: teacher_1.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-30
+          product_id: "REC: product.id"
+          price_unit: 150000.0
+      - step: "Add the instructor ins_other to off_other"
+        action: "create"
+        model: "school_extracurricular_offering_instructor"
+        save_as: "ins_other"
+        values:
+          offering_id: "REC: off_other.id"
+          role: "head"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Create the session ses_other of off_other"
+        action: "create"
+        model: "school_extracurricular_session"
+        save_as: "ses_other"
+        values:
+          offering_id: "REC: off_other.id"
+          teacher_id: "REC: teacher_1.id"
+          date: 2026-08-04
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Confirm the offering off_other"
+        action: "call"
+        target: "off_other"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the offering off_other"
+        action: "call"
+        target: "off_other"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "The planning has no row at all"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "rows"
+        expect_count: 0
