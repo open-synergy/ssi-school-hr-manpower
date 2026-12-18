@@ -104,6 +104,13 @@
             </xpath>
             <xpath expr="//header/field[@name='state']" position="before">
                 <button
+                        name="action_apply_homeroom_teacher"
+                        type="object"
+                        string="Apply Homeroom Teacher"
+                        class="oe_highlight"
+                        attrs="{'invisible': ['|', '|', ('state', '!=', 'done'), ('school_id', '=', False), ('academic_year_id', '=', False)]}"
+                    />
+                <button
                         name="action_generate_teaching_assignment"
                         type="object"
                         string="Generate Teaching Assignment"

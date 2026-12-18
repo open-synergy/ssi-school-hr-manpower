@@ -397,6 +397,86 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
         )
     );
 
+    // IK: docs/manpower_planning/28-apply-homeroom-teacher.md
+    tour.register(
+        "ssi_hr_manpower_planning_school_manpower_planning_apply_homeroom_teacher",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Human Resource > Manpower Planning >
+            // Manpower Plannings menu.
+            openPlanningList(),
+            [
+                // Flow 2 -- Open the done planning, told apart by the
+                // unique department name.
+                {
+                    content: "Open the manpower planning",
+                    trigger: ".o_data_row:contains(Tour MPPH Dept) .o_data_cell:first",
+                    extra_trigger: ".o_list_view",
+                },
+                {
+                    content: "Form is open",
+                    trigger: ".o_form_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 3 -- Click the Apply Homeroom Teacher button.
+                {
+                    content: "Click the Apply Homeroom Teacher button",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_apply_homeroom_teacher']",
+                    extra_trigger: ".o_form_view",
+                },
+
+                // Flow 4 -- Select the Academic Term. In 14.0 an in-modal
+                // trigger must NOT be prefixed with ".modal"; the term field
+                // only exists in the wizard.
+                {
+                    content: "Fill in the Academic Term",
+                    trigger: ".o_field_many2one[name='academic_term_id'] input",
+                    run: "text Tour MPPH Term",
+                },
+                {
+                    content: "Pick the Academic Term from the dropdown",
+                    trigger:
+                        ".ui-autocomplete:visible .ui-menu-item a:contains(Tour MPPH Term)",
+                    in_modal: false,
+                },
+
+                // Flow 5 -- Click Apply.
+                {
+                    content: "Click Apply",
+                    trigger: ".modal-footer button[name='action_confirm']",
+                },
+
+                // Post-Condition -- the wizard stays open and shows the
+                // result report that names the class that got a new draft
+                // homeroom.
+                {
+                    content: "The result report names the class",
+                    trigger:
+                        ".o_field_widget[name='result_summary']:contains(Tour MPPH Class)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "The Apply button is gone from the wizard",
+                    trigger: ".modal-footer button[special='cancel']",
+                    extra_trigger:
+                        ".modal-footer:not(:has(button[name='action_confirm']:visible))",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
+
     // IK: docs/manpower_planning/18-generate-teaching-from-curriculum.md
     tour.register(
         "ssi_hr_manpower_planning_school_manpower_planning_generate_curriculum",

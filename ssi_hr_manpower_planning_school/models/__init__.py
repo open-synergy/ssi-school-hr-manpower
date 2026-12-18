@@ -14,3 +14,4 @@ from . import manpower_planning_subject_need  # noqa: F401
 from . import manpower_planning_teacher_realization  # noqa: F401
 from . import manpower_planning_subject_realization  # noqa: F401
 from . import manpower_planning_summary  # noqa: F401
+from . import school_homeroom  # noqa: F401

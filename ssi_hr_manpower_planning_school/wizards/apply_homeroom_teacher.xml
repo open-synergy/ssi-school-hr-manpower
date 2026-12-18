@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="apply_homeroom_teacher_view_form" model="ir.ui.view">
+    <field name="name">apply_homeroom_teacher - form</field>
+    <field name="model">apply_homeroom_teacher</field>
+    <field name="arch" type="xml">
+        <form>
+            <group name="group_1" colspan="4" col="2">
+                <field
+                        name="planning_id"
+                        readonly="1"
+                        force_save="1"
+                        options="{'no_open': True, 'no_create': True}"
+                    />
+                <field name="academic_year_id" invisible="1" />
+                <field name="allowed_academic_term_ids" invisible="1" />
+                <field
+                        name="academic_term_id"
+                        options="{'no_create': True}"
+                        domain="[('id', 'in', allowed_academic_term_ids)]"
+                        attrs="{'readonly': [('result_summary', '!=', False)]}"
+                    />
+            </group>
+            <group
+                    name="group_2"
+                    colspan="4"
+                    col="1"
+                    attrs="{'invisible': [('result_summary', '=', False)]}"
+                >
+                <field name="result_summary" nolabel="1" />
+            </group>
+            <footer>
+                <button
+                        name="action_confirm"
+                        type="object"
+                        string="Apply"
+                        class="btn-primary"
+                        attrs="{'invisible': [('result_summary', '!=', False)]}"
+                    />
+                <button string="Close" class="btn-default" special="cancel" />
+            </footer>
+        </form>
+    </field>
+</record>
+</odoo>
