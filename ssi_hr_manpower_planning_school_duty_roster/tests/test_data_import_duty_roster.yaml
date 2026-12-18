@@ -571,3 +571,154 @@ scenarios:
         expect_error:
           type: "UserError"
           message_contains: "Context: Import duty roster"
+
+  - name: "Import Duty Roster - Copy skips the imported picket lines"
+    steps:
+      - step: "Create the duty roster"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster"
+        values:
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create the line of employee 1"
+        action: "create"
+        model: "school_duty_roster_line"
+        save_as: "line_1"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee_1.id"
+          weekly_duty_days: 3
+          daily_hours: 2
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create a structural line of the planning"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_structural"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_structural.id"
+          employee_id: "REC: employee_2.id"
+          hours: 4
+      - step: "Import the duty roster"
+        action: "call"
+        target: "planning"
+        method: "action_import_duty_roster"
+      - step: "Duplicate the planning without any bypass context"
+        action: "call"
+        target: "planning"
+        method: "copy"
+      - step: "Find the copy of the planning"
+        action: "search"
+        model: "manpower_planning"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["id", "!=", "REC: planning.id"]
+        save_as: "planning_copy"
+        expect_count: 1
+      - step: "The copy has no picket line"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning_copy.id"]
+          - ["category", "=", "picket"]
+        save_as: "copy_picket_lines"
+        expect_count: 0
+      - step: "The copy keeps the structural line"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning_copy.id"]
+          - ["type_id", "=", "REC: type_structural.id"]
+        save_as: "copy_structural_lines"
+        expect_count: 1
+      - step: "The picket line of the source is still linked"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["duty_roster_line_id", "=", "REC: line_1.id"]
+        save_as: "source_picket_lines"
+        expect_count: 1
+      - step: "The source keeps its structural line"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["type_id", "=", "REC: type_structural.id"]
+        save_as: "source_structural_lines"
+        expect_count: 1
+      - step: "Import the duty roster in the copy"
+        action: "call"
+        target: "planning_copy"
+        method: "action_import_duty_roster"
+      - step: "The copy has the picket line of the duty roster line"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning_copy.id"]
+          - ["duty_roster_line_id", "=", "REC: line_1.id"]
+        save_as: "copy_imported_line"
+        expect_count: 1
+      - step: "The imported line of the copy has the hours of the roster"
+        action: "assert"
+        target: "copy_imported_line"
+        asserts:
+          hours:
+            type: "value"
+            expected: 6
+
+  - name: "Import Duty Roster - Copy skips a manual picket line made by bypass"
+    steps:
+      - step: "Create a manual picket line with the check switched off"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_manual"
+        context:
+          skip_picket_roster_check: true
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_picket.id"
+          employee_id: "REC: employee_1.id"
+          hours: 4
+      - step: "Create a structural line of the planning"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_structural"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_structural.id"
+          employee_id: "REC: employee_2.id"
+          hours: 4
+      - step: "Duplicate the planning without any bypass context"
+        action: "call"
+        target: "planning"
+        method: "copy"
+      - step: "Find the copy of the planning"
+        action: "search"
+        model: "manpower_planning"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["id", "!=", "REC: planning.id"]
+        save_as: "planning_copy"
+        expect_count: 1
+      - step: "The copy has no picket line"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning_copy.id"]
+          - ["category", "=", "picket"]
+        save_as: "copy_picket_lines"
+        expect_count: 0
+      - step: "The copy keeps the structural line"
+        action: "search"
+        model: "manpower_planning_assignment"
+        domain:
+          - ["planning_id", "=", "REC: planning_copy.id"]
+          - ["type_id", "=", "REC: type_structural.id"]
+        save_as: "copy_structural_lines"
+        expect_count: 1

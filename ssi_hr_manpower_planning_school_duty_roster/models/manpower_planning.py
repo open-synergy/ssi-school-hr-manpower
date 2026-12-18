@@ -14,6 +14,39 @@ class ManpowerPlanning(models.Model):
     _name = "manpower_planning"
     _inherit = ["manpower_planning"]
 
+    def copy_data(self, default=None):
+        """Copy the planning without the picket lines of the duty roster.
+
+        A picket line imported from the duty roster is not copied: the
+        link to the duty roster line is not copied, and a picket line
+        without the link is rejected. The other additional assignment
+        lines are copied as usual. The copy imports the duty roster
+        again with the **Import Duty Roster** button. A value given for
+        ``assignment_ids`` in ``default`` is used as it is.
+
+        :param default: values that override the copied values
+        :return: list with a dict of the values of the copy
+        """
+        self.ensure_one()
+        default = dict(default or {})
+        if "assignment_ids" not in default:
+            lines = self.assignment_ids.sorted("id").filtered(
+                lambda line: not self._is_duty_roster_line(line)
+            )
+            default["assignment_ids"] = [
+                (0, 0, vals) for vals in (line.copy_data()[0] for line in lines) if vals
+            ]
+        return super().copy_data(default=default)
+
+    def _is_duty_roster_line(self, line):
+        """Tell whether an assignment line is a picket line of the roster.
+
+        :param line: a ``manpower_planning_assignment`` record
+        :return: True when the line is linked to a duty roster line or
+            is of the picket category
+        """
+        return bool(line.duty_roster_line_id or line.category == "picket")
+
     def action_import_duty_roster(self):
         """Add assignment lines for the picket duties of the duty roster.
 
