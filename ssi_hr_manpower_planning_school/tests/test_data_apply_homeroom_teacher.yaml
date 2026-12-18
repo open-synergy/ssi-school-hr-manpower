@@ -491,7 +491,7 @@ scenarios:
         asserts:
           teacher_id:
             type: "value"
-            expected: false
+            operator: "is_falsy"
       - step: "The overwrite is reported with the old teacher"
         action: "assert"
         target: "wizard"
