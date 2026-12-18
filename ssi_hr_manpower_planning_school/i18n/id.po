@@ -17,22 +17,192 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_teaching.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a teaching assignment plan line\n"
+"Database ID: %s\n"
+"Problem: The final weekly hours are lower than zero\n"
+"Solution: Reduce the negative correction hours so that the final weekly\n"
+"hours are zero or more\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau mengubah baris rencana penugasan mengajar\n"
+"ID Basis Data: %s\n"
+"Masalah: Jam per minggu final lebih kecil dari nol\n"
+"Solusi: Kurangi jam koreksi yang negatif agar jam per minggu final bernilai "
+"nol atau lebih\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_assignment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update an additional assignment plan line\n"
+"Database ID: %s\n"
+"Problem: The final hours are lower than zero\n"
+"Solution: Reduce the negative correction hours so that the final hours\n"
+"are zero or more\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau mengubah baris rencana penugasan tambahan\n"
+"ID Basis Data: %s\n"
+"Masalah: Jam final lebih kecil dari nol\n"
+"Solusi: Kurangi jam koreksi yang negatif agar jam final bernilai nol atau "
+"lebih\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Generate teaching assignment\n"
+"Database ID: %s\n"
+"Problem: Manpower planning is not done, has no school or academic year, or\n"
+"the academic term is not a term of its academic year\n"
+"Solution: Select a done manpower planning with a school and an academic\n"
+"year, and an academic term of that year\n"
+msgstr ""
+"\n"
+"Konteks: Membuat penugasan mengajar\n"
+"ID Basis Data: %s\n"
+"Masalah: Perencanaan tenaga kerja belum selesai, tidak memiliki sekolah atau "
+"tahun ajaran, atau\n"
+"semester bukan semester pada tahun ajarannya\n"
+"Solusi: Pilih perencanaan tenaga kerja yang sudah selesai dengan sekolah dan "
+"tahun ajaran,\n"
+"serta semester pada tahun tersebut\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Import homeroom teachers\n"
+"Database ID: %s\n"
+"Problem: Manpower planning is not in draft, has no school or academic\n"
+"year, or the school has no homeroom teacher assignment type\n"
+"Solution: Select a school and an academic year on a draft manpower\n"
+"planning, and set the MPP Homeroom Teacher Type on the school before\n"
+"the import\n"
+msgstr ""
+"\n"
+"Konteks: Impor wali kelas\n"
+"ID Basis Data: %s\n"
+"Masalah: Perencanaan tenaga kerja tidak berstatus draf, tidak memiliki "
+"sekolah atau tahun ajaran, atau sekolah tidak memiliki jenis penugasan wali "
+"kelas\n"
+"Solusi: Pilih sekolah dan tahun ajaran pada perencanaan tenaga kerja "
+"berstatus draf, dan atur Jenis Wali Kelas MPP pada sekolah sebelum impor\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/school.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save school\n"
+"Database ID: %s\n"
+"Problem: The MPP teacher job position is not a teacher job position\n"
+"Solution: Select a job position of a teacher job family\n"
+msgstr ""
+"\n"
+"Konteks: Menyimpan sekolah\n"
+"ID Basis Data: %s\n"
+"Masalah: Jabatan guru MPP bukan jabatan guru\n"
+"Solusi: Pilih jabatan dari rumpun jabatan guru\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/school.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save school\n"
+"Database ID: %s\n"
+"Problem: The assignment type of %s has a wrong category or hour basis\n"
+"Solution: Select a type of the required category counted per week\n"
+msgstr ""
+"\n"
+"Konteks: Menyimpan sekolah\n"
+"ID Basis Data: %s\n"
+"Masalah: Jenis penugasan %s memiliki kategori atau basis jam yang salah\n"
+"Solusi: Pilih jenis dengan kategori yang dibutuhkan dan dihitung per minggu\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__planning_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__planning_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__planning_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__planning_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__planning_id
 msgid "# Manpower Planning"
 msgstr "# Perencanaan Tenaga Kerja"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_assignment_type__category__binpres_academic
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_summary__category__binpres_academic
 msgid "Academic Achievement Coaching"
 msgstr "Pembinaan Prestasi Akademik"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__academic_term_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__academic_term_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__academic_term_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__academic_term_id
+msgid "Academic Term"
+msgstr "Semester"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__academic_year_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__academic_year_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__academic_year_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__academic_year_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary__academic_year_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__academic_year_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__academic_year_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__academic_year_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_subject_need_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_workload_view_search
+#, python-format
 msgid "Academic Year"
 msgstr "Tahun Ajaran"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__academic_term_id
+msgid "Academic term (semester) the teaching assignments are made for."
+msgstr "Semester tempat penugasan mengajar dibuat."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__allowed_academic_term_ids
+msgid ""
+"Academic terms that can be selected, following the academic year of the "
+"planning."
+msgstr "Semester yang dapat dipilih, mengikuti tahun ajaran perencanaan."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__academic_year_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__academic_year_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_summary__academic_year_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__academic_year_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__academic_year_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__academic_year_id
+msgid "Academic year of the manpower planning."
+msgstr "Tahun ajaran perencanaan tenaga kerja."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__academic_year_id
+msgid ""
+"Academic year of the planning. Only the academic terms of that year can be "
+"selected."
+msgstr ""
+"Tahun ajaran perencanaan. Hanya semester pada tahun tersebut yang dapat "
+"dipilih."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__academic_year_id
@@ -45,39 +215,59 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_needaction
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_needaction
 msgid "Action Needed"
 msgstr "Perlu Tindakan"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__active
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__active
 msgid "Active"
 msgstr "Aktif"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_line_id
+msgid ""
+"Active main line of the school teaching assignments that teaches this class "
+"and subject in the term. Empty when nothing is assigned."
+msgstr ""
+"Baris utama aktif pada penugasan mengajar sekolah yang mengajar kelas dan "
+"mata pelajaran ini pada semester tersebut. Kosong bila belum ada yang "
+"ditugaskan."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_ids
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__activity_ids
 msgid "Activities"
 msgstr "Aktivitas"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_exception_decoration
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "Dekorasi Pengecualian Aktivitas"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_state
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__activity_state
 msgid "Activity State"
 msgstr "Status Aktivitas"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_type_icon
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "Ikon Jenis Aktivitas"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_weekly_hours
+msgid "Actual Hours"
+msgstr "Jam Realisasi"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_employee_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
+msgid "Actual Teacher"
+msgstr "Guru Realisasi"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__difference_weekly_hours
+msgid "Actual hours minus the planned hours."
+msgstr "Jam realisasi dikurangi jam rencana."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_assignment
@@ -85,15 +275,24 @@ msgid "Additional Assignment Plan"
 msgstr "Rencana Penugasan Tambahan"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__assignment_ids
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+#, python-format
 msgid "Additional Assignments"
 msgstr "Penugasan Tambahan"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_assignment_type__category__additional
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_summary__category__additional
 msgid "Additional Duty"
 msgstr "Tugas Tambahan"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__allowed_academic_term_ids
+msgid "Allowed Academic Terms"
+msgstr "Semester yang Diizinkan"
 
 #. module: ssi_hr_manpower_planning_school
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_assignment_type_view_form
@@ -106,12 +305,18 @@ msgid "Assignment Hours per Day"
 msgstr "Jam Penugasan per Hari"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__assignment_weekly_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Assignment Hours per Week"
 msgstr "Jam Penugasan per Minggu"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__type_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Assignment Type"
 msgstr "Jenis Penugasan"
 
@@ -122,13 +327,63 @@ msgid "Assignment Types"
 msgstr "Jenis Penugasan"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_binpres_academic_type_id
+msgid ""
+"Assignment type of the academic achievement coaching. It is used by the "
+"import of the achievement coaching. The category must be academic "
+"achievement coaching and the hours are counted per week."
+msgstr ""
+"Jenis penugasan pembinaan prestasi akademik. Dipakai oleh impor pembinaan "
+"prestasi. Kategorinya harus pembinaan prestasi akademik dan jamnya dihitung "
+"per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_extracurricular_type_id
+msgid ""
+"Assignment type of the extracurricular coach. It is used by the import of "
+"the extracurricular. The category must be extracurricular coach and the "
+"hours are counted per week."
+msgstr ""
+"Jenis penugasan pembina ekstrakurikuler. Dipakai oleh impor ekstrakurikuler. "
+"Kategorinya harus pembina ekstrakurikuler dan jamnya dihitung per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_homeroom_type_id
+msgid ""
+"Assignment type of the homeroom teacher. It is used by the import of the "
+"homeroom teachers. The category must be additional duty and the hours are "
+"counted per week."
+msgstr ""
+"Jenis penugasan wali kelas. Dipakai oleh impor wali kelas. Kategorinya harus "
+"tugas tambahan dan jamnya dihitung per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_binpres_non_academic_type_id
+msgid ""
+"Assignment type of the non-academic achievement coaching. It is used by the "
+"import of the achievement coaching. The category must be non-academic "
+"achievement coaching and the hours are counted per week."
+msgstr ""
+"Jenis penugasan pembinaan prestasi non-akademik. Dipakai oleh impor "
+"pembinaan prestasi. Kategorinya harus pembinaan prestasi non-akademik dan "
+"jamnya dihitung per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_picket_type_id
+msgid ""
+"Assignment type of the picket duty. It is used by the import of the duty "
+"roster. The category must be picket and the hours are counted per week."
+msgstr ""
+"Jenis penugasan piket. Dipakai oleh impor jadwal piket. Kategorinya harus "
+"piket dan jamnya dihitung per minggu."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_assignment__position__assistant
 msgid "Assistant Coach"
 msgstr "Asisten Pelatih"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_attachment_count
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_attachment_count
 msgid "Attachment Count"
 msgstr "Jumlah Lampiran"
 
@@ -138,13 +393,21 @@ msgid "Branch of the selected school, copied from the school."
 msgstr "Cabang dari sekolah yang dipilih, disalin dari sekolah."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_need__state__cancel
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_realization__state__cancel
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teacher_realization__state__cancel
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__state__cancel
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_workload__state__cancel
 msgid "Cancelled"
 msgstr "Dibatalkan"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__category
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__category
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary__category
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Category"
 msgstr "Kategori"
 
@@ -164,17 +427,46 @@ msgid "Checked automatically when no teacher is selected."
 msgstr "Dicentang otomatis bila tidak ada guru yang dipilih."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__is_generated
+msgid ""
+"Checked when the assignment line was generated from the teaching line of the "
+"planning."
+msgstr ""
+"Dicentang bila baris penugasan dibuat dari baris mengajar pada perencanaan."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__is_teacher
+msgid ""
+"Checked when the employee has at least one teaching line in the planning, as "
+"teacher or as co-teacher."
+msgstr ""
+"Dicentang bila karyawan memiliki setidaknya satu baris mengajar pada "
+"perencanaan, sebagai guru atau sebagai guru pendamping."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__is_imported
 msgid ""
-"Checked when the line was created by an import. An imported line is "
-"locked on the employee and the hours; use the correction hours to adjust "
-"the figure."
+"Checked when the line was created by an import. An imported line is locked "
+"on the employee and the hours; use the correction hours to adjust the figure."
 msgstr ""
 "Dicentang bila baris dibuat oleh impor. Baris hasil impor terkunci pada "
 "pegawai dan jam; gunakan jam koreksi untuk menyesuaikan angkanya."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__grade_class_id
+msgid "Class"
+msgstr "Kelas"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__grade_class_id
+msgid "Class the subject is planned or actually taught in."
+msgstr "Kelas tempat mata pelajaran direncanakan atau benar-benar diajarkan."
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__grade_class_ids
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Classes"
 msgstr "Kelas"
 
@@ -188,9 +480,31 @@ msgstr ""
 "satu baris dari mata pelajaran yang sama dalam satu perencanaan."
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Classes skipped, no homeroom in the term"
+msgstr "Kelas dilewati, tidak ada rombel pada semester"
+
+#. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.generate_teaching_assignment_view_form
+msgid "Close"
+msgstr "Tutup"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__co_employee_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Co-Teacher"
 msgstr "Guru Pendamping"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__co_teaching_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
+msgid "Co-Teaching Hours"
+msgstr "Jam Guru Pendamping"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__co_teaching_count
@@ -203,33 +517,52 @@ msgid "Coach"
 msgstr "Pelatih"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__binpres_plan_hours
+msgid "Coaching Plan Hours"
+msgstr "Jam Rencana Pembinaan"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__binpres_realization_hours
+msgid "Coaching Realization Hours"
+msgstr "Jam Realisasi Pembinaan"
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__code
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__code
 msgid "Code"
 msgstr "Kode"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__company_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__company_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__company_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__company_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__company_id
 msgid "Company"
 msgstr "Perusahaan"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__company_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__company_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__company_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__company_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__company_id
 msgid "Company of the manpower planning."
 msgstr "Perusahaan pemilik perencanaan tenaga kerja."
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__correction_hours
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__correction_weekly_hours
-#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.report_ssi_hr_manpower_planning_manpower_planning_summary_templates
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Correction Hours"
 msgstr "Jam Koreksi"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__correction_hours
 msgid ""
-"Correction of the Hours. It can be negative. The Hours stay as "
-"calculated; only the Final Hours include the correction."
+"Correction of the Hours. It can be negative. The Hours stay as calculated; "
+"only the Final Hours include the correction."
 msgstr ""
 "Koreksi atas Jam. Dapat bernilai negatif. Jam tetap sesuai hasil hitung; "
 "hanya Jam Final yang memuat koreksi."
@@ -237,33 +570,31 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__correction_weekly_hours
 msgid ""
-"Correction of the Total Weekly Hours. It can be negative. The Total "
-"Weekly Hours stay as calculated; only the Final Weekly Hours include the "
-"correction."
+"Correction of the Total Weekly Hours. It can be negative. The Total Weekly "
+"Hours stay as calculated; only the Final Weekly Hours include the correction."
 msgstr ""
 "Koreksi atas Total Jam per Minggu. Dapat bernilai negatif. Total Jam per "
 "Minggu tetap sesuai hasil hitung; hanya Jam per Minggu Final yang memuat "
 "koreksi."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__create_uid
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__create_uid
 msgid "Created by"
 msgstr "Dibuat oleh"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__create_date
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__create_date
 msgid "Created on"
 msgstr "Dibuat pada"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__curriculum_id
-#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_curriculum_view_form
 msgid "Curriculum"
 msgstr "Kurikulum"
 
@@ -271,17 +602,6 @@ msgstr "Kurikulum"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__curriculum_line_id
 msgid "Curriculum Line"
 msgstr "Baris Kurikulum"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__curriculum_id
-msgid "Curriculum this manpower planning follows. Optional."
-msgstr "Kurikulum yang diikuti perencanaan tenaga kerja ini. Opsional."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.actions.act_window,name:ssi_hr_manpower_planning_school.manpower_planning_curriculum_action
-#: model:ir.ui.menu,name:ssi_hr_manpower_planning_school.manpower_planning_curriculum_menu
-msgid "Curriculums"
-msgstr "Kurikulum"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__date_end
@@ -299,41 +619,103 @@ msgid "Default Hours"
 msgstr "Jam Bawaan"
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__description
-msgid "Description"
-msgstr "Deskripsi"
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__homeroom_realization_hours
+msgid ""
+"Default hours of the homeroom teacher type of the school for every open "
+"homeroom of the term the employee leads."
+msgstr ""
+"Jam bawaan jenis wali kelas pada sekolah untuk setiap rombel terbuka pada "
+"semester yang dipimpin karyawan."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__difference_weekly_hours
+msgid "Difference"
+msgstr "Selisih"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__difference_teacher_need
+msgid "Difference Teacher Need"
+msgstr "Selisih Kebutuhan Guru"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__display_name
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__display_name
 msgid "Display Name"
 msgstr "Nama Tampilan"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_need__state__done
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_realization__state__done
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teacher_realization__state__done
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__state__done
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_workload__state__done
 msgid "Done"
 msgstr "Selesai"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__planning_id
+msgid ""
+"Done manpower planning whose teaching lines are turned into teaching "
+"assignments."
+msgstr ""
+"Perencanaan tenaga kerja berstatus selesai yang baris mengajarnya dijadikan "
+"penugasan mengajar."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_need__state__draft
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_realization__state__draft
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teacher_realization__state__draft
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__state__draft
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_workload__state__draft
 msgid "Draft"
 msgstr "Draf"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__employee_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__employee_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__employee_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teacher_realization_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_workload_view_search
+#, python-format
 msgid "Employee"
 msgstr "Karyawan"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_employee_id
+msgid ""
+"Employee of the teacher of the assignment line. Empty when nothing is "
+"assigned."
+msgstr ""
+"Karyawan dari guru pada baris penugasan. Kosong bila belum ada yang "
+"ditugaskan."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__employee_id
+msgid "Employee the hours are recapped for."
+msgstr "Karyawan yang jamnya direkap."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__employee_id
-msgid "Employee the workload is recapped for."
-msgstr "Pegawai yang beban kerjanya direkap."
+msgid ""
+"Employee the workload is recapped for. Empty on the row that gathers the "
+"vacant lines of the planning."
+msgstr ""
+"Karyawan yang beban kerjanya direkap. Kosong pada baris yang menghimpun "
+"baris lowong pada perencanaan."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__co_employee_id
@@ -353,19 +735,141 @@ msgid "Employee who teaches. Leave empty when the line is vacant."
 msgstr "Pegawai yang mengajar. Kosongkan bila baris ini lowong."
 
 #. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teacher_realization_view_search
+msgid "Excess"
+msgstr "Kelebihan"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__excess_weekly_hours
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__excess_weekly_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
+msgid "Excess Weekly Hours"
+msgstr "Kelebihan Jam per Minggu"
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_assignment_type__category__extracurricular
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_summary__category__extracurricular
 msgid "Extracurricular Coach"
 msgstr "Pelatih Ekstrakurikuler"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__extracurricular_plan_hours
+msgid "Extracurricular Plan Hours"
+msgstr "Jam Rencana Ekstrakurikuler"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__extracurricular_realization_hours
+msgid "Extracurricular Realization Hours"
+msgstr "Jam Realisasi Ekstrakurikuler"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
+msgid "Filled"
+msgstr "Terisi"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
+msgid "Filled (%)"
+msgstr "Terisi (%)"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__final_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Final Hours"
 msgstr "Jam Final"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__final_weekly_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Final Weekly Hours"
 msgstr "Jam per Minggu Final"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__assignment_daily_hours
+msgid ""
+"Final hours of the assignment lines counted per day. They are not part of "
+"the total weekly hours."
+msgstr ""
+"Jam final baris penugasan yang dihitung per hari. Tidak termasuk dalam total "
+"jam per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__assignment_weekly_hours
+msgid "Final hours of the assignment lines other than picket counted per week."
+msgstr "Jam final baris penugasan selain piket yang dihitung per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__picket_weekly_hours
+msgid ""
+"Final hours of the picket assignment lines counted per week, as imported "
+"from the duty roster and corrected."
+msgstr ""
+"Jam final baris penugasan piket yang dihitung per minggu, sesuai impor "
+"jadwal piket dan koreksinya."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__binpres_plan_hours
+msgid ""
+"Final weekly hours of the academic and non-academic achievement coaching "
+"assignment lines of the employee that fall in the term."
+msgstr ""
+"Jam per minggu final baris penugasan pembinaan prestasi akademik dan non-"
+"akademik milik karyawan yang jatuh pada semester tersebut."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__extracurricular_plan_hours
+msgid ""
+"Final weekly hours of the extracurricular coach assignment lines of the "
+"employee that fall in the term."
+msgstr ""
+"Jam per minggu final baris penugasan pelatih ekstrakurikuler milik karyawan "
+"yang jatuh pada semester tersebut."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__homeroom_plan_hours
+msgid ""
+"Final weekly hours of the homeroom teacher assignment lines of the employee "
+"that fall in the term."
+msgstr ""
+"Jam per minggu final baris penugasan wali kelas milik karyawan yang jatuh "
+"pada semester tersebut."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__other_plan_hours
+msgid ""
+"Final weekly hours of the other assignment lines of the employee that fall "
+"in the term. There is no realization of them."
+msgstr ""
+"Jam per minggu final baris penugasan lainnya milik karyawan yang jatuh pada "
+"semester tersebut. Tidak ada realisasinya."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__picket_plan_hours
+msgid ""
+"Final weekly hours of the picket assignment lines of the employee that fall "
+"in the term."
+msgstr ""
+"Jam per minggu final baris penugasan piket milik karyawan yang jatuh pada "
+"semester tersebut."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__teaching_plan_hours
+msgid ""
+"Final weekly hours of the teaching lines of the planning that name the "
+"employee as teacher."
+msgstr ""
+"Jam per minggu final baris mengajar pada perencanaan yang menyebut karyawan "
+"sebagai guru."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__date_start
@@ -374,32 +878,23 @@ msgstr "Hari pertama penugasan. Opsional."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_follower_ids
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_follower_ids
 msgid "Followers"
 msgstr "Pengikut"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_channel_ids
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_channel_ids
 msgid "Followers (Channels)"
 msgstr "Pengikut (Saluran)"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_partner_ids
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Pengikut (Mitra)"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_type_icon
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__description
-msgid "Free-form description of the curriculum."
-msgstr "Deskripsi bebas tentang kurikulum."
+msgstr "Ikon Font Awesome, mis. fa-tasks"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__notes
@@ -412,9 +907,46 @@ msgid "Free-form remarks about this teaching line."
 msgstr "Catatan bebas tentang baris mengajar ini."
 
 #. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.generate_teaching_assignment_view_form
+msgid "Generate"
+msgstr "Buat"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+#, python-format
+msgid "Generate Teaching Assignment"
+msgstr "Buat Penugasan Mengajar"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_generate_teaching_assignment
+msgid "Generate Teaching Assignment from Manpower Planning"
+msgstr "Buat Penugasan Mengajar dari Perencanaan Tenaga Kerja"
+
+#. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Generate from Curriculum"
+msgstr "Buat dari Kurikulum"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__is_generated
+msgid "Generated"
+msgstr "Dibuat"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__grade_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__grade_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Grade"
 msgstr "Tingkat"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__grade_id
+msgid "Grade of the class."
+msgstr "Tingkat kelas."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__grade_id
@@ -422,8 +954,32 @@ msgid "Grade the subject is taught on."
 msgstr "Tingkat tempat mata pelajaran diajarkan."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__homeroom_plan_hours
+msgid "Homeroom Plan Hours"
+msgstr "Jam Rencana Wali Kelas"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__homeroom_realization_hours
+msgid "Homeroom Realization Hours"
+msgstr "Jam Realisasi Wali Kelas"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__homeroom_ids
+msgid "Homerooms"
+msgstr "Rombel"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Homerooms and subjects skipped, already taken"
+msgstr "Rombel dan mata pelajaran dilewati, sudah diambil"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__hour_basis
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__hour_basis
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Hour Basis"
 msgstr "Dasar Jam"
 
@@ -433,9 +989,18 @@ msgid "Hour basis of the assignment type, copied from the type."
 msgstr "Dasar jam jenis penugasan, disalin dari jenisnya."
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Hours"
 msgstr "Jam"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__realization_state__hours_changed
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
+msgid "Hours Changed"
+msgstr "Jam Berubah"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__default_hours
@@ -445,30 +1010,6 @@ msgid ""
 msgstr ""
 "Jam yang disalin ke baris penugasan baru jenis ini. Jam pada baris masih "
 "dapat diubah."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__assignment_daily_hours
-msgid ""
-"Final hours of the assignment lines counted per day. They are not part of "
-"the total weekly hours."
-msgstr ""
-"Jam final baris penugasan yang dihitung per hari. Tidak termasuk dalam "
-"total jam per minggu."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__assignment_weekly_hours
-msgid ""
-"Final hours of the assignment lines other than picket counted per week."
-msgstr "Jam final baris penugasan selain piket yang dihitung per minggu."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__picket_weekly_hours
-msgid ""
-"Final hours of the picket assignment lines counted per week, as imported "
-"from the duty roster and corrected."
-msgstr ""
-"Jam final baris penugasan piket yang dihitung per minggu, sesuai impor "
-"jadwal piket dan koreksinya."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__hours
@@ -485,44 +1026,52 @@ msgid ""
 "Hours plus the correction hours. Only this figure is used by the workload "
 "and the printed report."
 msgstr ""
-"Jam ditambah jam koreksi. Hanya angka ini yang dipakai oleh beban kerja "
-"dan laporan cetak."
+"Jam ditambah jam koreksi. Hanya angka ini yang dipakai oleh beban kerja dan "
+"laporan cetak."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__id
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__id
 msgid "ID"
 msgstr "ID"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_exception_icon
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__activity_exception_icon
 msgid "Icon"
 msgstr "Ikon"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_exception_icon
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "Ikon untuk menandai aktivitas pengecualian."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_needaction
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_unread
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_needaction
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_unread
 msgid "If checked, new messages require your attention."
 msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_has_error
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
+
+#. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Import Homeroom Teachers"
+msgstr "Impor Wali Kelas"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__is_imported
@@ -531,15 +1080,29 @@ msgstr "Diimpor"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_is_follower
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_is_follower
 msgid "Is Follower"
 msgstr "Adalah Pengikut"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__is_teacher
+msgid "Is Teacher"
+msgstr "Adalah Guru"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__job_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__job_id
 msgid "Job Position"
 msgstr "Jabatan"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_teacher_job_id
+msgid ""
+"Job position of the teachers of this school. The teaching lines of a "
+"manpower planning of the school carry it, so the teaching rows of the "
+"summary have a job position."
+msgstr ""
+"Jabatan guru di sekolah ini. Baris mengajar pada perencanaan tenaga kerja "
+"sekolah membawanya, sehingga baris mengajar pada ringkasan memiliki jabatan."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__job_id
@@ -556,27 +1119,49 @@ msgstr ""
 "penugasan dan field yang ditampilkan."
 
 #. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teacher_realization_view_search
+msgid "Lack"
+msgstr "Kekurangan"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__lack_weekly_hours
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__lack_weekly_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
+msgid "Lacking Weekly Hours"
+msgstr "Kekurangan Jam per Minggu"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type____last_update
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school____last_update
 msgid "Last Modified on"
 msgstr "Terakhir Diubah pada"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__write_uid
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__write_uid
 msgid "Last Updated by"
 msgstr "Terakhir Diperbarui oleh"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__write_date
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__write_date
 msgid "Last Updated on"
 msgstr "Terakhir Diperbarui pada"
@@ -594,34 +1179,102 @@ msgstr "Jam pelajaran per minggu yang diajarkan di setiap kelas. Minimal 1."
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__curriculum_line_id
 msgid ""
-"Line of the school curriculum this plan line was generated from. A "
-"generated line is locked on the subject, the grade, the classes and the "
-"hours; use the correction hours to adjust the figure."
+"Line of the school curriculum this plan line was generated from. A generated "
+"line is locked on the subject, the grade, the classes and the hours; use the "
+"correction hours to adjust the figure."
 msgstr ""
 "Baris kurikulum sekolah tempat baris rencana ini dibuat. Baris hasil "
-"pembuatan terkunci pada mata pelajaran, tingkat, kelas, dan jam; gunakan "
-"jam koreksi untuk menyesuaikan angkanya."
+"pembuatan terkunci pada mata pelajaran, tingkat, kelas, dan jam; gunakan jam "
+"koreksi untuk menyesuaikan angkanya."
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Lines added to a draft teaching assignment of"
+msgstr "Baris ditambahkan ke penugasan mengajar draft milik"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__teaching_assignment_line_ids
 msgid ""
-"Lines of the school teaching assignment this plan line was imported from. "
-"A line with imported lines is locked on the teacher, the subject, the "
-"grade, the classes and the hours; use the correction hours to adjust the "
-"figure."
+"Lines of the school teaching assignment generated from this plan line. A "
+"line with linked lines is locked on the teacher, the subject, the grade, the "
+"classes and the hours; use the correction hours to adjust the figure."
 msgstr ""
-"Baris penugasan mengajar sekolah tempat baris rencana ini diimpor. Baris "
-"yang memiliki baris impor terkunci pada guru, mata pelajaran, tingkat, "
+"Baris penugasan mengajar sekolah yang dibuat dari baris rencana ini. Baris "
+"yang memiliki baris terkait terkunci pada guru, mata pelajaran, tingkat, "
 "kelas, dan jam; gunakan jam koreksi untuk menyesuaikan angkanya."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_binpres_academic_type_id
+msgid "MPP Academic Coaching Type"
+msgstr "Jenis Pembinaan Akademik MPP"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_extracurricular_type_id
+msgid "MPP Extracurricular Type"
+msgstr "Jenis Ekstrakurikuler MPP"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_homeroom_type_id
+msgid "MPP Homeroom Teacher Type"
+msgstr "Jenis Wali Kelas MPP"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_binpres_non_academic_type_id
+msgid "MPP Non-Academic Coaching Type"
+msgstr "Jenis Pembinaan Non-Akademik MPP"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_picket_type_id
+msgid "MPP Picket Type"
+msgstr "Jenis Piket MPP"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_teacher_job_id
+msgid "MPP Teacher Job Position"
+msgstr "Jabatan Guru MPP"
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_main_attachment_id
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_main_attachment_id
 msgid "Main Attachment"
 msgstr "Lampiran Utama"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__mandatory_weekly_hours
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__mandatory_weekly_hours
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__mandatory_weekly_hours
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__mandatory_weekly_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
+msgid "Mandatory Weekly Hours"
+msgstr "Jam Wajib per Minggu"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__lack_weekly_hours
+msgid ""
+"Mandatory weekly hours minus the total realization hours, when positive. It "
+"is zero for an employee who has no teaching realization, and when the school "
+"has no mandatory hours."
+msgstr ""
+"Jam wajib per minggu dikurangi total jam realisasi, bila positif. Nol untuk "
+"karyawan yang tidak memiliki realisasi mengajar, dan bila sekolah tidak "
+"memiliki jam wajib."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__lack_weekly_hours
+msgid ""
+"Mandatory weekly hours minus the total weekly hours, when positive. It is "
+"zero for an employee who does not teach, and when the school has no "
+"mandatory weekly hours."
+msgstr ""
+"Jam wajib per minggu dikurangi total jam per minggu, bila positif. Nol untuk "
+"karyawan yang tidak mengajar, dan bila sekolah tidak memiliki jam wajib per "
+"minggu."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_subject_need_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_workload_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.school_view_form
 msgid "Manpower Planning"
@@ -634,10 +1287,39 @@ msgid "Manpower Planning Assignment Type"
 msgstr "Jenis Penugasan Perencanaan Tenaga Kerja"
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_curriculum
-#: model:res.groups,name:ssi_hr_manpower_planning_school.manpower_planning_curriculum_group
-msgid "Manpower Planning Curriculum"
-msgstr "Kurikulum Perencanaan Tenaga Kerja"
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_subject_need
+msgid "Manpower Planning Subject Need"
+msgstr "Kebutuhan Mata Pelajaran Perencanaan Tenaga Kerja"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_subject_realization
+msgid "Manpower Planning Subject Realization"
+msgstr "Realisasi Mata Pelajaran Perencanaan Tenaga Kerja"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_summary
+msgid "Manpower Planning Summary"
+msgstr "Ringkasan Perencanaan Tenaga Kerja"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_report_ssi_hr_manpower_planning_manpower_planning_summary
+msgid "Manpower Planning Summary Report"
+msgstr "Laporan Ringkasan Perencanaan Tenaga Kerja"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx
+msgid "Manpower Planning Summary XLSX Report"
+msgstr "Laporan XLSX Ringkasan Perencanaan Tenaga Kerja"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_teacher_realization
+msgid "Manpower Planning Teacher Realization"
+msgstr "Realisasi Guru Perencanaan Tenaga Kerja"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_teaching_realization
+msgid "Manpower Planning Teaching Realization"
+msgstr "Realisasi Mengajar Perencanaan Tenaga Kerja"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_workload
@@ -661,13 +1343,24 @@ msgid "Manpower planning document that owns this teaching line."
 msgstr "Dokumen perencanaan tenaga kerja yang memiliki baris mengajar ini."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__planning_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__planning_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__planning_id
+msgid "Manpower planning document the row belongs to."
+msgstr "Dokumen perencanaan tenaga kerja pemilik baris ini."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__planning_id
+msgid "Manpower planning document the teacher need belongs to."
+msgstr "Dokumen perencanaan tenaga kerja yang memiliki kebutuhan guru ini."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__planning_id
 msgid "Manpower planning document the workload belongs to."
 msgstr "Dokumen perencanaan tenaga kerja pemilik beban kerja."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__active
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__active
 msgid ""
 "Master data status\n"
 "\n"
@@ -676,10 +1369,16 @@ msgid ""
 "* Set master data as inactive if master data no longger needed,\n"
 "but master data already used on transaction"
 msgstr ""
+"Status data master\n"
+"\n"
+"* Data tidak aktif tidak dapat dipilih saat membuat transaksi baru\n"
+"* Transaksi dengan data master tidak aktif masih dapat dilihat\n"
+"* Setel data master menjadi tidak aktif jika data master tidak lagi "
+"diperlukan,\n"
+"tetapi data master sudah digunakan pada transaksi"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__code
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__code
 msgid ""
 "Master data unique identifier.\n"
 "\n"
@@ -688,62 +1387,86 @@ msgid ""
 "  Sequence template mush be set to perform this action\n"
 "  Only master data with '/' code will be assign automatic code"
 msgstr ""
+"Pengidentifikasi unik data master.\n"
+"\n"
+"* Isi dengan '/' jika Anda tidak memerlukan pengidentifikasi unik\n"
+"* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n"
+"  Template penomoran harus disetel untuk melakukan tindakan ini\n"
+"  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__realization_state__match
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
+msgid "Match"
+msgstr "Sesuai"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_has_error
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_has_error
 msgid "Message Delivery error"
 msgstr "Kesalahan Pengiriman Pesan"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_ids
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_ids
 msgid "Messages"
 msgstr "Pesan"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__my_activity_date_deadline
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "Batas Waktu Aktivitas Saya"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__name
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__name
 msgid "Name"
 msgstr "Nama"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
+msgid "Needed"
+msgstr "Dibutuhkan"
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_date_deadline
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "Batas Waktu Aktivitas Berikutnya"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_summary
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__activity_summary
 msgid "Next Activity Summary"
 msgstr "Ringkasan Aktivitas Berikutnya"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_type_id
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__activity_type_id
 msgid "Next Activity Type"
 msgstr "Jenis Aktivitas Berikutnya"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_assignment_type__category__binpres_non_academic
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_summary__category__binpres_non_academic
 msgid "Non-Academic Achievement Coaching"
 msgstr "Pembinaan Prestasi Non-Akademik"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_assignment_type__category__non_teacher
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_summary__category__non_teacher
 msgid "Non-Teacher"
 msgstr "Non-Guru"
 
 #. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
+msgid "Not Match"
+msgstr "Tidak Sesuai"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__realization_state__not_realized
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
+msgid "Not Realized"
+msgstr "Belum Terealisasi"
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__note
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__note
 msgid "Note"
 msgstr "Catatan"
 
@@ -754,13 +1477,21 @@ msgid "Notes"
 msgstr "Catatan"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Nothing was generated."
+msgstr "Tidak ada yang dibuat."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_needaction_counter
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Jumlah Tindakan"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__class_count
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Number of Classes"
 msgstr "Jumlah Kelas"
 
@@ -777,21 +1508,36 @@ msgstr "Jumlah kelas yang dipilih pada baris ini."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_has_error_counter
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_has_error_counter
 msgid "Number of errors"
 msgstr "Jumlah kesalahan"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_needaction_counter
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_needaction_counter
 msgid "Number of messages which requires an action"
 msgstr "Jumlah pesan yang memerlukan tindakan"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_has_error_counter
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "Jumlah pesan dengan kesalahan pengiriman"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__subject_realization_count
+msgid ""
+"Number of subject realization rows of this planning, one per subject and "
+"academic term."
+msgstr ""
+"Jumlah baris realisasi mata pelajaran pada perencanaan ini, satu per mata "
+"pelajaran dan semester."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__teacher_realization_count
+msgid ""
+"Number of teacher realization rows of this planning, one per employee and "
+"academic term."
+msgstr ""
+"Jumlah baris realisasi guru pada perencanaan ini, satu per karyawan dan "
+"semester."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__co_teaching_count
@@ -799,15 +1545,32 @@ msgid "Number of teaching lines the employee assists as co-teacher."
 msgstr "Jumlah baris mengajar yang didampingi pegawai sebagai guru pendamping."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__teaching_realization_count
+msgid ""
+"Number of teaching realization rows of this planning whose status is not "
+"Match."
+msgstr ""
+"Jumlah baris realisasi mengajar pada perencanaan ini yang statusnya bukan "
+"Sesuai."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_unread_counter
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_unread_counter
 msgid "Number of unread messages"
 msgstr "Jumlah pesan yang belum dibaca"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_need__state__open
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_realization__state__open
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teacher_realization__state__open
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__state__open
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_workload__state__open
 msgid "On Progress"
 msgstr "Dalam Proses"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__other_plan_hours
+msgid "Other Plan Hours"
+msgstr "Jam Rencana Lainnya"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_assignment_type__hour_basis__day
@@ -830,8 +1593,57 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_assignment_type__category__picket
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_summary__category__picket
 msgid "Picket"
 msgstr "Piket"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__picket_weekly_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
+msgid "Picket Hours per Week"
+msgstr "Jam Piket per Minggu"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__picket_plan_hours
+msgid "Picket Plan Hours"
+msgstr "Jam Rencana Piket"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__picket_realization_hours
+msgid "Picket Realization Hours"
+msgstr "Jam Realisasi Piket"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__plan_teacher_need
+msgid "Plan Teacher Need"
+msgstr "Kebutuhan Guru Rencana"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__plan_weekly_hours
+msgid "Plan Weekly Hours"
+msgstr "Jam per Minggu Rencana"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__plan_teacher_need
+msgid ""
+"Plan weekly hours divided by the mandatory weekly hours. It is zero when the "
+"school has no mandatory weekly hours."
+msgstr ""
+"Jam per minggu rencana dibagi jam wajib per minggu. Nol bila sekolah tidak "
+"memiliki jam wajib per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__plan_weekly_hours
+msgid "Planned Hours"
+msgstr "Jam Rencana"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__plan_employee_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
+msgid "Planned Teacher"
+msgstr "Guru Rencana"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__position
@@ -839,20 +1651,84 @@ msgid "Position"
 msgstr "Posisi"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__quantity_needed
+msgid "Quantity Needed"
+msgstr "Jumlah Dibutuhkan"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__realization_teacher_need
+msgid "Realization Teacher Need"
+msgstr "Kebutuhan Guru Realisasi"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__realization_weekly_hours
+msgid "Realization Weekly Hours"
+msgstr "Jam per Minggu Realisasi"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__difference_teacher_need
+msgid "Realization teacher need minus the plan teacher need."
+msgstr "Kebutuhan guru realisasi dikurangi kebutuhan guru rencana."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__realization_teacher_need
+msgid ""
+"Realization weekly hours divided by the mandatory weekly hours. It is zero "
+"when the school has no mandatory weekly hours."
+msgstr ""
+"Jam per minggu realisasi dibagi jam wajib per minggu. Nol bila sekolah tidak "
+"memiliki jam wajib per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_need__state__reject
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_realization__state__reject
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teacher_realization__state__reject
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__state__reject
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_workload__state__reject
 msgid "Rejected"
 msgstr "Ditolak"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__result_summary
+msgid ""
+"Report of what was made, added and skipped. It is also posted on the "
+"manpower planning."
+msgstr ""
+"Laporan tentang apa yang dibuat, ditambahkan, dan dilewati. Laporan ini juga "
+"diposting pada perencanaan tenaga kerja."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__user_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__user_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__user_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__user_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__user_id
 msgid "Responsible"
 msgstr "Penanggung Jawab"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_user_id
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__activity_user_id
 msgid "Responsible User"
 msgstr "Pengguna Penanggung Jawab"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__result_summary
+msgid "Result"
+msgstr "Hasil"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_state
+msgid ""
+"Result of the comparison, the first matching rule wins: Vacant Plan, the "
+"planned line has no teacher; Unplanned, assigned but not planned; Not "
+"Realized, planned but not assigned; Teacher Changed, another employee "
+"teaches; Hours Changed, the weekly hours differ; Match, nothing differs."
+msgstr ""
+"Hasil perbandingan, aturan pertama yang cocok yang berlaku: Rencana Kosong, "
+"baris rencana tidak memiliki guru; Tidak Direncanakan, ditugaskan tetapi "
+"tidak direncanakan; Belum Terealisasi, direncanakan tetapi tidak ditugaskan; "
+"Guru Berubah, karyawan lain yang mengajar; Jam Berubah, jam per minggu "
+"berbeda; Sesuai, tidak ada yang berbeda."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__position
@@ -864,12 +1740,29 @@ msgstr ""
 "ekstrakurikuler."
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#, python-format
+msgid "SCHOOL RECAP"
+msgstr "REKAP SEKOLAH"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__school_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__school_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__school_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary__school_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__school_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__school_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__school_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__school_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_subject_need_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_workload_view_search
+#, python-format
 msgid "School"
 msgstr "Sekolah"
 
@@ -879,11 +1772,41 @@ msgid "School Branch"
 msgstr "Cabang Sekolah"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
+msgid "School Recap"
+msgstr "Rekap Sekolah"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__curriculum_id
+msgid ""
+"School curriculum this manpower planning follows. It is filled with the open "
+"curriculum of the school and can be emptied. Optional."
+msgstr ""
+"Kurikulum sekolah yang diikuti perencanaan tenaga kerja ini. Diisi dengan "
+"kurikulum terbuka milik sekolah dan dapat dikosongkan. Opsional."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__homeroom_ids
+msgid ""
+"School homerooms this line was imported from. The homerooms of the same "
+"class and teacher in different terms of the academic year share one line."
+msgstr ""
+"Rombel sekolah tempat baris ini diimpor. Rombel dengan kelas dan guru yang "
+"sama pada semester berbeda dalam tahun ajaran yang sama berbagi satu baris."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__school_id
 msgid "School of the manpower planning, copied from the header."
 msgstr "Sekolah pada perencanaan tenaga kerja, disalin dari header."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__school_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__school_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_summary__school_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__school_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__school_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__school_id
 msgid "School of the manpower planning."
 msgstr "Sekolah pada perencanaan tenaga kerja."
@@ -894,28 +1817,66 @@ msgid "School unit this manpower planning is made for. Optional."
 msgstr "Unit sekolah tempat perencanaan tenaga kerja ini dibuat. Opsional."
 
 #. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_subject_realization_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teacher_realization_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
+msgid "Semester"
+msgstr "Semester"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__academic_term_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__academic_term_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__academic_term_id
+msgid "Semester of the academic year of the planning."
+msgstr "Semester pada tahun ajaran perencanaan."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_summary__category
+msgid "Source of the manpower lines the summary row is built from."
+msgstr "Sumber baris tenaga kerja yang menjadi dasar baris ringkasan."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__state
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__state
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__state
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__state
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__state
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_subject_need_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_workload_view_search
 msgid "State"
 msgstr "Status"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__state
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__state
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__state
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__state
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__state
 msgid "State of the manpower planning."
 msgstr "Status perencanaan tenaga kerja."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_state
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
+msgid "Status"
+msgstr "Status"
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_state
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Tanggal jatuh tempo telah berlalu\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas di masa depan."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_assignment_type__category__structural
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_summary__category__structural
 msgid "Structural"
 msgstr "Struktural"
 
@@ -929,9 +1890,40 @@ msgstr ""
 "pelatih ekstrakurikuler."
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__subject_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__subject_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__subject_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__subject_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_subject_need_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_subject_realization_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
+#, python-format
 msgid "Subject"
 msgstr "Mata Pelajaran"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__subject_need_ids
+msgid "Subject Needs"
+msgstr "Kebutuhan Mata Pelajaran"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.actions.act_window,name:ssi_hr_manpower_planning_school.manpower_planning_subject_realization_action
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Subject Realization"
+msgstr "Realisasi Mata Pelajaran"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__subject_realization_count
+msgid "Subject Realization Count"
+msgstr "Jumlah Realisasi Mata Pelajaran"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__subject_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__subject_id
+msgid "Subject that is planned or actually taught."
+msgstr "Mata pelajaran yang direncanakan atau benar-benar diajarkan."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__subject_id
@@ -939,17 +1931,161 @@ msgid "Subject that is taught. It must be applicable to the grade."
 msgstr "Mata pelajaran yang diajarkan. Harus berlaku untuk tingkat tersebut."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__subject_id
+msgid "Subject the teacher need is recapped for."
+msgstr "Mata pelajaran yang kebutuhan gurunya direkap."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__total_plan_hours
+msgid "Sum of all the plan hours of the employee in the term."
+msgstr "Jumlah seluruh jam rencana karyawan pada semester tersebut."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__total_realization_hours
+msgid "Sum of all the realization hours of the employee in the term."
+msgstr "Jumlah seluruh jam realisasi karyawan pada semester tersebut."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__total_weekly_hours
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__plan_weekly_hours
+msgid ""
+"Sum of the final weekly hours of the teaching lines of the subject in the "
+"planning."
+msgstr ""
+"Jumlah jam per minggu final baris mengajar mata pelajaran tersebut pada "
+"perencanaan."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__realization_weekly_hours
+msgid ""
+"Sum of the weekly hours of the active main lines of the school teaching "
+"assignments that teach the subject in the term."
+msgstr ""
+"Jumlah jam per minggu baris utama aktif pada penugasan mengajar sekolah yang "
+"mengajar mata pelajaran tersebut pada semester tersebut."
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__employee_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Teacher"
 msgstr "Guru"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__realization_state__teacher_changed
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
+msgid "Teacher Changed"
+msgstr "Guru Berubah"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__teacher_need
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Teacher Need"
+msgstr "Kebutuhan Guru"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.actions.act_window,name:ssi_hr_manpower_planning_school.manpower_planning_subject_need_action
+#: model:ir.ui.menu,name:ssi_hr_manpower_planning_school.manpower_planning_subject_need_menu
+msgid "Teacher Need per Subject"
+msgstr "Kebutuhan Guru per Mata Pelajaran"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.actions.act_window,name:ssi_hr_manpower_planning_school.manpower_planning_teacher_realization_action
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Teacher Realization"
+msgstr "Realisasi Guru"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__teacher_realization_count
+msgid "Teacher Realization Count"
+msgstr "Jumlah Realisasi Guru"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__job_id
+msgid ""
+"Teacher job position of the school of the manpower planning. It follows the "
+"school setting."
+msgstr ""
+"Jabatan guru dari sekolah pada perencanaan tenaga kerja. Mengikuti "
+"pengaturan sekolah."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__mandatory_weekly_hours
+msgid ""
+"Teacher mandatory weekly hours of the school of the planning. It is zero for "
+"an employee who does not teach."
+msgstr ""
+"Jam wajib guru per minggu pada sekolah perencanaan. Nol untuk karyawan yang "
+"tidak mengajar."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__mandatory_weekly_hours
+msgid ""
+"Teacher mandatory weekly hours of the school of the planning. It is zero for "
+"an employee who has no teaching realization in the term."
+msgstr ""
+"Jam wajib guru per minggu pada sekolah perencanaan. Nol untuk karyawan yang "
+"tidak memiliki realisasi mengajar pada semester tersebut."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__mandatory_weekly_hours
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__mandatory_weekly_hours
+msgid ""
+"Teacher mandatory weekly hours of the school of the planning. It is zero "
+"when the school has not set it."
+msgstr ""
+"Jam wajib guru per minggu pada sekolah perencanaan. Nol bila sekolah belum "
+"menetapkannya."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__subject_need_ids
+msgid "Teacher need recap per subject."
+msgstr "Rekap kebutuhan guru per mata pelajaran."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__plan_employee_id
+msgid ""
+"Teacher of the teaching line of the planning. Empty when the line is vacant "
+"or the teaching is not planned."
+msgstr ""
+"Guru pada baris mengajar perencanaan. Kosong bila baris lowong atau "
+"pengajaran tidak direncanakan."
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Teachers made from employees"
+msgstr "Guru dibuat dari karyawan"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Teachers skipped, assignment not in draft"
+msgstr "Guru dilewati, penugasan tidak berstatus draft"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_summary__category__teaching
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+#, python-format
 msgid "Teaching"
 msgstr "Pengajaran"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_line_id
+msgid "Teaching Assignment Line"
+msgstr "Baris Penugasan Mengajar"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__teaching_assignment_line_ids
+msgid "Teaching Assignment Lines"
+msgstr "Baris Penugasan Mengajar"
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_teaching
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__plan_teaching_id
 msgid "Teaching Assignment Plan"
 msgstr "Rencana Penugasan Mengajar"
 
@@ -959,9 +2095,33 @@ msgid "Teaching Assignments"
 msgstr "Penugasan Mengajar"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__teaching_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Teaching Hours"
 msgstr "Jam Mengajar"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__teaching_plan_hours
+msgid "Teaching Plan Hours"
+msgstr "Jam Rencana Mengajar"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.actions.act_window,name:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_action
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Teaching Realization"
+msgstr "Realisasi Mengajar"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__teaching_realization_count
+msgid "Teaching Realization Count"
+msgstr "Jumlah Realisasi Mengajar"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__teaching_realization_hours
+msgid "Teaching Realization Hours"
+msgstr "Jam Realisasi Mengajar"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__workload_ids
@@ -974,30 +2134,107 @@ msgid "Teaching assignment plan per subject, grade and class."
 msgstr "Rencana penugasan mengajar per mata pelajaran, tingkat, dan kelas."
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__total_weekly_hours
-msgid ""
-"Teaching hours plus the co-teaching hours plus the assignment hours "
-"counted per week plus the picket hours per week."
-msgstr ""
-"Jam mengajar ditambah jam co-teaching ditambah jam penugasan yang "
-"dihitung per minggu ditambah jam piket per minggu."
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Teaching assignments created"
+msgstr "Penugasan mengajar dibuat"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__total_weekly_hours
+msgid ""
+"Teaching hours plus the co-teaching hours plus the assignment hours counted "
+"per week plus the picket hours per week."
+msgstr ""
+"Jam mengajar ditambah jam co-teaching ditambah jam penugasan yang dihitung "
+"per minggu ditambah jam piket per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__plan_teaching_id
+msgid ""
+"Teaching line of the planning that plans this class and subject. Empty when "
+"the teaching is not planned."
+msgstr ""
+"Baris mengajar pada perencanaan yang merencanakan kelas dan mata pelajaran "
+"ini. Kosong bila pengajaran tidak direncanakan."
+
+#. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_subject_need_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_subject_realization_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teacher_realization_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_tree
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_workload_view_tree
 msgid "Total"
 msgstr "Total"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__total_class
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Total Classes"
 msgstr "Total Kelas"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__total_plan_hours
+msgid "Total Plan Hours"
+msgstr "Total Jam Rencana"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__total_realization_hours
+msgid "Total Realization Hours"
+msgstr "Total Jam Realisasi"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__total_weekly_hours
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__total_weekly_hours
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__total_weekly_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Total Weekly Hours"
 msgstr "Total Jam per Minggu"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__quantity_needed
+msgid ""
+"Total manpower needed, the sum of all formation lines and of all teaching "
+"and additional assignment lines. A co-teacher is not counted as a position."
+msgstr ""
+"Total tenaga kerja yang dibutuhkan, jumlah seluruh baris formasi serta "
+"seluruh baris mengajar dan penugasan tambahan. Guru pendamping tidak "
+"dihitung sebagai satu posisi."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__excess_weekly_hours
+msgid ""
+"Total realization hours minus the mandatory weekly hours, when positive. It "
+"is zero for an employee who has no teaching realization, and when the school "
+"has no mandatory hours."
+msgstr ""
+"Total jam realisasi dikurangi jam wajib per minggu, bila positif. Nol untuk "
+"karyawan yang tidak memiliki realisasi mengajar, dan bila sekolah tidak "
+"memiliki jam wajib."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__teacher_need
+msgid ""
+"Total weekly hours divided by the mandatory weekly hours. It is zero when "
+"the school has no mandatory weekly hours."
+msgstr ""
+"Total jam per minggu dibagi jam wajib per minggu. Nol bila sekolah tidak "
+"memiliki jam wajib per minggu."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__excess_weekly_hours
+msgid ""
+"Total weekly hours minus the mandatory weekly hours, when positive. It is "
+"zero for an employee who does not teach, and when the school has no "
+"mandatory weekly hours."
+msgstr ""
+"Total jam per minggu dikurangi jam wajib per minggu, bila positif. Nol untuk "
+"karyawan yang tidak mengajar, dan bila sekolah tidak memiliki jam wajib per "
+"minggu."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__final_weekly_hours
@@ -1005,8 +2242,8 @@ msgid ""
 "Total weekly hours plus the correction hours. Only this figure is used by "
 "the workload and the printed report."
 msgstr ""
-"Total jam per minggu ditambah jam koreksi. Hanya angka ini yang dipakai "
-"oleh beban kerja dan laporan cetak."
+"Total jam per minggu ditambah jam koreksi. Hanya angka ini yang dipakai oleh "
+"beban kerja dan laporan cetak."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__type_id
@@ -1017,54 +2254,131 @@ msgstr "Jenis penugasan. Menentukan kategori, dasar jam, dan jam bawaan."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_exception_decoration
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "Jenis aktivitas pengecualian pada data."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__realization_state__unplanned
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
+msgid "Unplanned"
+msgstr "Tidak Direncanakan"
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_unread
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_unread
 msgid "Unread Messages"
 msgstr "Pesan yang Belum Dibaca"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_unread_counter
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__message_unread_counter
 msgid "Unread Messages Counter"
 msgstr "Penghitung Pesan yang Belum Dibaca"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__user_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__user_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__user_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__user_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__user_id
 msgid "User responsible for the manpower planning."
 msgstr "Pengguna yang bertanggung jawab atas perencanaan tenaga kerja."
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary.py:0
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__is_vacant
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__is_vacant
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Vacant"
 msgstr "Kosong"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
+msgid "Vacant (%)"
+msgstr "Kosong (%)"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__realization_state__vacant
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
+msgid "Vacant Plan"
+msgstr "Rencana Kosong"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Vacant lines skipped"
+msgstr "Baris lowong dilewati"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_need__state__confirm
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_realization__state__confirm
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teacher_realization__state__confirm
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__state__confirm
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_workload__state__confirm
 msgid "Waiting for Approval"
 msgstr "Menunggu Persetujuan"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__website_message_ids
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__website_message_ids
 msgid "Website Messages"
 msgstr "Pesan Situs Web"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__website_message_ids
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_curriculum__website_message_ids
 msgid "Website communication history"
 msgstr "Riwayat komunikasi situs web"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__weekly_hours
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
+#, python-format
 msgid "Weekly Hours per Class"
 msgstr "Jam per Minggu per Kelas"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__binpres_realization_hours
+msgid ""
+"Weekly achievement coaching hours actually done. It stays zero until a "
+"module that records the coaching adds its source."
+msgstr ""
+"Jam pembinaan prestasi per minggu yang benar-benar dilaksanakan. Tetap nol "
+"sampai modul yang mencatat pembinaan menambahkan sumbernya."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__extracurricular_realization_hours
+msgid ""
+"Weekly extracurricular hours actually done. It stays zero until a module "
+"that records the activities adds its source."
+msgstr ""
+"Jam ekstrakurikuler per minggu yang benar-benar dilaksanakan. Tetap nol "
+"sampai modul yang mencatat kegiatan menambahkan sumbernya."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__teaching_realization_hours
+msgid ""
+"Weekly hours of the active main lines of the school teaching assignments of "
+"the employee in the term."
+msgstr ""
+"Jam per minggu baris utama aktif pada penugasan mengajar sekolah milik "
+"karyawan pada semester tersebut."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_weekly_hours
+msgid ""
+"Weekly hours of the assignment line. It is zero when nothing is assigned."
+msgstr "Jam per minggu baris penugasan. Nol bila belum ada yang ditugaskan."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__co_teaching_hours
+msgid ""
+"Weekly hours of the teaching lines the employee assists as co-teacher, "
+"multiplied by the co-teaching hour factor of the school of the planning."
+msgstr ""
+"Jam per minggu baris mengajar yang didampingi karyawan sebagai guru "
+"pendamping, dikalikan faktor jam guru pendamping pada sekolah perencanaan."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__teaching_hours
@@ -1077,7 +2391,28 @@ msgid "Weekly hours per class multiplied by the number of classes."
 msgstr "Jam per minggu per kelas dikalikan jumlah kelas."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__plan_weekly_hours
+msgid ""
+"Weekly hours per class of the teaching line of the planning. It is zero when "
+"the teaching is not planned."
+msgstr ""
+"Jam per minggu per kelas pada baris mengajar perencanaan. Nol bila "
+"pengajaran tidak direncanakan."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__picket_realization_hours
+msgid ""
+"Weekly picket hours actually done. It stays zero until a module that records "
+"the picket duty adds its source."
+msgstr ""
+"Jam piket per minggu yang benar-benar dilaksanakan. Tetap nol sampai modul "
+"yang mencatat tugas piket menambahkan sumbernya."
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+#, python-format
 msgid "Workload"
 msgstr "Beban Kerja"
 
@@ -1085,348 +2420,3 @@ msgstr "Beban Kerja"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__workload_ids
 msgid "Workloads"
 msgstr "Beban Kerja"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_teacher_job_id
-msgid "MPP Teacher Job Position"
-msgstr "Jabatan Guru MPP"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_teacher_job_id
-msgid ""
-"Job position of the teachers of this school. The teaching lines of a "
-"manpower planning of the school carry it, so the teaching rows of the "
-"summary have a job position."
-msgstr ""
-"Jabatan guru di sekolah ini. Baris mengajar pada perencanaan tenaga "
-"kerja sekolah membawanya, sehingga baris mengajar pada ringkasan "
-"memiliki jabatan."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_homeroom_type_id
-msgid "MPP Homeroom Teacher Type"
-msgstr "Jenis Wali Kelas MPP"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_homeroom_type_id
-msgid ""
-"Assignment type of the homeroom teacher. It is used by the import of the"
-" homeroom teachers. The category must be additional duty and the hours "
-"are counted per week."
-msgstr ""
-"Jenis penugasan wali kelas. Dipakai oleh impor wali kelas. Kategorinya "
-"harus tugas tambahan dan jamnya dihitung per minggu."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_picket_type_id
-msgid "MPP Picket Type"
-msgstr "Jenis Piket MPP"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_picket_type_id
-msgid ""
-"Assignment type of the picket duty. It is used by the import of the duty"
-" roster. The category must be picket and the hours are counted per week."
-msgstr ""
-"Jenis penugasan piket. Dipakai oleh impor jadwal piket. Kategorinya "
-"harus piket dan jamnya dihitung per minggu."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_extracurricular_type_id
-msgid "MPP Extracurricular Type"
-msgstr "Jenis Ekstrakurikuler MPP"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_extracurricular_type_id
-msgid ""
-"Assignment type of the extracurricular coach. It is used by the import "
-"of the extracurricular. The category must be extracurricular coach and "
-"the hours are counted per week."
-msgstr ""
-"Jenis penugasan pembina ekstrakurikuler. Dipakai oleh impor "
-"ekstrakurikuler. Kategorinya harus pembina ekstrakurikuler dan jamnya "
-"dihitung per minggu."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_binpres_academic_type_id
-msgid "MPP Academic Coaching Type"
-msgstr "Jenis Pembinaan Akademik MPP"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_binpres_academic_type_id
-msgid ""
-"Assignment type of the academic achievement coaching. It is used by the "
-"import of the achievement coaching. The category must be academic "
-"achievement coaching and the hours are counted per week."
-msgstr ""
-"Jenis penugasan pembinaan prestasi akademik. Dipakai oleh impor "
-"pembinaan prestasi. Kategorinya harus pembinaan prestasi akademik dan "
-"jamnya dihitung per minggu."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_binpres_non_academic_type_id
-msgid "MPP Non-Academic Coaching Type"
-msgstr "Jenis Pembinaan Non-Akademik MPP"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_binpres_non_academic_type_id
-msgid ""
-"Assignment type of the non-academic achievement coaching. It is used by "
-"the import of the achievement coaching. The category must be non-"
-"academic achievement coaching and the hours are counted per week."
-msgstr ""
-"Jenis penugasan pembinaan prestasi non-akademik. Dipakai oleh impor "
-"pembinaan prestasi. Kategorinya harus pembinaan prestasi non-akademik "
-"dan jamnya dihitung per minggu."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__job_id
-msgid ""
-"Teacher job position of the school of the manpower planning. It follows "
-"the school setting."
-msgstr ""
-"Jabatan guru dari sekolah pada perencanaan tenaga kerja. Mengikuti "
-"pengaturan sekolah."
-
-#. module: ssi_hr_manpower_planning_school
-#: code:addons/ssi_hr_manpower_planning_school/models/school.py:0
-#, python-format
-msgid ""
-"\n"
-"Context: Save school\n"
-"Database ID: %s\n"
-"Problem: The assignment type of %s has a wrong category or hour basis\n"
-"Solution: Select a type of the required category counted per week\n"
-msgstr ""
-"\n"
-"Konteks: Menyimpan sekolah\n"
-"ID Basis Data: %s\n"
-"Masalah: Jenis penugasan %s memiliki kategori atau basis jam yang salah\n"
-"Solusi: Pilih jenis dengan kategori yang dibutuhkan dan dihitung per minggu\n"
-
-#. module: ssi_hr_manpower_planning_school
-#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_assignment.py:0
-#, python-format
-msgid ""
-"\n"
-"Context: Create or update an additional assignment plan line\n"
-"Database ID: %s\n"
-"Problem: The final hours are lower than zero\n"
-"Solution: Reduce the negative correction hours so that the final hours\n"
-"are zero or more\n"
-msgstr ""
-"\n"
-"Konteks: Membuat atau mengubah baris rencana penugasan tambahan\n"
-"ID Basis Data: %s\n"
-"Masalah: Jam final lebih kecil dari nol\n"
-"Solusi: Kurangi jam koreksi yang negatif agar jam final bernilai nol atau "
-"lebih\n"
-
-#. module: ssi_hr_manpower_planning_school
-#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_teaching.py:0
-#, python-format
-msgid ""
-"\n"
-"Context: Create or update a teaching assignment plan line\n"
-"Database ID: %s\n"
-"Problem: The final weekly hours are lower than zero\n"
-"Solution: Reduce the negative correction hours so that the final weekly\n"
-"hours are zero or more\n"
-msgstr ""
-"\n"
-"Konteks: Membuat atau mengubah baris rencana penugasan mengajar\n"
-"ID Basis Data: %s\n"
-"Masalah: Jam per minggu final lebih kecil dari nol\n"
-"Solusi: Kurangi jam koreksi yang negatif agar jam per minggu final bernilai "
-"nol atau lebih\n"
-
-#. module: ssi_hr_manpower_planning_school
-#: code:addons/ssi_hr_manpower_planning_school/models/school.py:0
-#, python-format
-msgid ""
-"\n"
-"Context: Save school\n"
-"Database ID: %s\n"
-"Problem: The MPP teacher job position is not a teacher job position\n"
-"Solution: Select a job position of a teacher job family\n"
-msgstr ""
-"\n"
-"Konteks: Menyimpan sekolah\n"
-"ID Basis Data: %s\n"
-"Masalah: Jabatan guru MPP bukan jabatan guru\n"
-"Solusi: Pilih jabatan dari rumpun jabatan guru\n"
-
-#~ msgid ""
-#~ "\n"
-#~ "Context: Create or update a teaching assignment plan line\n"
-#~ "Database ID: %s\n"
-#~ "Problem: A class is already used by another line of the same subject in\n"
-#~ "this planning\n"
-#~ "Solution: Remove the class from this line or from the other line\n"
-#~ msgstr ""
-#~ "\n"
-#~ "Konteks: Membuat atau memperbarui baris rencana penugasan mengajar\n"
-#~ "ID Basis Data: %s\n"
-#~ "Masalah: Sebuah kelas sudah dipakai oleh baris lain dari mata pelajaran "
-#~ "yang sama\n"
-#~ "dalam perencanaan ini\n"
-#~ "Solusi: Hapus kelas dari baris ini atau dari baris yang lain\n"
-
-#~ msgid ""
-#~ "\n"
-#~ "Context: Create or update a teaching assignment plan line\n"
-#~ "Database ID: %s\n"
-#~ "Problem: The co-teacher is the same employee as the teacher\n"
-#~ "Solution: Select another co-teacher or leave the co-teacher empty\n"
-#~ msgstr ""
-#~ "\n"
-#~ "Konteks: Membuat atau memperbarui baris rencana penugasan mengajar\n"
-#~ "ID Basis Data: %s\n"
-#~ "Masalah: Guru pendamping adalah pegawai yang sama dengan guru\n"
-#~ "Solusi: Pilih guru pendamping lain atau kosongkan guru pendamping\n"
-
-#~ msgid ""
-#~ "\n"
-#~ "Context: Create or update a teaching assignment plan line\n"
-#~ "Database ID: %s\n"
-#~ "Problem: The subject is not applicable to the selected grade\n"
-#~ "Solution: Select a subject taught on the grade, or add the grade to the\n"
-#~ "applicable grades of the subject\n"
-#~ msgstr ""
-#~ "\n"
-#~ "Konteks: Membuat atau memperbarui baris rencana penugasan mengajar\n"
-#~ "ID Basis Data: %s\n"
-#~ "Masalah: Mata pelajaran tidak berlaku untuk tingkat yang dipilih\n"
-#~ "Solusi: Pilih mata pelajaran yang diajarkan di tingkat tersebut, atau "
-#~ "tambahkan tingkat\n"
-#~ "ke tingkat yang berlaku pada mata pelajaran\n"
-
-#~ msgid ""
-#~ "\n"
-#~ "Context: Create or update a teaching assignment plan line\n"
-#~ "Database ID: %s\n"
-#~ "Problem: Weekly hours per class must be at least 1\n"
-#~ "Solution: Set the weekly hours per class to 1 or more\n"
-#~ msgstr ""
-#~ "\n"
-#~ "Konteks: Membuat atau memperbarui baris rencana penugasan mengajar\n"
-#~ "ID Basis Data: %s\n"
-#~ "Masalah: Jam per minggu per kelas minimal 1\n"
-#~ "Solusi: Atur jam per minggu per kelas menjadi 1 atau lebih\n"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_subject_need
-msgid "Manpower Planning Subject Need"
-msgstr "Kebutuhan Mata Pelajaran Perencanaan Tenaga Kerja"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__teacher_need
-#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
-msgid "Teacher Need"
-msgstr "Kebutuhan Guru"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__subject_need_ids
-msgid "Subject Needs"
-msgstr "Kebutuhan Mata Pelajaran"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.actions.act_window,name:ssi_hr_manpower_planning_school.manpower_planning_subject_need_action
-#: model:ir.ui.menu,name:ssi_hr_manpower_planning_school.manpower_planning_subject_need_menu
-msgid "Teacher Need per Subject"
-msgstr "Kebutuhan Guru per Mata Pelajaran"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__planning_id
-msgid "Manpower planning document the teacher need belongs to."
-msgstr "Dokumen perencanaan tenaga kerja yang memiliki kebutuhan guru ini."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__subject_id
-msgid "Subject the teacher need is recapped for."
-msgstr "Mata pelajaran yang kebutuhan gurunya direkap."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__mandatory_weekly_hours
-msgid "Mandatory Weekly Hours"
-msgstr "Jam Wajib per Minggu"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__academic_year_id
-msgid "Academic year of the manpower planning."
-msgstr "Tahun ajaran perencanaan tenaga kerja."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__total_weekly_hours
-msgid ""
-"Sum of the final weekly hours of the teaching lines of the subject in "
-"the planning. "
-msgstr ""
-"Jumlah jam final per minggu dari baris mengajar mata pelajaran ini "
-"dalam perencanaan. "
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__mandatory_weekly_hours
-msgid ""
-"Teacher mandatory weekly hours of the school of the planning. It is "
-"zero when the school has not set it. "
-msgstr ""
-"Jam wajib mengajar guru per minggu dari sekolah pada perencanaan. "
-"Nilainya nol bila sekolah belum mengaturnya. "
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__teacher_need
-msgid ""
-"Total weekly hours divided by the mandatory weekly hours. It is zero "
-"when the school has no mandatory weekly hours. "
-msgstr ""
-"Total jam per minggu dibagi jam wajib per minggu. Nilainya nol bila "
-"sekolah tidak memiliki jam wajib per minggu. "
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__subject_need_ids
-msgid "Teacher need recap per subject."
-msgstr "Rekap kebutuhan guru per mata pelajaran."
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__homeroom_ids
-msgid "Homerooms"
-msgstr "Rombel"
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__homeroom_ids
-msgid ""
-"School homerooms this line was imported from. The homerooms of the same "
-"class and teacher in different terms of the academic year share one line."
-msgstr ""
-"Rombel sekolah tempat baris ini diimpor. Rombel dengan kelas dan guru "
-"yang sama pada semester berbeda dalam tahun ajaran yang sama berbagi satu "
-"baris."
-
-#. module: ssi_hr_manpower_planning_school
-#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
-msgid "Import Homeroom Teachers"
-msgstr "Impor Wali Kelas"
-
-#. module: ssi_hr_manpower_planning_school
-#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
-#, python-format
-msgid ""
-"\n"
-"Context: Import homeroom teachers\n"
-"Database ID: %s\n"
-"Problem: Manpower planning is not in draft, has no school or academic\n"
-"year, or the school has no homeroom teacher assignment type\n"
-"Solution: Select a school and an academic year on a draft manpower\n"
-"planning, and set the MPP Homeroom Teacher Type on the school before\n"
-"the import\n"
-msgstr ""
-"\n"
-"Konteks: Impor wali kelas\n"
-"ID Basis Data: %s\n"
-"Masalah: Perencanaan tenaga kerja tidak berstatus draf, tidak memiliki "
-"sekolah atau tahun ajaran, atau sekolah tidak memiliki jenis penugasan "
-"wali kelas\n"
-"Solusi: Pilih sekolah dan tahun ajaran pada perencanaan tenaga kerja "
-"berstatus draf, dan atur Jenis Wali Kelas MPP pada sekolah sebelum "
-"impor\n"
