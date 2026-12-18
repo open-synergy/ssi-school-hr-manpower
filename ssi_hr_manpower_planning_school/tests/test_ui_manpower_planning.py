@@ -938,3 +938,113 @@ class TestUiManpowerPlanningViewSubjectRealization(HttpSavepointCase):
             "ssi_hr_manpower_planning_school_manpower_planning_view_subject_realization",
             login="admin",
         )
+
+
+@tagged("post_install", "-at_install")
+class TestUiManpowerPlanningViewHomeroomRealization(HttpSavepointCase):
+    """Tour test of the homeroom realization smart button."""
+
+    @classmethod
+    def setUpClass(cls):
+        """Create a draft school planning with one planned homeroom line.
+
+        The Pre-Condition of the view work instruction asks for a
+        planning with a school and an academic year and a homeroom
+        teacher line with a class and a term in the year. No school
+        homeroom exists, so the planned class is not applied and the
+        button counts one row. The planning gets an explicit
+        ``user_id`` so the internal user record rule cannot hide it
+        from the tour session.
+        """
+        super().setUpClass()
+        env = cls.env
+        admin = env.ref("base.user_admin")
+        grade_type = env["school_grade_type"].create(
+            {"name": "Tour MPHR Grade Type", "code": "/", "sequence": 10}
+        )
+        school = env["school"].create(
+            {
+                "name": "Tour MPHR School",
+                "code": "/",
+                "grade_type_id": grade_type.id,
+            }
+        )
+        grade = env["school_grade"].create(
+            {
+                "name": "Tour MPHR Grade",
+                "code": "/",
+                "sequence": 10,
+                "type_id": grade_type.id,
+            }
+        )
+        grade_class = env["school_grade_class"].create(
+            {
+                "name": "Tour MPHR Class",
+                "code": "/",
+                "school_id": school.id,
+                "grade_id": grade.id,
+            }
+        )
+        year = env["school_academic_year"].create(
+            {
+                "name": "Tour MPHR Year",
+                "code": "/",
+                "date_start": "2026-07-01",
+                "date_end": "2027-06-30",
+            }
+        )
+        term = env["school_academic_term"].create(
+            {
+                "name": "Tour MPHR Term",
+                "code": "/",
+                "date_start": "2026-07-01",
+                "date_end": "2026-12-31",
+                "year_id": year.id,
+            }
+        )
+        partner = env["res.partner"].create({"name": "Tour MPHR Teacher Home"})
+        employee = env["hr.employee"].create(
+            {
+                "name": "Tour MPHR Teacher",
+                "company_id": env.ref("base.main_company").id,
+                "address_home_id": partner.id,
+            }
+        )
+        department = env["hr.department"].create({"name": "Tour MPHR Dept"})
+        job = env["hr.job"].create({"name": "Tour MPHR Job"})
+        planning = (
+            env["manpower_planning"]
+            .with_user(admin)
+            .create(
+                {
+                    "department_id": department.id,
+                    "school_id": school.id,
+                    "academic_year_id": year.id,
+                    "date_start": "2026-07-01",
+                    "date_end": "2027-06-30",
+                    "user_id": admin.id,
+                    "formation_ids": [(0, 0, {"job_id": job.id, "quantity": 1})],
+                }
+            )
+        )
+        env["manpower_planning_homeroom"].create(
+            {
+                "planning_id": planning.id,
+                "academic_term_id": term.id,
+                "grade_id": grade.id,
+                "grade_class_id": grade_class.id,
+                "employee_id": employee.id,
+                "hours": 2,
+            }
+        )
+
+    def test_view_homeroom_realization(self):
+        """Run the tour that opens the homeroom realization of a planning.
+
+        IK: docs/manpower_planning/29-view-homeroom-realization.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_hr_manpower_planning_school_manpower_planning_view_homeroom_realization",
+            login="admin",
+        )

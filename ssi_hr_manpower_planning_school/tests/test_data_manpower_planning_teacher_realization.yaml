@@ -290,13 +290,26 @@ setup:
 scenarios:
   - name: "Teacher Realization - Teaching and homeroom plan against realization"
     steps:
-      - step: "Teacher 1 is planned as homeroom teacher for 4 hours"
+      - step: "Teacher 1 is planned as homeroom teacher of X-1 for 4 hours, term 1"
         action: "create"
-        model: "manpower_planning_assignment"
-        save_as: "line_homeroom"
+        model: "manpower_planning_homeroom"
+        save_as: "line_homeroom_t1"
         values:
           planning_id: "REC: planning.id"
-          type_id: "REC: type_homeroom.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_id: "REC: class_1.id"
+          employee_id: "REC: employee_1.id"
+          hours: 4
+      - step: "Teacher 1 is planned as homeroom teacher of X-1 for 4 hours, term 2"
+        action: "create"
+        model: "manpower_planning_homeroom"
+        save_as: "line_homeroom_t2"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_2.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_id: "REC: class_1.id"
           employee_id: "REC: employee_1.id"
           hours: 4
       - step: "Teacher 1 is planned for a picket duty of 2 hours"

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="manpower_planning_homeroom_realization_view_search" model="ir.ui.view">
+    <field name="name">manpower_planning_homeroom_realization - search</field>
+    <field name="model">manpower_planning_homeroom_realization</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="planning_id" />
+            <field name="grade_class_id" />
+            <field name="plan_employee_id" />
+            <field name="realization_employee_id" />
+            <filter
+                    name="not_match"
+                    string="Not Match"
+                    domain="[('realization_state', '!=', 'match')]"
+                />
+            <separator />
+            <filter
+                    name="state_unplanned"
+                    string="Homeroom Without Plan"
+                    domain="[('realization_state', '=', 'unplanned')]"
+                />
+            <filter
+                    name="state_vacant"
+                    string="Vacant Plan"
+                    domain="[('realization_state', '=', 'vacant')]"
+                />
+            <filter
+                    name="state_not_applied"
+                    string="Not Applied"
+                    domain="[('realization_state', '=', 'not_applied')]"
+                />
+            <filter
+                    name="state_teacher_changed"
+                    string="Teacher Changed"
+                    domain="[('realization_state', '=', 'teacher_changed')]"
+                />
+            <filter
+                    name="state_match"
+                    string="Match"
+                    domain="[('realization_state', '=', 'match')]"
+                />
+            <group name="group_by">
+                <filter
+                        name="grp_academic_term"
+                        string="Semester"
+                        context="{'group_by':'academic_term_id'}"
+                    />
+                <filter
+                        name="grp_realization_state"
+                        string="Status"
+                        context="{'group_by':'realization_state'}"
+                    />
+            </group>
+        </search>
+    </field>
+</record>
+
+<record id="manpower_planning_homeroom_realization_view_tree" model="ir.ui.view">
+    <field name="name">manpower_planning_homeroom_realization - tree</field>
+    <field name="model">manpower_planning_homeroom_realization</field>
+    <field name="arch" type="xml">
+        <tree
+                decoration-danger="realization_state == 'teacher_changed'"
+                decoration-warning="realization_state in ('not_applied', 'unplanned')"
+            >
+            <field name="academic_term_id" />
+            <field name="grade_id" />
+            <field name="grade_class_id" />
+            <field name="plan_employee_id" />
+            <field name="realization_employee_id" />
+            <field name="homeroom_id" />
+            <field name="homeroom_state" />
+            <field name="realization_state" />
+        </tree>
+    </field>
+</record>
+
+<record
+        id="manpower_planning_homeroom_realization_action"
+        model="ir.actions.act_window"
+    >
+    <field name="name">Homeroom Realization</field>
+    <field name="res_model">manpower_planning_homeroom_realization</field>
+    <field name="view_mode">tree</field>
+    <field
+            name="view_ids"
+            eval="[(5, 0, 0),
+        (0, 0, {'view_mode': 'tree', 'view_id': ref('manpower_planning_homeroom_realization_view_tree')})]"
+        />
+</record>
+</odoo>

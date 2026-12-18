@@ -74,6 +74,20 @@
                         />
                 </button>
                 <button
+                        name="%(manpower_planning_homeroom_realization_action)d"
+                        type="action"
+                        class="oe_stat_button"
+                        icon="fa-graduation-cap"
+                        context="{'search_default_planning_id': active_id, 'search_default_not_match': 1}"
+                        attrs="{'invisible': [('school_id', '=', False)]}"
+                    >
+                    <field
+                            name="homeroom_realization_count"
+                            widget="statinfo"
+                            string="Homeroom Realization"
+                        />
+                </button>
+                <button
                         name="%(manpower_planning_teacher_realization_action)d"
                         type="action"
                         class="oe_stat_button"
