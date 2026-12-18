@@ -1,0 +1,253 @@
+# T-01: the setup block replays before every scenario, so every unique code
+# is generated per replay and every search is limited to its own planning.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "MPPR Grade Type"
+        code: "EVAL: 'MPPRGT%d' % env['school_grade_type'].search_count([])"
+        sequence: 10
+    - step: "Create the school of the planning"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "MPPR School"
+        code: "EVAL: 'MPPRSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year of the planning"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "MPPR Year"
+        code: "EVAL: 'MPPRAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the first term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_1"
+      values:
+        name: "MPPR Term 1"
+        code: "EVAL: 'MPPRT1%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: year.id"
+    - step: "Create the second term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_2"
+      values:
+        name: "MPPR Term 2"
+        code: "EVAL: 'MPPRT2%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-01-01
+        date_end: 2027-06-30
+        year_id: "REC: year.id"
+    - step: "Create the first employee"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "MPPR Employee 1"
+        company_id: "base.main_company"
+    - step: "Create the second employee"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "MPPR Employee 2"
+        company_id: "base.main_company"
+    - step: "Create the duty position of the school"
+      action: "create"
+      model: "school_duty_position"
+      save_as: "position"
+      values:
+        name: "MPPR Gate Duty"
+        code: "EVAL: 'MPPRDP%d' % env['school_duty_position'].search_count([])"
+        school_id: "REC: school.id"
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "MPPR Department"
+    - step: "Create the planning of the school and the academic year"
+      action: "create"
+      model: "manpower_planning"
+      save_as: "planning"
+      values:
+        department_id: "REC: department.id"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        date_start: 2026-08-03
+        date_end: 2026-08-16
+    - step: "Create the duty roster of the school and the academic year"
+      action: "create"
+      model: "school_duty_roster"
+      save_as: "roster"
+      values:
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+
+scenarios:
+  - name: "Teacher Realization - A line without dates counts in every term"
+    steps:
+      - step: "Create the line of employee 1, three days of two hours"
+        action: "create"
+        model: "school_duty_roster_line"
+        save_as: "line_1"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee_1.id"
+          weekly_duty_days: 3
+          daily_hours: 2
+      - step: "Find the row of employee 1 in term 1"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+        save_as: "row_t1"
+        expect_count: 1
+      - step: "Term 1 has six picket hours and no other realization"
+        action: "assert"
+        target: "row_t1"
+        asserts:
+          picket_realization_hours:
+            type: "value"
+            expected: 6
+          teaching_realization_hours:
+            type: "value"
+            expected: 0
+          homeroom_realization_hours:
+            type: "value"
+            expected: 0
+          picket_plan_hours:
+            type: "value"
+            expected: 0
+      - step: "Find the row of employee 1 in term 2"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_2.id"]
+        save_as: "row_t2"
+        expect_count: 1
+      - step: "Term 2 has six picket hours too"
+        action: "assert"
+        target: "row_t2"
+        asserts:
+          picket_realization_hours:
+            type: "value"
+            expected: 6
+
+  - name:
+      "Teacher Realization - A dated line counts only in its term and a vacant line has
+      no row"
+    steps:
+      - step: "Create the line of employee 1 dated in term 2 only"
+        action: "create"
+        model: "school_duty_roster_line"
+        save_as: "line_1"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee_1.id"
+          weekly_duty_days: 3
+          daily_hours: 2
+          date_start: 2027-02-01
+          date_end: 2027-05-31
+      - step: "Create the vacant line"
+        action: "create"
+        model: "school_duty_roster_line"
+        save_as: "line_v"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position.id"
+          is_vacant: true
+          weekly_duty_days: 2
+          daily_hours: 1
+      - step: "Only the row of employee 1 in term 2 exists for the planning"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "rows"
+        expect_count: 1
+      - step: "Find the row of employee 1 in term 2"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_2.id"]
+        save_as: "row_t2"
+        expect_count: 1
+      - step: "Term 2 has six picket hours"
+        action: "assert"
+        target: "row_t2"
+        asserts:
+          picket_realization_hours:
+            type: "value"
+            expected: 6
+      - step: "Employee 1 has no row in term 1"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+        save_as: "row_none"
+        expect_count: 0
+
+  - name: "Teacher Realization - A cancelled duty roster has no realization"
+    steps:
+      - step: "Create the line of employee 2"
+        action: "create"
+        model: "school_duty_roster_line"
+        save_as: "line_2"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee_2.id"
+          weekly_duty_days: 5
+          daily_hours: 5
+      - step: "Create a cancel reason"
+        action: "create"
+        model: "base.cancel_reason"
+        save_as: "reason"
+        values:
+          name: "MPPR cancel reason"
+          code: "EVAL: 'MPPRCR%d' % env['base.cancel_reason'].search_count([])"
+      - step: "Cancel the roster through the reason wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "roster"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: reason"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Employee 2 has no row for the planning"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_2.id"]
+        save_as: "row_none"
+        expect_count: 0
