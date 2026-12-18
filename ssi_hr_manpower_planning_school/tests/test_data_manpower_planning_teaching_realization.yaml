@@ -1,0 +1,1008 @@
+# T-01: the setup block replays before every scenario, so every unique code
+# is generated per replay and every search is limited to its own planning.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "MPPR Grade Type"
+        code: "EVAL: 'MPPRGT%d' % env['school_grade_type'].search_count([])"
+        sequence: 10
+    - step: "Create the school of the planning"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "MPPR School"
+        code: "EVAL: 'MPPRSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "MPPR Year"
+        code: "EVAL: 'MPPRAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the first term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_1"
+      values:
+        name: "MPPR Term 1"
+        code: "EVAL: 'MPPRTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: year.id"
+    - step: "Create the second term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_2"
+      values:
+        name: "MPPR Term 2"
+        code: "EVAL: 'MPPRT2%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-01-01
+        date_end: 2027-06-30
+        year_id: "REC: year.id"
+    - step: "Create grade X"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_x"
+      values:
+        name: "MPPR Grade X"
+        code: "EVAL: 'MPPRGR%d' % env['school_grade'].search_count([])"
+        sequence: 10
+        type_id: "REC: grade_type.id"
+    - step: "Create class X-1"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_1"
+      values:
+        name: "MPPR X-1"
+        code: "EVAL: 'MPPRCL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-2"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_2"
+      values:
+        name: "MPPR X-2"
+        code: "EVAL: 'MPPRCL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-3, which the planning does not plan"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_z"
+      values:
+        name: "MPPR X-3"
+        code: "EVAL: 'MPPRCL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create mathematics taught on grade X"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_math"
+      values:
+        name: "MPPR Mathematics"
+        code: "EVAL: 'MPPRSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
+    - step: "Create physics taught on grade X"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_physics"
+      values:
+        name: "MPPR Physics"
+        code: "EVAL: 'MPPRSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
+    - step: "Create the homeroom of class X-3 in term 1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "hr_z"
+      values:
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_z.id"
+    - step: "Create the homeroom of class X-1 in term 1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "hr_1"
+      values:
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_1.id"
+    - step: "Create the homeroom of class X-2 in term 1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "hr_2"
+      values:
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_2.id"
+    - step: "Create the user of teacher 1"
+      action: "create"
+      model: "res.users"
+      save_as: "user_1"
+      values:
+        name: "MPPR Teacher User 1"
+        login: "EVAL: 'mppr_user_1_%d' % env['res.users'].search_count([])"
+        groups_id:
+          [
+            [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_school_academic.school_score_sheet_user_group",
+              ],
+            ],
+          ]
+    - step: "Create the home address of employee 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_1"
+      values:
+        name: "MPPR Teacher Home 1"
+    - step: "Create employee 1"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "MPPR Teacher Employee 1"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_1.id"
+        user_id: "REC: user_1.id"
+    - step: "Create teacher 1, who already has a teacher record"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "MPPR Teacher 1"
+        code: "EVAL: 'MPPRTC1%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+    - step: "Create the user of teacher 3"
+      action: "create"
+      model: "res.users"
+      save_as: "user_3"
+      values:
+        name: "MPPR Teacher User 3"
+        login: "EVAL: 'mppr_user_3_%d' % env['res.users'].search_count([])"
+        groups_id:
+          [
+            [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_school_academic.school_score_sheet_user_group",
+              ],
+            ],
+          ]
+    - step: "Create the home address of employee 3"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_3"
+      values:
+        name: "MPPR Teacher Home 3"
+    - step: "Create employee 3"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_3"
+      values:
+        name: "MPPR Teacher Employee 3"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_3.id"
+        user_id: "REC: user_3.id"
+    - step: "Create teacher 3, who already has a teacher record"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_3"
+      values:
+        name: "MPPR Teacher 3"
+        code: "EVAL: 'MPPRTC3%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_3.id"
+    - step: "Create the viewer user, who may only read the realization"
+      action: "create"
+      model: "res.users"
+      save_as: "viewer_user"
+      values:
+        name: "MPPR Viewer User"
+        login: "EVAL: 'mppr_viewer_%d' % env['res.users'].search_count([])"
+        groups_id:
+          [
+            [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_hr_manpower_planning.manpower_planning_viewer_group",
+              ],
+            ],
+          ]
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "MPPR Department"
+    - step: "Create job"
+      action: "create"
+      model: "hr.job"
+      save_as: "job"
+      values:
+        name: "MPPR Job"
+    - step: "Create the planning of the school and the year"
+      action: "create"
+      model: "manpower_planning"
+      save_as: "planning"
+      values:
+        department_id: "REC: department.id"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+        formation_ids:
+          - - 0
+            - 0
+            - job_id: "REC: job.id"
+              quantity: 1
+    - step: "Plan line 1, mathematics in X-1 and X-2 taught by teacher 1"
+      action: "create"
+      model: "manpower_planning_teaching"
+      save_as: "plan_math"
+      values:
+        planning_id: "REC: planning.id"
+        subject_id: "REC: subject_math.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_ids:
+          - - 6
+            - 0
+            - - "REC: class_1.id"
+              - "REC: class_2.id"
+        weekly_hours: 4
+        employee_id: "REC: employee_1.id"
+    - step: "Plan line 2, a vacant physics line in X-1"
+      action: "create"
+      model: "manpower_planning_teaching"
+      save_as: "plan_vacant"
+      values:
+        planning_id: "REC: planning.id"
+        subject_id: "REC: subject_physics.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_ids:
+          - - 6
+            - 0
+            - - "REC: class_1.id"
+        weekly_hours: 3
+    - step: "Confirm the planning"
+      action: "call"
+      target: "planning"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the planning"
+      action: "call"
+      target: "planning"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Mark the planning as done"
+      action: "call"
+      target: "planning"
+      method: "action_done"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "done"
+
+scenarios:
+  - name: "Teaching Realization - Generated lines match and the count counts the rest"
+    steps:
+      - step: "Open the generate wizard and select the term"
+        action: "form"
+        model: "generate_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the generation"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "Find the draft assignment of teacher 1"
+        action: "search"
+        model: "school_teaching_assignment"
+        domain:
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["state", "=", "draft"]
+        save_as: "assignment_1"
+        expect_count: 1
+      - step: "Confirm the assignment of teacher 1"
+        action: "call"
+        target: "assignment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the assignment of teacher 1, which opens it"
+        action: "call"
+        target: "assignment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Find the row of math in X-1 of term 1"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+          - ["grade_class_id", "=", "REC: class_1.id"]
+        save_as: "row_x1"
+        expect_count: 1
+      - step: "X-1 matches the plan and is generated from it"
+        action: "assert"
+        target: "row_x1"
+        asserts:
+          realization_state:
+            type: "value"
+            expected: "match"
+          is_generated:
+            type: "value"
+            expected: true
+          plan_weekly_hours:
+            type: "value"
+            expected: 4
+          realization_weekly_hours:
+            type: "value"
+            expected: 4
+          difference_weekly_hours:
+            type: "value"
+            expected: 0
+          plan_employee_id:
+            type: "m2o"
+            expected: "REC: employee_1"
+          realization_employee_id:
+            type: "m2o"
+            expected: "REC: employee_1"
+      - step: "Find the row of math in X-2 of term 1"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+          - ["grade_class_id", "=", "REC: class_2.id"]
+        save_as: "row_x2"
+        expect_count: 1
+      - step: "X-2 matches the plan and is generated from it"
+        action: "assert"
+        target: "row_x2"
+        asserts:
+          realization_state:
+            type: "value"
+            expected: "match"
+          is_generated:
+            type: "value"
+            expected: true
+      - step: "Find the row of math in X-1 of term 2"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["academic_term_id", "=", "REC: term_2.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+          - ["grade_class_id", "=", "REC: class_1.id"]
+        save_as: "row_t2"
+        expect_count: 1
+      - step: "Term 2 has no assignment so the plan is not realized"
+        action: "assert"
+        target: "row_t2"
+        asserts:
+          realization_state:
+            type: "value"
+            expected: "not_realized"
+          realization_weekly_hours:
+            type: "value"
+            expected: 0
+          difference_weekly_hours:
+            type: "value"
+            expected: -4
+          is_generated:
+            type: "value"
+            expected: false
+      - step:
+          "Four rows are not a match, the vacant rows and the two math rows of term 2"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["realization_state", "!=", "match"]
+        save_as: "not_match_rows"
+        expect_count: 4
+      - step: "The planning counts the rows that are not a match"
+        action: "assert"
+        target: "planning"
+        asserts:
+          teaching_realization_count:
+            type: "value"
+            expected: 4
+
+  - name: "Teaching Realization - Changed hours are reported"
+    steps:
+      - step: "Open the generate wizard and select the term"
+        action: "form"
+        model: "generate_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the generation"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "Find the draft assignment of teacher 1"
+        action: "search"
+        model: "school_teaching_assignment"
+        domain:
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["state", "=", "draft"]
+        save_as: "assignment_1"
+        expect_count: 1
+      - step: "Confirm the assignment of teacher 1"
+        action: "call"
+        target: "assignment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the assignment of teacher 1, which opens it"
+        action: "call"
+        target: "assignment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Find the main line of math in X-1"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        domain:
+          - ["assignment_id", "=", "REC: assignment_1.id"]
+          - ["homeroom_id", "=", "REC: hr_1.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+        save_as: "line_x1"
+        expect_count: 1
+      - step: "Create the amendment that changes the hours of X-1"
+        action: "create"
+        model: "school_teaching_assignment_amendment"
+        save_as: "amd"
+        values:
+          assignment_id: "REC: assignment_1.id"
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - type: "change"
+                assignment_line_id: "REC: line_x1.id"
+                role: "main"
+                weekly_hours: 6
+      - step: "Confirm the amendment"
+        action: "call"
+        target: "amd"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the amendment, which applies it"
+        action: "call"
+        target: "amd"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Find the row of math in X-1 of term 1"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+          - ["grade_class_id", "=", "REC: class_1.id"]
+        save_as: "row_x1"
+        expect_count: 1
+      - step: "The hours changed from 4 to 6"
+        action: "assert"
+        target: "row_x1"
+        asserts:
+          realization_state:
+            type: "value"
+            expected: "hours_changed"
+          plan_weekly_hours:
+            type: "value"
+            expected: 4
+          realization_weekly_hours:
+            type: "value"
+            expected: 6
+          difference_weekly_hours:
+            type: "value"
+            expected: 2
+          is_generated:
+            type: "value"
+            expected: true
+
+  - name: "Teaching Realization - An ended line without replacement is not realized"
+    steps:
+      - step: "Open the generate wizard and select the term"
+        action: "form"
+        model: "generate_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the generation"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "Find the draft assignment of teacher 1"
+        action: "search"
+        model: "school_teaching_assignment"
+        domain:
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["state", "=", "draft"]
+        save_as: "assignment_1"
+        expect_count: 1
+      - step: "Confirm the assignment of teacher 1"
+        action: "call"
+        target: "assignment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the assignment of teacher 1, which opens it"
+        action: "call"
+        target: "assignment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Find the main line of math in X-2"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        domain:
+          - ["assignment_id", "=", "REC: assignment_1.id"]
+          - ["homeroom_id", "=", "REC: hr_2.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+        save_as: "line_x2"
+        expect_count: 1
+      - step: "Create the amendment that ends the line of X-2"
+        action: "create"
+        model: "school_teaching_assignment_amendment"
+        save_as: "amd"
+        values:
+          assignment_id: "REC: assignment_1.id"
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - type: "end"
+                assignment_line_id: "REC: line_x2.id"
+      - step: "Confirm the amendment"
+        action: "call"
+        target: "amd"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the amendment, which applies it"
+        action: "call"
+        target: "amd"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Find the row of math in X-2 of term 1"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+          - ["grade_class_id", "=", "REC: class_2.id"]
+        save_as: "row_x2"
+        expect_count: 1
+      - step: "X-2 is planned but no longer assigned"
+        action: "assert"
+        target: "row_x2"
+        asserts:
+          realization_state:
+            type: "value"
+            expected: "not_realized"
+          realization_weekly_hours:
+            type: "value"
+            expected: 0
+          is_generated:
+            type: "value"
+            expected: false
+      - step: "Find the row of math in X-1 of term 1"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+          - ["grade_class_id", "=", "REC: class_1.id"]
+        save_as: "row_x1"
+        expect_count: 1
+      - step: "X-1 still matches"
+        action: "assert"
+        target: "row_x1"
+        asserts:
+          realization_state:
+            type: "value"
+            expected: "match"
+
+  - name: "Teaching Realization - Another teacher in the class is a teacher change"
+    steps:
+      - step: "Open the generate wizard and select the term"
+        action: "form"
+        model: "generate_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the generation"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "Find the draft assignment of teacher 1"
+        action: "search"
+        model: "school_teaching_assignment"
+        domain:
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["state", "=", "draft"]
+        save_as: "assignment_1"
+        expect_count: 1
+      - step: "Confirm the assignment of teacher 1"
+        action: "call"
+        target: "assignment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the assignment of teacher 1, which opens it"
+        action: "call"
+        target: "assignment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Terminate the assignment of teacher 1"
+        action: "call"
+        target: "assignment_1"
+        method: "action_terminate"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "terminate"
+      - step: "Create the assignment of teacher 3 in term 1"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "assignment_3"
+        values:
+          teacher_id: "REC: teacher_3.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "Teacher 3 is the main teacher of math in X-1"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_3"
+        values:
+          assignment_id: "REC: assignment_3.id"
+          homeroom_id: "REC: hr_1.id"
+          subject_id: "REC: subject_math.id"
+          role: "main"
+          weekly_hours: 4
+      - step: "Confirm the assignment of teacher 3"
+        action: "call"
+        target: "assignment_3"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the assignment of teacher 3, which opens it"
+        action: "call"
+        target: "assignment_3"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Find the row of math in X-1 of term 1"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+          - ["grade_class_id", "=", "REC: class_1.id"]
+        save_as: "row_x1"
+        expect_count: 1
+      - step: "Teacher 3 teaches instead of teacher 1 and the line is not generated"
+        action: "assert"
+        target: "row_x1"
+        asserts:
+          realization_state:
+            type: "value"
+            expected: "teacher_changed"
+          realization_employee_id:
+            type: "m2o"
+            expected: "REC: employee_3"
+          plan_employee_id:
+            type: "m2o"
+            expected: "REC: employee_1"
+          is_generated:
+            type: "value"
+            expected: false
+      - step: "Find the row of math in X-2 of term 1"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+          - ["grade_class_id", "=", "REC: class_2.id"]
+        save_as: "row_x2"
+        expect_count: 1
+      - step: "X-2 lost its terminated assignment"
+        action: "assert"
+        target: "row_x2"
+        asserts:
+          realization_state:
+            type: "value"
+            expected: "not_realized"
+
+  - name: "Teaching Realization - An unplanned class and a vacant plan"
+    steps:
+      - step: "Open the generate wizard and select the term"
+        action: "form"
+        model: "generate_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the generation"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "Find the draft assignment of teacher 1"
+        action: "search"
+        model: "school_teaching_assignment"
+        domain:
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["state", "=", "draft"]
+        save_as: "assignment_1"
+        expect_count: 1
+      - step: "Confirm the assignment of teacher 1"
+        action: "call"
+        target: "assignment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the assignment of teacher 1, which opens it"
+        action: "call"
+        target: "assignment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step:
+          "Create the amendment that adds math in X-3, which the planning does not plan"
+        action: "create"
+        model: "school_teaching_assignment_amendment"
+        save_as: "amd"
+        values:
+          assignment_id: "REC: assignment_1.id"
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - type: "add"
+                homeroom_id: "REC: hr_z.id"
+                subject_id: "REC: subject_math.id"
+                role: "main"
+                weekly_hours: 2
+      - step: "Confirm the amendment"
+        action: "call"
+        target: "amd"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the amendment, which applies it"
+        action: "call"
+        target: "amd"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Find the row of math in X-3 of term 1"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+          - ["grade_class_id", "=", "REC: class_z.id"]
+        save_as: "row_z"
+        expect_count: 1
+      - step: "X-3 is assigned but not planned"
+        action: "assert"
+        target: "row_z"
+        asserts:
+          realization_state:
+            type: "value"
+            expected: "unplanned"
+          plan_weekly_hours:
+            type: "value"
+            expected: 0
+          realization_weekly_hours:
+            type: "value"
+            expected: 2
+          difference_weekly_hours:
+            type: "value"
+            expected: 2
+          is_generated:
+            type: "value"
+            expected: false
+      - step: "Find the row of physics in X-1 of term 1"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["subject_id", "=", "REC: subject_physics.id"]
+          - ["grade_class_id", "=", "REC: class_1.id"]
+        save_as: "row_vacant"
+        expect_count: 1
+      - step: "The plan line without a teacher is vacant"
+        action: "assert"
+        target: "row_vacant"
+        asserts:
+          realization_state:
+            type: "value"
+            expected: "vacant"
+          plan_weekly_hours:
+            type: "value"
+            expected: 3
+
+  - name: "Teaching Realization - No school means no rows and the rows are read only"
+    steps:
+      - step: "Create a planning without a school"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_blank"
+        values:
+          department_id: "REC: department.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          formation_ids:
+            - - 0
+              - 0
+              - job_id: "REC: job.id"
+                quantity: 1
+      - step: "The planning without a school has no realization row"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning_blank.id"]
+        save_as: "blank_rows"
+        expect_count: 0
+      - step: "The planning without a school counts no row"
+        action: "assert"
+        target: "planning_blank"
+        asserts:
+          teaching_realization_count:
+            type: "value"
+            expected: 0
+      - step: "The planning of the school has rows in the view"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "all_rows"
+        expect_count: 6
+      - step: "Find one row to write"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["academic_term_id", "=", "REC: term_2.id"]
+          - ["subject_id", "=", "REC: subject_physics.id"]
+        save_as: "one_row"
+        expect_count: 1
+      - step: "A viewer cannot write a realization row"
+        action: "write"
+        target: "one_row"
+        as_user: "viewer_user"
+        expect_error:
+          type: "AccessError"
+        values:
+          subject_id: "REC: subject_math.id"

@@ -79,6 +79,13 @@ class ManpowerPlanning(models.Model):
         readonly=True,
         help="Teaching and additional hours recap per employee.",
     )
+    teaching_realization_count = fields.Integer(
+        string="Teaching Realization Count",
+        compute="_compute_teaching_realization_count",
+        compute_sudo=True,
+        help="Number of teaching realization rows of this planning whose "
+        "status is not Match.",
+    )
     subject_need_ids = fields.One2many(
         string="Subject Needs",
         comodel_name="manpower_planning_subject_need",
@@ -134,6 +141,40 @@ class ManpowerPlanning(models.Model):
             result += len(record.teaching_ids.filtered("employee_id"))
             result += len(record.assignment_ids.filtered("employee_id"))
             record.quantity_filled = result
+
+    @api.depends(
+        "school_id",
+        "academic_year_id",
+        "teaching_ids",
+        "teaching_ids.employee_id",
+        "teaching_ids.grade_class_ids",
+        "teaching_ids.weekly_hours",
+    )
+    def _compute_teaching_realization_count(self):
+        """Count the teaching realization rows that are not a match.
+
+        The rows come from the SQL view that compares the plan with the
+        teaching assignments, so the count is read from the view and is
+        not stored. A planning that is not saved yet matches no row.
+        """
+        Realization = self.env["manpower_planning_teaching_realization"]
+        for record in self:
+            result = Realization.search_count(
+                record._get_teaching_realization_criteria()
+            )
+            record.teaching_realization_count = result
+
+    def _get_teaching_realization_criteria(self):
+        """Return the domain of the rows that are not a match.
+
+        :return: domain on the teaching realization view limited to this
+            planning and to the rows whose status is not Match
+        """
+        self.ensure_one()
+        return [
+            ("planning_id", "=", self._origin.id),
+            ("realization_state", "!=", "match"),
+        ]
 
     @api.onchange("academic_year_id")
     def onchange_date_start(self):
