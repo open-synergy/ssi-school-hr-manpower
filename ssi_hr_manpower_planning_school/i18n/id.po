@@ -17,6 +17,79 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/apply_homeroom_teacher.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Apply homeroom teacher\n"
+"Database ID: %s\n"
+"Problem: Manpower planning is not done, or it has no school or academic "
+"year\n"
+"Solution: Select a done manpower planning with a school and an academic "
+"year\n"
+msgstr ""
+"\n"
+"Konteks: Menerapkan wali kelas\n"
+"ID Basis Data: %s\n"
+"Masalah: Perencanaan tenaga kerja belum selesai, atau tidak memiliki sekolah "
+"atau tahun ajaran\n"
+"Solusi: Pilih perencanaan tenaga kerja yang sudah selesai dengan sekolah dan "
+"tahun ajaran\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/apply_homeroom_teacher.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Apply homeroom teacher\n"
+"Database ID: %s\n"
+"Problem: The academic term is not a term of the academic year of the\n"
+"manpower planning\n"
+"Solution: Select an academic term of the academic year of the planning\n"
+msgstr ""
+"\n"
+"Konteks: Menerapkan wali kelas\n"
+"ID Basis Data: %s\n"
+"Masalah: Semester bukan semester pada tahun ajaran\n"
+"perencanaan tenaga kerja\n"
+"Solusi: Pilih semester pada tahun ajaran perencanaan\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_homeroom.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a homeroom teacher plan line\n"
+"Database ID: %s\n"
+"Problem: The class already has a homeroom line for the same term in\n"
+"this planning\n"
+"Solution: Edit the existing line, or select another class or term\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau mengubah baris rencana wali kelas\n"
+"ID Basis Data: %s\n"
+"Masalah: Kelas sudah memiliki baris wali kelas untuk semester yang sama "
+"pada\n"
+"perencanaan ini\n"
+"Solusi: Ubah baris yang sudah ada, atau pilih kelas atau semester lain\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_homeroom.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a homeroom teacher plan line\n"
+"Database ID: %s\n"
+"Problem: The term is not a term of the academic year of the planning\n"
+"Solution: Select a term of the academic year of the manpower planning\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau mengubah baris rencana wali kelas\n"
+"ID Basis Data: %s\n"
+"Masalah: Semester bukan semester pada tahun ajaran perencanaan\n"
+"Solusi: Pilih semester pada tahun ajaran perencanaan tenaga kerja\n"
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_teaching.py:0
 #, python-format
 msgid ""
@@ -41,6 +114,24 @@ msgid ""
 "\n"
 "Context: Create or update an additional assignment plan line\n"
 "Database ID: %s\n"
+"Problem: The assignment type is the homeroom teacher type of the school\n"
+"Solution: Plan the homeroom teacher in the Homeroom Teachers tab of the\n"
+"manpower planning, or select another assignment type\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau mengubah baris rencana penugasan tambahan\n"
+"ID Basis Data: %s\n"
+"Masalah: Jenis penugasan adalah jenis wali kelas sekolah\n"
+"Solusi: Rencanakan wali kelas pada tab Wali Kelas pada\n"
+"perencanaan tenaga kerja, atau pilih jenis penugasan lain\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_assignment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update an additional assignment plan line\n"
+"Database ID: %s\n"
 "Problem: The final hours are lower than zero\n"
 "Solution: Reduce the negative correction hours so that the final hours\n"
 "are zero or more\n"
@@ -51,6 +142,29 @@ msgstr ""
 "Masalah: Jam final lebih kecil dari nol\n"
 "Solusi: Kurangi jam koreksi yang negatif agar jam final bernilai nol atau "
 "lebih\n"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Generate homeroom teacher rows\n"
+"Database ID: %s\n"
+"Problem: Manpower planning is not in draft, has no school or academic\n"
+"year, or the school has no homeroom teacher assignment type\n"
+"Solution: Select a school and an academic year on a draft manpower\n"
+"planning, and set the MPP Homeroom Teacher Type on the school before\n"
+"the generation\n"
+msgstr ""
+"\n"
+"Konteks: Membuat baris wali kelas\n"
+"ID Basis Data: %s\n"
+"Masalah: Perencanaan tenaga kerja tidak berstatus draf, tidak memiliki "
+"sekolah atau tahun\n"
+"ajaran, atau sekolah tidak memiliki jenis penugasan wali kelas\n"
+"Solusi: Pilih sekolah dan tahun ajaran pada perencanaan tenaga\n"
+"kerja berstatus draf, dan atur Jenis Wali Kelas MPP pada sekolah sebelum\n"
+"pembuatan baris\n"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
@@ -73,28 +187,6 @@ msgstr ""
 "Solusi: Pilih perencanaan tenaga kerja yang sudah selesai dengan sekolah dan "
 "tahun ajaran,\n"
 "serta semester pada tahun tersebut\n"
-
-#. module: ssi_hr_manpower_planning_school
-#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
-#, python-format
-msgid ""
-"\n"
-"Context: Import homeroom teachers\n"
-"Database ID: %s\n"
-"Problem: Manpower planning is not in draft, has no school or academic\n"
-"year, or the school has no homeroom teacher assignment type\n"
-"Solution: Select a school and an academic year on a draft manpower\n"
-"planning, and set the MPP Homeroom Teacher Type on the school before\n"
-"the import\n"
-msgstr ""
-"\n"
-"Konteks: Impor wali kelas\n"
-"ID Basis Data: %s\n"
-"Masalah: Perencanaan tenaga kerja tidak berstatus draf, tidak memiliki "
-"sekolah atau tahun ajaran, atau sekolah tidak memiliki jenis penugasan wali "
-"kelas\n"
-"Solusi: Pilih sekolah dan tahun ajaran pada perencanaan tenaga kerja "
-"berstatus draf, dan atur Jenis Wali Kelas MPP pada sekolah sebelum impor\n"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/school.py:0
@@ -129,8 +221,11 @@ msgstr ""
 "Solusi: Pilih jenis dengan kategori yang dibutuhkan dan dihitung per minggu\n"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__planning_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__planning_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__planning_id
@@ -147,7 +242,10 @@ msgid "Academic Achievement Coaching"
 msgstr "Pembinaan Prestasi Akademik"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__academic_term_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__academic_term_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__academic_term_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__academic_term_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__academic_term_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__academic_term_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__academic_term_id
@@ -156,8 +254,10 @@ msgstr "Semester"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__academic_year_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__academic_year_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__academic_year_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__academic_year_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__academic_year_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__academic_year_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary__academic_year_id
@@ -174,11 +274,17 @@ msgid "Academic Year"
 msgstr "Tahun Ajaran"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__academic_term_id
+msgid "Academic term (semester) the homeroom teachers are applied for."
+msgstr "Semester tempat wali kelas diterapkan."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__academic_term_id
 msgid "Academic term (semester) the teaching assignments are made for."
 msgstr "Semester tempat penugasan mengajar dibuat."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__allowed_academic_term_ids
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__allowed_academic_term_ids
 msgid ""
 "Academic terms that can be selected, following the academic year of the "
@@ -186,6 +292,7 @@ msgid ""
 msgstr "Semester yang dapat dipilih, mengikuti tahun ajaran perencanaan."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__academic_year_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__academic_year_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__academic_year_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_summary__academic_year_id
@@ -196,6 +303,7 @@ msgid "Academic year of the manpower planning."
 msgstr "Tahun ajaran perencanaan tenaga kerja."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__academic_year_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__academic_year_id
 msgid ""
 "Academic year of the planning. Only the academic terms of that year can be "
@@ -259,6 +367,8 @@ msgid "Actual Hours"
 msgstr "Jam Realisasi"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__realization_employee_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__realization_employee_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_employee_id
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
 msgid "Actual Teacher"
@@ -290,9 +400,28 @@ msgid "Additional Duty"
 msgstr "Tugas Tambahan"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__allowed_academic_term_ids
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__allowed_academic_term_ids
 msgid "Allowed Academic Terms"
 msgstr "Semester yang Diizinkan"
+
+#. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.apply_homeroom_teacher_view_form
+msgid "Apply"
+msgstr "Terapkan"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
+#: code:addons/ssi_hr_manpower_planning_school/wizards/apply_homeroom_teacher.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+#, python-format
+msgid "Apply Homeroom Teacher"
+msgstr "Terapkan Wali Kelas"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_apply_homeroom_teacher
+msgid "Apply Homeroom Teacher from Manpower Planning"
+msgstr "Terapkan Wali Kelas dari Perencanaan Tenaga Kerja"
 
 #. module: ssi_hr_manpower_planning_school
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_assignment_type_view_form
@@ -350,12 +479,11 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_homeroom_type_id
 msgid ""
-"Assignment type of the homeroom teacher. It is used by the import of the "
-"homeroom teachers. The category must be additional duty and the hours are "
-"counted per week."
+"Assignment type of the homeroom teacher. It gives the hours and the job "
+"position of the homeroom teacher plan lines."
 msgstr ""
-"Jenis penugasan wali kelas. Dipakai oleh impor wali kelas. Kategorinya harus "
-"tugas tambahan dan jamnya dihitung per minggu."
+"Jenis penugasan wali kelas. Menentukan jam dan jabatan pada baris rencana "
+"wali kelas."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_binpres_non_academic_type_id
@@ -393,6 +521,8 @@ msgid "Branch of the selected school, copied from the school."
 msgstr "Cabang dari sekolah yang dipilih, disalin dari sekolah."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__homeroom_state__cancel
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__state__cancel
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_need__state__cancel
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_realization__state__cancel
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teacher_realization__state__cancel
@@ -418,6 +548,7 @@ msgstr "Kategori jenis penugasan, disalin dari jenisnya."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__is_vacant
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__is_vacant
 msgid "Checked automatically when no employee is selected."
 msgstr "Dicentang otomatis bila tidak ada pegawai yang dipilih."
 
@@ -453,9 +584,22 @@ msgstr ""
 "pegawai dan jam; gunakan jam koreksi untuk menyesuaikan angkanya."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__grade_class_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__grade_class_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__grade_class_id
 msgid "Class"
 msgstr "Kelas"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__grade_class_id
+msgid ""
+"Class the homeroom teacher is planned for. Selecting it fills the grade."
+msgstr "Kelas tempat wali kelas direncanakan. Memilihnya akan mengisi tingkat."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__grade_class_id
+msgid "Class the homeroom teacher is planned or assigned for."
+msgstr "Kelas tempat wali kelas direncanakan atau ditugaskan."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__grade_class_id
@@ -480,12 +624,19 @@ msgstr ""
 "satu baris dari mata pelajaran yang sama dalam satu perencanaan."
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/apply_homeroom_teacher.py:0
+#, python-format
+msgid "Classes skipped, more than one homeroom in the term"
+msgstr "Kelas dilewati, lebih dari satu rombel pada semester"
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
 #, python-format
 msgid "Classes skipped, no homeroom in the term"
 msgstr "Kelas dilewati, tidak ada rombel pada semester"
 
 #. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.apply_homeroom_teacher_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.generate_teaching_assignment_view_form
 msgid "Close"
 msgstr "Tutup"
@@ -532,6 +683,7 @@ msgid "Code"
 msgstr "Kode"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__company_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__company_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__company_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__company_id
@@ -541,6 +693,7 @@ msgid "Company"
 msgstr "Perusahaan"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__company_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__company_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__company_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__company_id
@@ -578,17 +731,21 @@ msgstr ""
 "koreksi."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__create_uid
 msgid "Created by"
 msgstr "Dibuat oleh"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__create_date
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__create_date
 msgid "Created on"
 msgstr "Dibuat pada"
@@ -638,10 +795,13 @@ msgid "Difference Teacher Need"
 msgstr "Selisih Kebutuhan Guru"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary__display_name
@@ -652,10 +812,13 @@ msgstr "Selisih Kebutuhan Guru"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school_homeroom__display_name
 msgid "Display Name"
 msgstr "Nama Tampilan"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__homeroom_state__done
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__state__done
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_need__state__done
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_realization__state__done
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teacher_realization__state__done
@@ -663,6 +826,15 @@ msgstr "Nama Tampilan"
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_workload__state__done
 msgid "Done"
 msgstr "Selesai"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__planning_id
+msgid ""
+"Done manpower planning whose homeroom teacher lines are written to the "
+"school homerooms."
+msgstr ""
+"Perencanaan tenaga kerja berstatus selesai yang baris wali kelasnya ditulis "
+"ke rombel sekolah."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__planning_id
@@ -674,6 +846,8 @@ msgstr ""
 "penugasan mengajar."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__homeroom_state__draft
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__state__draft
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_need__state__draft
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_realization__state__draft
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teacher_realization__state__draft
@@ -683,8 +857,27 @@ msgid "Draft"
 msgstr "Draf"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/apply_homeroom_teacher.py:0
+#, python-format
+msgid "Draft homeroom teachers overwritten"
+msgstr "Wali kelas rombel draf yang ditimpa"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/apply_homeroom_teacher.py:0
+#, python-format
+msgid "Draft homerooms created"
+msgstr "Rombel draf yang dibuat"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/apply_homeroom_teacher.py:0
+#, python-format
+msgid "Draft homerooms that already have the teacher"
+msgstr "Rombel draf yang sudah memiliki guru tersebut"
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__employee_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__employee_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__employee_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__employee_id
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
@@ -695,6 +888,15 @@ msgid "Employee"
 msgstr "Karyawan"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__realization_employee_id
+msgid ""
+"Employee of the homeroom teacher of the school homeroom. Empty when the "
+"homeroom has no teacher."
+msgstr ""
+"Karyawan wali kelas dari rombel sekolah. Kosong bila rombel belum memiliki "
+"guru."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_employee_id
 msgid ""
 "Employee of the teacher of the assignment line. Empty when nothing is "
@@ -702,6 +904,23 @@ msgid ""
 msgstr ""
 "Karyawan dari guru pada baris penugasan. Kosong bila belum ada yang "
 "ditugaskan."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__plan_employee_id
+msgid ""
+"Employee planned as homeroom teacher. Empty when the line is vacant or the "
+"class is not planned."
+msgstr ""
+"Karyawan yang direncanakan sebagai wali kelas. Kosong bila baris lowong atau "
+"kelas tidak direncanakan."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__employee_id
+msgid ""
+"Employee planned as homeroom teacher. Leave empty when the line is vacant."
+msgstr ""
+"Karyawan yang direncanakan sebagai wali kelas. Kosongkan bila baris ini "
+"lowong."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__employee_id
@@ -728,6 +947,11 @@ msgstr "Pegawai yang mendampingi guru. Harus pegawai yang berbeda dari guru."
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__employee_id
 msgid "Employee who holds the assignment. Leave empty when the line is vacant."
 msgstr "Pegawai yang memegang penugasan. Kosongkan bila baris ini lowong."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__realization_employee_id
+msgid "Employee who is the homeroom teacher of the linked homeroom."
+msgstr "Karyawan yang menjadi wali kelas rombel terkait."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__employee_id
@@ -805,8 +1029,13 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__assignment_weekly_hours
-msgid "Final hours of the assignment lines other than picket counted per week."
-msgstr "Jam final baris penugasan selain piket yang dihitung per minggu."
+msgid ""
+"Final hours of the assignment lines other than picket counted per week, plus "
+"the hours of the homeroom teacher lines averaged over the terms of the "
+"academic year."
+msgstr ""
+"Jam final baris penugasan selain piket yang dihitung per minggu, ditambah "
+"jam baris wali kelas yang dirata-ratakan pada semester dalam tahun ajaran."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__picket_weekly_hours
@@ -912,6 +1141,11 @@ msgid "Generate"
 msgstr "Buat"
 
 #. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Generate Rows"
+msgstr "Buat Baris"
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
 #: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
@@ -936,6 +1170,8 @@ msgstr "Dibuat"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__grade_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__grade_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__grade_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__grade_id
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
@@ -944,6 +1180,8 @@ msgid "Grade"
 msgstr "Tingkat"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__grade_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__grade_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__grade_id
 msgid "Grade of the class."
 msgstr "Tingkat kelas."
@@ -954,9 +1192,26 @@ msgid "Grade the subject is taught on."
 msgstr "Tingkat tempat mata pelajaran diajarkan."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__homeroom_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__homeroom_id
+msgid "Homeroom"
+msgstr "Rombel"
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__homeroom_plan_hours
 msgid "Homeroom Plan Hours"
 msgstr "Jam Rencana Wali Kelas"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.actions.act_window,name:ssi_hr_manpower_planning_school.manpower_planning_homeroom_realization_action
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Homeroom Realization"
+msgstr "Realisasi Wali Kelas"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__homeroom_realization_count
+msgid "Homeroom Realization Count"
+msgstr "Jumlah Realisasi Wali Kelas"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__homeroom_realization_hours
@@ -964,15 +1219,73 @@ msgid "Homeroom Realization Hours"
 msgstr "Jam Realisasi Wali Kelas"
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__homeroom_ids
-msgid "Homerooms"
-msgstr "Rombel"
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__homeroom_state
+msgid "Homeroom State"
+msgstr "Status Rombel"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_homeroom
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__plan_line_id
+msgid "Homeroom Teacher Plan"
+msgstr "Rencana Wali Kelas"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__homeroom_teacher_ids
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Homeroom Teachers"
+msgstr "Wali Kelas"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__realization_state__unplanned
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_homeroom_realization_view_search
+msgid "Homeroom Without Plan"
+msgstr "Rombel Tanpa Rencana"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/apply_homeroom_teacher.py:0
+#, python-format
+msgid "Homeroom teacher filled from %s"
+msgstr "Wali kelas diisi dari %s"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__plan_line_id
+msgid ""
+"Homeroom teacher line of the planning that plans this class and term. Empty "
+"when the class is not planned."
+msgstr ""
+"Baris wali kelas pada perencanaan yang merencanakan kelas dan semester ini. "
+"Kosong bila kelas tidak direncanakan."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school_homeroom__manpower_planning_homeroom_ids
+msgid ""
+"Homeroom teacher lines of manpower plannings that were applied to this "
+"homeroom."
+msgstr ""
+"Baris wali kelas pada perencanaan tenaga kerja yang diterapkan ke rombel ini."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__homeroom_teacher_ids
+msgid "Homeroom teacher plan per class and academic term."
+msgstr "Rencana wali kelas per kelas dan semester."
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/apply_homeroom_teacher.py:0
+#, python-format
+msgid "Homeroom teachers filled"
+msgstr "Wali kelas yang diisi"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
 #, python-format
 msgid "Homerooms and subjects skipped, already taken"
 msgstr "Rombel dan mata pelajaran dilewati, sudah diambil"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/apply_homeroom_teacher.py:0
+#, python-format
+msgid "Homerooms not changed, already confirmed or later"
+msgstr "Rombel tidak diubah, sudah dikonfirmasi atau sesudahnya"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
@@ -991,6 +1304,7 @@ msgstr "Dasar jam jenis penugasan, disalin dari jenisnya."
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__hours
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__hours
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
 #, python-format
 msgid "Hours"
@@ -1030,10 +1344,13 @@ msgstr ""
 "laporan cetak."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary__id
@@ -1044,6 +1361,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school_homeroom__id
 msgid "ID"
 msgstr "ID"
 
@@ -1067,11 +1385,6 @@ msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
-
-#. module: ssi_hr_manpower_planning_school
-#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
-msgid "Import Homeroom Teachers"
-msgstr "Impor Wali Kelas"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__is_imported
@@ -1133,10 +1446,13 @@ msgid "Lacking Weekly Hours"
 msgstr "Kekurangan Jam per Minggu"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary____last_update
@@ -1147,21 +1463,26 @@ msgstr "Kekurangan Jam per Minggu"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school_homeroom____last_update
 msgid "Last Modified on"
 msgstr "Terakhir Diubah pada"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__write_uid
 msgid "Last Updated by"
 msgstr "Terakhir Diperbarui oleh"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__write_date
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__write_date
 msgid "Last Updated on"
 msgstr "Terakhir Diperbarui pada"
@@ -1287,6 +1608,16 @@ msgid "Manpower Planning Assignment Type"
 msgstr "Jenis Penugasan Perencanaan Tenaga Kerja"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_homeroom_realization
+msgid "Manpower Planning Homeroom Realization"
+msgstr "Realisasi Wali Kelas Perencanaan Tenaga Kerja"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school_homeroom__manpower_planning_homeroom_ids
+msgid "Manpower Planning Lines"
+msgstr "Baris Perencanaan Tenaga Kerja"
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_subject_need
 msgid "Manpower Planning Subject Need"
 msgstr "Kebutuhan Mata Pelajaran Perencanaan Tenaga Kerja"
@@ -1338,11 +1669,17 @@ msgid "Manpower planning document that owns this assignment line."
 msgstr "Dokumen perencanaan tenaga kerja yang memiliki baris penugasan ini."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__planning_id
+msgid "Manpower planning document that owns this homeroom line."
+msgstr "Dokumen perencanaan tenaga kerja yang memiliki baris wali kelas ini."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__planning_id
 msgid "Manpower planning document that owns this teaching line."
 msgstr "Dokumen perencanaan tenaga kerja yang memiliki baris mengajar ini."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__planning_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__planning_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__planning_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__planning_id
@@ -1395,7 +1732,10 @@ msgstr ""
 "  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom__homeroom_status__match
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__realization_state__match
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__realization_state__match
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_homeroom_realization_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
 msgid "Match"
 msgstr "Sesuai"
@@ -1455,6 +1795,14 @@ msgid "Non-Teacher"
 msgstr "Non-Guru"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom__homeroom_status__not_applied
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__realization_state__not_applied
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_homeroom_realization_view_search
+msgid "Not Applied"
+msgstr "Belum Diterapkan"
+
+#. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_homeroom_realization_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
 msgid "Not Match"
 msgstr "Tidak Sesuai"
@@ -1475,6 +1823,12 @@ msgstr "Catatan"
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__notes
 msgid "Notes"
 msgstr "Catatan"
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/apply_homeroom_teacher.py:0
+#, python-format
+msgid "Nothing was applied."
+msgstr "Tidak ada yang diterapkan."
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
@@ -1510,6 +1864,15 @@ msgstr "Jumlah kelas yang dipilih pada baris ini."
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_has_error_counter
 msgid "Number of errors"
 msgstr "Jumlah kesalahan"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__homeroom_realization_count
+msgid ""
+"Number of homeroom realization rows of this planning whose status is not "
+"Match."
+msgstr ""
+"Jumlah baris realisasi wali kelas pada perencanaan ini yang statusnya bukan "
+"Sesuai."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_needaction_counter
@@ -1559,6 +1922,8 @@ msgid "Number of unread messages"
 msgstr "Jumlah pesan yang belum dibaca"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__homeroom_state__open
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__state__open
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_need__state__open
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_realization__state__open
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teacher_realization__state__open
@@ -1640,6 +2005,7 @@ msgid "Planned Hours"
 msgstr "Jam Rencana"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__plan_employee_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__plan_employee_id
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
 msgid "Planned Teacher"
@@ -1680,6 +2046,8 @@ msgstr ""
 "memiliki jam wajib per minggu."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__homeroom_state__reject
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__state__reject
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_need__state__reject
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_realization__state__reject
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teacher_realization__state__reject
@@ -1687,6 +2055,15 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_workload__state__reject
 msgid "Rejected"
 msgstr "Ditolak"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__result_summary
+msgid ""
+"Report of what was filled, made, overwritten and skipped. It is also posted "
+"on the manpower planning."
+msgstr ""
+"Laporan tentang apa yang diisi, dibuat, ditimpa, dan dilewati. Laporan ini "
+"juga diposting pada perencanaan tenaga kerja."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__result_summary
@@ -1698,6 +2075,7 @@ msgstr ""
 "diposting pada perencanaan tenaga kerja."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__user_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__user_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__user_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__user_id
@@ -1712,9 +2090,25 @@ msgid "Responsible User"
 msgstr "Pengguna Penanggung Jawab"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__result_summary
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__result_summary
 msgid "Result"
 msgstr "Hasil"
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__realization_state
+msgid ""
+"Result of the comparison, the first matching rule wins: Homeroom Without "
+"Plan, a homeroom exists but the class is not planned; Vacant Plan, the "
+"planned line has no employee; Not Applied, the class is planned but has no "
+"homeroom; Teacher Changed, another employee leads the homeroom; Match, the "
+"planned employee leads the homeroom."
+msgstr ""
+"Hasil perbandingan, aturan pertama yang cocok yang berlaku: Rombel Tanpa "
+"Rencana, rombel ada tetapi kelas tidak direncanakan; Rencana Kosong, baris "
+"rencana tidak memiliki karyawan; Belum Diterapkan, kelas direncanakan tetapi "
+"tidak memiliki rombel; Guru Berubah, karyawan lain yang menjadi wali kelas "
+"rombel; Sesuai, karyawan yang direncanakan menjadi wali kelas rombel."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_state
@@ -1749,6 +2143,7 @@ msgstr "REKAP SEKOLAH"
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model,name:ssi_hr_manpower_planning_school.model_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__school_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__school_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__school_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__school_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary__school_id
@@ -1772,6 +2167,11 @@ msgid "School Branch"
 msgstr "Cabang Sekolah"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_school_homeroom
+msgid "School Homeroom"
+msgstr "Rombel Sekolah"
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
 #, python-format
@@ -1788,13 +2188,22 @@ msgstr ""
 "kurikulum terbuka milik sekolah dan dapat dikosongkan. Opsional."
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__homeroom_ids
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__homeroom_id
 msgid ""
-"School homerooms this line was imported from. The homerooms of the same "
-"class and teacher in different terms of the academic year share one line."
+"School homeroom of this class and term that is not cancelled. Empty when no "
+"homeroom exists yet."
 msgstr ""
-"Rombel sekolah tempat baris ini diimpor. Rombel dengan kelas dan guru yang "
-"sama pada semester berbeda dalam tahun ajaran yang sama berbagi satu baris."
+"Rombel sekolah untuk kelas dan semester ini yang tidak dibatalkan. Kosong "
+"bila rombel belum ada."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__homeroom_id
+msgid ""
+"School homeroom this plan line was applied to. It is empty until the plan is "
+"applied."
+msgstr ""
+"Rombel sekolah tempat baris rencana ini diterapkan. Kosong sampai rencana "
+"diterapkan."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__school_id
@@ -1802,6 +2211,7 @@ msgid "School of the manpower planning, copied from the header."
 msgstr "Sekolah pada perencanaan tenaga kerja, disalin dari header."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__school_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__school_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__school_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_summary__school_id
@@ -1817,6 +2227,7 @@ msgid "School unit this manpower planning is made for. Optional."
 msgstr "Unit sekolah tempat perencanaan tenaga kerja ini dibuat. Opsional."
 
 #. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_homeroom_realization_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_subject_realization_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teacher_realization_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
@@ -1824,6 +2235,7 @@ msgid "Semester"
 msgstr "Semester"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__academic_term_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__academic_term_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__academic_term_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__academic_term_id
@@ -1831,11 +2243,21 @@ msgid "Semester of the academic year of the planning."
 msgstr "Semester pada tahun ajaran perencanaan."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__academic_term_id
+msgid ""
+"Semester the homeroom teacher is planned for. It must be a term of the "
+"academic year of the planning."
+msgstr ""
+"Semester tempat wali kelas direncanakan. Harus berupa semester pada tahun "
+"ajaran perencanaan."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_summary__category
 msgid "Source of the manpower lines the summary row is built from."
 msgstr "Sumber baris tenaga kerja yang menjadi dasar baris ringkasan."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__state
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__state
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__state
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__state
@@ -1847,6 +2269,7 @@ msgid "State"
 msgstr "Status"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__state
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__state
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__state
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__state
@@ -1856,7 +2279,15 @@ msgid "State of the manpower planning."
 msgstr "Status perencanaan tenaga kerja."
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__homeroom_state
+msgid "State of the school homeroom. Empty when no homeroom exists yet."
+msgstr "Status rombel sekolah. Kosong bila rombel belum ada."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__homeroom_status
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__realization_state
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_state
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_homeroom_realization_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
 msgid "Status"
 msgstr "Status"
@@ -1973,7 +2404,10 @@ msgid "Teacher"
 msgstr "Guru"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom__homeroom_status__teacher_changed
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__realization_state__teacher_changed
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__realization_state__teacher_changed
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_homeroom_realization_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
 msgid "Teacher Changed"
 msgstr "Guru Berubah"
@@ -2053,6 +2487,7 @@ msgstr ""
 "pengajaran tidak direncanakan."
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/apply_homeroom_teacher.py:0
 #: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
 #, python-format
 msgid "Teachers made from employees"
@@ -2274,6 +2709,7 @@ msgid "Unread Messages Counter"
 msgstr "Penghitung Pesan yang Belum Dibaca"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__user_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__user_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__user_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__user_id
@@ -2286,6 +2722,7 @@ msgstr "Pengguna yang bertanggung jawab atas perencanaan tenaga kerja."
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary.py:0
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__is_vacant
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__is_vacant
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__is_vacant
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
 #, python-format
@@ -2300,18 +2737,36 @@ msgid "Vacant (%)"
 msgstr "Kosong (%)"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom__homeroom_status__vacant
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__realization_state__vacant
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__realization_state__vacant
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_homeroom_realization_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
 msgid "Vacant Plan"
 msgstr "Rencana Kosong"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__homeroom_status
+msgid ""
+"Vacant Plan: no employee is planned. Not Applied: the plan is not linked to "
+"a homeroom yet. Match: the homeroom teacher is the planned employee. Teacher "
+"Changed: the homeroom has another teacher than the planned employee."
+msgstr ""
+"Rencana Kosong: tidak ada karyawan yang direncanakan. Belum Diterapkan: "
+"rencana belum terhubung ke rombel. Sesuai: wali kelas rombel adalah karyawan "
+"yang direncanakan. Guru Berubah: rombel memiliki guru lain selain karyawan "
+"yang direncanakan."
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/apply_homeroom_teacher.py:0
 #: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
 #, python-format
 msgid "Vacant lines skipped"
 msgstr "Baris lowong dilewati"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__homeroom_state__confirm
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom_realization__state__confirm
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_need__state__confirm
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_realization__state__confirm
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teacher_realization__state__confirm
@@ -2370,6 +2825,15 @@ msgstr ""
 msgid ""
 "Weekly hours of the assignment line. It is zero when nothing is assigned."
 msgstr "Jam per minggu baris penugasan. Nol bila belum ada yang ditugaskan."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__hours
+msgid ""
+"Weekly hours of the homeroom teacher of the class. Filled with the default "
+"hours of the homeroom teacher type of the school and can be changed."
+msgstr ""
+"Jam per minggu wali kelas dari kelas. Diisi dengan jam bawaan jenis wali "
+"kelas sekolah dan dapat diubah."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__co_teaching_hours
