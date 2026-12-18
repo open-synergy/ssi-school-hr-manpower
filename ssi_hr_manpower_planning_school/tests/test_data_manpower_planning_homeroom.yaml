@@ -1,0 +1,670 @@
+# T-01: the setup block replays before every scenario, so every unique code
+# is generated per replay and every search is limited to its own planning.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "MPPH Grade Type"
+        code: "EVAL: 'MPPHGT%d' % env['school_grade_type'].search_count([])"
+        sequence: 10
+    - step: "Create the school of the planning"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "MPPH School"
+        code: "EVAL: 'MPPHSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "MPPH Year"
+        code: "EVAL: 'MPPHAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the first term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_1"
+      values:
+        name: "MPPH Term 1"
+        code: "EVAL: 'MPPHT1%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: year.id"
+    - step: "Create the second term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_2"
+      values:
+        name: "MPPH Term 2"
+        code: "EVAL: 'MPPHT2%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-01-01
+        date_end: 2027-06-30
+        year_id: "REC: year.id"
+    - step: "Create grade X"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_x"
+      values:
+        name: "MPPH Grade X"
+        code: "EVAL: 'MPPHGR%d' % env['school_grade'].search_count([])"
+        sequence: 10
+        type_id: "REC: grade_type.id"
+    - step: "Create class X-1"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_1"
+      values:
+        name: "MPPH X-1"
+        code:
+          "EVAL: 'MPPHCL%d' %
+          env['school_grade_class'].with_context(active_test=False).search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-2"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_2"
+      values:
+        name: "MPPH X-2"
+        code:
+          "EVAL: 'MPPHCL%d' %
+          env['school_grade_class'].with_context(active_test=False).search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-3, which is archived"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_archived"
+      values:
+        name: "MPPH X-3"
+        code:
+          "EVAL: 'MPPHCL%d' %
+          env['school_grade_class'].with_context(active_test=False).search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        active: false
+    - step: "Create the home address of employee 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_1"
+      values:
+        name: "MPPH Home 1"
+    - step: "Create employee 1"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "MPPH Employee 1"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_1.id"
+    - step: "Create employee 2"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "MPPH Employee 2"
+        company_id: "base.main_company"
+    - step: "Create the teacher record of employee 1"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "MPPH Teacher 1"
+        code: "EVAL: 'MPPHTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+    - step: "Create the homeroom teacher assignment type of 2 hours"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_homeroom"
+      values:
+        name: "MPPH Homeroom Type"
+        code: "/"
+        category: "additional"
+        hour_basis: "week"
+        default_hours: 2
+    - step: "Save the homeroom teacher type on the school"
+      action: "write"
+      target: "school"
+      values:
+        manpower_homeroom_type_id: "REC: type_homeroom.id"
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "MPPH Department"
+    - step: "Create the planning of the school and the year"
+      action: "create"
+      model: "manpower_planning"
+      save_as: "planning"
+      values:
+        department_id: "REC: department.id"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+
+scenarios:
+  - name: "Homeroom - Generate Rows makes one row per active class and term"
+    steps:
+      - step: "Generate the rows"
+        action: "call"
+        target: "planning"
+        method: "action_generate_homeroom_rows"
+      - step: "Find the rows of the planning"
+        action: "search"
+        model: "manpower_planning_homeroom"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "rows"
+        expect_count: 4
+      - step: "Find the row of class X-1 in term 1"
+        action: "search"
+        model: "manpower_planning_homeroom"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["grade_class_id", "=", "REC: class_1.id"]
+        save_as: "row_11"
+        expect_count: 1
+      - step: "The row is vacant, with the default hours and the grade"
+        action: "assert"
+        target: "row_11"
+        asserts:
+          hours:
+            type: "value"
+            expected: 2
+          is_vacant:
+            type: "value"
+            expected: true
+          employee_id:
+            type: "value"
+            operator: "is_falsy"
+          grade_id:
+            type: "m2o"
+            expected: "REC: grade_x"
+          homeroom_status:
+            type: "value"
+            expected: "vacant"
+      - step: "Find the rows of the archived class"
+        action: "search"
+        model: "manpower_planning_homeroom"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["grade_class_id", "=", "REC: class_archived.id"]
+        save_as: "rows_archived"
+        expect_count: 0
+      - step: "Plan employee 1 on the row of class X-1 in term 1"
+        action: "write"
+        target: "row_11"
+        values:
+          employee_id: "REC: employee_1.id"
+      - step: "Generate the rows again"
+        action: "call"
+        target: "planning"
+        method: "action_generate_homeroom_rows"
+      - step: "Find the rows again, still four"
+        action: "search"
+        model: "manpower_planning_homeroom"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "rows_again"
+        expect_count: 4
+      - step: "The planned employee is kept"
+        action: "assert"
+        target: "row_11"
+        asserts:
+          employee_id:
+            type: "m2o"
+            expected: "REC: employee_1"
+          is_vacant:
+            type: "value"
+            expected: false
+
+  - name: "Homeroom - A class and term is unique and the term is of the year"
+    steps:
+      - step: "Plan class X-1 in term 1"
+        action: "create"
+        model: "manpower_planning_homeroom"
+        save_as: "row_first"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_id: "REC: class_1.id"
+          hours: 2
+      - step: "The same class and term cannot be planned twice"
+        action: "create"
+        model: "manpower_planning_homeroom"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already has a homeroom line"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_id: "REC: class_1.id"
+          hours: 2
+      - step: "Create another academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "year_other"
+        values:
+          name: "MPPH Other Year"
+          code: "EVAL: 'MPPHAY%d' % env['school_academic_year'].search_count([])"
+          date_start: 2027-07-01
+          date_end: 2028-06-30
+      - step: "Create a term of the other academic year"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "term_other"
+        values:
+          name: "MPPH Other Term"
+          code: "EVAL: 'MPPHT3%d' % env['school_academic_term'].search_count([])"
+          date_start: 2027-07-01
+          date_end: 2027-12-31
+          year_id: "REC: year_other.id"
+      - step: "A term of another academic year is refused"
+        action: "create"
+        model: "manpower_planning_homeroom"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not a term of the academic year"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_other.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_id: "REC: class_2.id"
+          hours: 2
+
+  - name: "Homeroom - Generate Rows is refused when the planning cannot generate"
+    steps:
+      - step: "Create another school that has no homeroom teacher type"
+        action: "create"
+        model: "school"
+        save_as: "school_no_type"
+        values:
+          name: "MPPH School Without Type"
+          code: "EVAL: 'MPPHSC%d' % env['school'].search_count([])"
+          grade_type_id: "REC: grade_type.id"
+      - step: "Create the planning of the school without the type"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_no_type"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school_no_type.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Generating is refused without the homeroom teacher type"
+        action: "call"
+        target: "planning_no_type"
+        method: "action_generate_homeroom_rows"
+        expect_error:
+          type: "UserError"
+          message_contains: "is not in draft"
+      - step: "Create a planning without an academic year"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_no_year"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Generating is refused without an academic year"
+        action: "call"
+        target: "planning_no_year"
+        method: "action_generate_homeroom_rows"
+        expect_error:
+          type: "UserError"
+          message_contains: "is not in draft"
+      - step: "Confirm the planning"
+        action: "call"
+        target: "planning"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Generating is refused outside draft"
+        action: "call"
+        target: "planning"
+        method: "action_generate_homeroom_rows"
+        expect_error:
+          type: "UserError"
+          message_contains: "is not in draft"
+
+  - name: "Homeroom - The workload averages the hours over the terms"
+    steps:
+      - step: "Plan employee 1 on class X-1 in term 1"
+        action: "create"
+        model: "manpower_planning_homeroom"
+        save_as: "row_t1"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_id: "REC: class_1.id"
+          employee_id: "REC: employee_1.id"
+          hours: 2
+      - step: "Plan employee 1 on class X-1 in term 2"
+        action: "create"
+        model: "manpower_planning_homeroom"
+        save_as: "row_t2"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_2.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_id: "REC: class_1.id"
+          employee_id: "REC: employee_1.id"
+          hours: 2
+      - step: "Find the workload of employee 1"
+        action: "search"
+        model: "manpower_planning_workload"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+        save_as: "workload_two_terms"
+        expect_count: 1
+      - step: "Two terms of 2 hours give 2 hours a week, not 4"
+        action: "assert"
+        target: "workload_two_terms"
+        asserts:
+          assignment_weekly_hours:
+            type: "value"
+            expected: 2
+          total_weekly_hours:
+            type: "value"
+            expected: 2
+          teaching_hours:
+            type: "value"
+            expected: 0
+      - step: "Remove the row of term 2"
+        action: "unlink"
+        target: "row_t2"
+      - step: "Find the workload of employee 1 again"
+        action: "search"
+        model: "manpower_planning_workload"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+        save_as: "workload_one_term"
+        expect_count: 1
+      - step: "One term of 2 hours gives 1 hour a week"
+        action: "assert"
+        target: "workload_one_term"
+        asserts:
+          assignment_weekly_hours:
+            type: "value"
+            expected: 1
+          total_weekly_hours:
+            type: "value"
+            expected: 1
+
+  - name: "Homeroom - The formation counts one position per class and employee"
+    steps:
+      - step: "Plan employee 1 on class X-1 in term 1"
+        action: "create"
+        model: "manpower_planning_homeroom"
+        save_as: "row_x1_t1"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_id: "REC: class_1.id"
+          employee_id: "REC: employee_1.id"
+          hours: 2
+      - step: "Plan employee 1 on class X-1 in term 2"
+        action: "create"
+        model: "manpower_planning_homeroom"
+        save_as: "row_x1_t2"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_2.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_id: "REC: class_1.id"
+          employee_id: "REC: employee_1.id"
+          hours: 2
+      - step: "Leave class X-2 vacant in term 1"
+        action: "create"
+        model: "manpower_planning_homeroom"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_id: "REC: class_2.id"
+          hours: 2
+      - step: "Leave class X-2 vacant in term 2"
+        action: "create"
+        model: "manpower_planning_homeroom"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_2.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_id: "REC: class_2.id"
+          hours: 2
+      - step: "The header counts 2 needed, 1 filled and 1 vacant"
+        action: "assert"
+        target: "planning"
+        asserts:
+          quantity_needed:
+            type: "value"
+            expected: 2
+          quantity_filled:
+            type: "value"
+            expected: 1
+          quantity_vacant:
+            type: "value"
+            expected: 1
+      - step: "Find the additional duty summary row"
+        action: "search"
+        model: "manpower_planning_summary"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["category", "=", "additional"]
+        save_as: "summary_homeroom"
+        expect_count: 1
+      - step: "The summary row counts 2 needed, 1 filled, 1 vacant"
+        action: "assert"
+        target: "summary_homeroom"
+        asserts:
+          quantity_needed:
+            type: "value"
+            expected: 2
+          quantity_filled:
+            type: "value"
+            expected: 1
+          quantity_vacant:
+            type: "value"
+            expected: 1
+      - step: "Plan employee 2 on class X-1 in term 2"
+        action: "write"
+        target: "row_x1_t2"
+        values:
+          employee_id: "REC: employee_2.id"
+      - step: "Two teachers on one class are two positions"
+        action: "assert"
+        target: "planning"
+        asserts:
+          quantity_needed:
+            type: "value"
+            expected: 3
+          quantity_filled:
+            type: "value"
+            expected: 2
+          quantity_vacant:
+            type: "value"
+            expected: 1
+      - step: "Find the summary row again"
+        action: "search"
+        model: "manpower_planning_summary"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["category", "=", "additional"]
+        save_as: "summary_homeroom_again"
+        expect_count: 1
+      - step: "The summary row follows the header"
+        action: "assert"
+        target: "summary_homeroom_again"
+        asserts:
+          quantity_needed:
+            type: "value"
+            expected: 3
+          quantity_filled:
+            type: "value"
+            expected: 2
+
+  - name: "Homeroom - The status compares the plan with the homeroom"
+    steps:
+      - step: "Plan employee 1 on class X-1 in term 1"
+        action: "create"
+        model: "manpower_planning_homeroom"
+        save_as: "row_planned"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_id: "REC: class_1.id"
+          employee_id: "REC: employee_1.id"
+          hours: 2
+      - step: "Leave class X-2 vacant in term 1"
+        action: "create"
+        model: "manpower_planning_homeroom"
+        save_as: "row_vacant"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_id: "REC: class_2.id"
+          hours: 2
+      - step: "A vacant row is a vacant plan"
+        action: "assert"
+        target: "row_vacant"
+        asserts:
+          homeroom_status:
+            type: "value"
+            expected: "vacant"
+      - step: "A planned row without a homeroom is not applied"
+        action: "assert"
+        target: "row_planned"
+        asserts:
+          homeroom_status:
+            type: "value"
+            expected: "not_applied"
+          homeroom_id:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Create the homeroom of class X-1 in term 1 led by teacher 1"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_1"
+        values:
+          date: "2026-07-01"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_x.id"
+          grade_class_id: "REC: class_1.id"
+          teacher_id: "REC: teacher_1.id"
+          capacity: 30
+      - step: "Link the row to the homeroom"
+        action: "write"
+        target: "row_planned"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+      - step: "The same teacher is a match"
+        action: "assert"
+        target: "row_planned"
+        asserts:
+          homeroom_status:
+            type: "value"
+            expected: "match"
+          realization_employee_id:
+            type: "m2o"
+            expected: "REC: employee_1"
+      - step: "Plan employee 2 instead"
+        action: "write"
+        target: "row_planned"
+        values:
+          employee_id: "REC: employee_2.id"
+      - step: "Another planned teacher is a teacher change"
+        action: "assert"
+        target: "row_planned"
+        asserts:
+          homeroom_status:
+            type: "value"
+            expected: "teacher_changed"
+
+  - name: "Homeroom - The class fills the grade and the default hours"
+    steps:
+      - step: "Choosing a class fills the grade and the hours"
+        action: "form"
+        model: "manpower_planning_homeroom"
+        save: false
+        values:
+          planning_id: "REC: planning"
+          grade_class_id: "REC: class_1"
+        asserts:
+          grade_id:
+            type: "m2o"
+            expected: "REC: grade_x"
+          hours:
+            type: "value"
+            expected: 2
+      - step: "Emptying the class empties the grade and the hours"
+        action: "form"
+        model: "manpower_planning_homeroom"
+        save: false
+        ops:
+          - set: {planning_id: "REC: planning"}
+          - set: {grade_class_id: "REC: class_1"}
+          - set: {grade_class_id: "EVAL: env['school_grade_class']"}
+          - assert:
+              grade_id:
+                type: "value"
+                operator: "is_falsy"
+              hours:
+                type: "value"
+                expected: 0
+      - step: "Create another school that has no homeroom teacher type"
+        action: "create"
+        model: "school"
+        save_as: "school_no_type"
+        values:
+          name: "MPPH School Without Type"
+          code: "EVAL: 'MPPHSC%d' % env['school'].search_count([])"
+          grade_type_id: "REC: grade_type.id"
+      - step: "Create the planning of the school without the type"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_no_type"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school_no_type.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Without a homeroom teacher type the hours stay 0"
+        action: "form"
+        model: "manpower_planning_homeroom"
+        save: false
+        values:
+          planning_id: "REC: planning_no_type"
+          grade_class_id: "REC: class_1"
+        asserts:
+          hours:
+            type: "value"
+            expected: 0

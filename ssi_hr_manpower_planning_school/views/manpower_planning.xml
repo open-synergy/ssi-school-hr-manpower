@@ -111,13 +111,6 @@
                         attrs="{'invisible': ['|', '|', ('state', '!=', 'done'), ('school_id', '=', False), ('academic_year_id', '=', False)]}"
                     />
                 <button
-                        name="action_import_homeroom"
-                        type="object"
-                        string="Import Homeroom Teachers"
-                        class="oe_highlight"
-                        attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('school_id', '=', False)]}"
-                    />
-                <button
                         name="action_generate_teaching_from_curriculum"
                         type="object"
                         string="Generate from Curriculum"
@@ -261,12 +254,6 @@
                                     attrs="{'invisible': [('category', 'not in', ['binpres_academic', 'binpres_non_academic', 'extracurricular'])], 'readonly': [('is_imported', '=', True)]}"
                                 />
                             <field name="is_imported" invisible="1" />
-                            <field
-                                    name="homeroom_ids"
-                                    widget="many2many_tags"
-                                    options="{'no_create': True}"
-                                    optional="hide"
-                                />
                             <field name="date_start" optional="hide" />
                             <field name="date_end" optional="hide" />
                             <field name="is_vacant" optional="hide" />
@@ -299,15 +286,64 @@
                                         attrs="{'invisible': [('category', 'not in', ['binpres_academic', 'binpres_non_academic', 'extracurricular'])], 'readonly': [('is_imported', '=', True)]}"
                                     />
                                 <field name="is_imported" invisible="1" />
-                                <field
-                                        name="homeroom_ids"
-                                        widget="many2many_tags"
-                                        options="{'no_create': True}"
-                                    />
                                 <field name="date_start" />
                                 <field name="date_end" />
                                 <field name="is_vacant" />
                                 <field name="notes" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page name="homeroom" string="Homeroom Teachers">
+                    <button
+                            name="action_generate_homeroom_rows"
+                            type="object"
+                            string="Generate Rows"
+                            class="oe_highlight"
+                            attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('school_id', '=', False)]}"
+                        />
+                    <field name="homeroom_teacher_ids" nolabel="1">
+                        <tree
+                                editable="bottom"
+                                decoration-danger="homeroom_status == 'teacher_changed'"
+                                decoration-warning="homeroom_status == 'not_applied'"
+                                decoration-muted="homeroom_status == 'vacant'"
+                            >
+                            <field
+                                    name="academic_term_id"
+                                    options="{'no_create': True}"
+                                    domain="[('year_id', '=', parent.academic_year_id)]"
+                                />
+                            <field name="grade_id" options="{'no_create': True}" />
+                            <field
+                                    name="grade_class_id"
+                                    options="{'no_create': True}"
+                                    domain="[('school_id', '=', parent.school_id), ('grade_id', '=', grade_id)]"
+                                />
+                            <field name="employee_id" options="{'no_create': True}" />
+                            <field name="hours" sum="Total" />
+                            <field name="homeroom_id" />
+                            <field name="realization_employee_id" />
+                            <field name="homeroom_status" />
+                            <field name="is_vacant" optional="hide" />
+                        </tree>
+                        <form>
+                            <group name="homeroom_group_1">
+                                <field
+                                        name="academic_term_id"
+                                        domain="[('year_id', '=', parent.academic_year_id)]"
+                                    />
+                                <field name="grade_id" />
+                                <field
+                                        name="grade_class_id"
+                                        domain="[('school_id', '=', parent.school_id), ('grade_id', '=', grade_id)]"
+                                    />
+                                <field name="employee_id" />
+                                <field name="hours" />
+                                <field name="homeroom_id" />
+                                <field name="realization_employee_id" />
+                                <field name="homeroom_status" />
+                                <field name="is_vacant" />
                             </group>
                         </form>
                     </field>

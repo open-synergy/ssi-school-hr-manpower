@@ -2,8 +2,6 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from collections import OrderedDict
-
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
@@ -72,6 +70,15 @@ class ManpowerPlanning(models.Model):
         help="Structural, additional duty, non-teacher, picket, coaching "
         "and extracurricular coach assignments.",
     )
+    homeroom_teacher_ids = fields.One2many(
+        string="Homeroom Teachers",
+        comodel_name="manpower_planning_homeroom",
+        inverse_name="planning_id",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        copy=True,
+        help="Homeroom teacher plan per class and academic term.",
+    )
     workload_ids = fields.One2many(
         string="Workloads",
         comodel_name="manpower_planning_workload",
@@ -119,20 +126,25 @@ class ManpowerPlanning(models.Model):
         "teaching_ids.employee_id",
         "assignment_ids",
         "assignment_ids.employee_id",
+        "homeroom_teacher_ids",
+        "homeroom_teacher_ids.employee_id",
+        "homeroom_teacher_ids.grade_class_id",
     )
     def _compute_quantity_needed(self):
         """Add the school positions to the manpower needed.
 
         Every teaching line and every additional assignment line is one
-        position, the same rule as ``_get_source_queries`` of the
-        summary. A co-teacher is not a position. The formation part is
-        computed by the parent.
+        position, and so is every class and employee pair of the
+        homeroom teacher lines, the same rule as ``_get_source_queries``
+        of the summary. A co-teacher is not a position. The formation
+        part is computed by the parent.
         """
         super()._compute_quantity_needed()
         for record in self:
             result = record.quantity_needed
             result += len(record.teaching_ids)
             result += len(record.assignment_ids)
+            result += len(record._get_homeroom_position_keys())
             record.quantity_needed = result
 
     @api.depends(
@@ -140,13 +152,17 @@ class ManpowerPlanning(models.Model):
         "teaching_ids.employee_id",
         "assignment_ids",
         "assignment_ids.employee_id",
+        "homeroom_teacher_ids",
+        "homeroom_teacher_ids.employee_id",
+        "homeroom_teacher_ids.grade_class_id",
     )
     def _compute_quantity_filled(self):
         """Add the filled school positions to the manpower filled.
 
-        A teaching line or an additional assignment line is filled when
-        it has an employee, the same rule as ``_get_source_queries`` of
-        the summary. A co-teacher is not a position. The formation part
+        A teaching line, an additional assignment line or a homeroom
+        position is filled when it has an employee, the same rule as
+        ``_get_source_queries`` of the summary. A co-teacher is not a
+        position. The formation part
         is computed by the parent.
         """
         super()._compute_quantity_filled()
@@ -154,7 +170,24 @@ class ManpowerPlanning(models.Model):
             result = record.quantity_filled
             result += len(record.teaching_ids.filtered("employee_id"))
             result += len(record.assignment_ids.filtered("employee_id"))
+            keys = record._get_homeroom_position_keys()
+            result += len([x for x in keys if x[1]])
             record.quantity_filled = result
+
+    def _get_homeroom_position_keys(self):
+        """Return the homeroom positions of the planning.
+
+        A position is one class and one employee, so a teacher who leads
+        the same class in two terms is one position, and a class left
+        vacant in every term is one vacant position.
+
+        :return: set of tuples of the class id and the employee id; the
+            employee id is False for a vacant row
+        """
+        self.ensure_one()
+        return {
+            (x.grade_class_id.id, x.employee_id.id) for x in self.homeroom_teacher_ids
+        }
 
     @api.depends(
         "school_id",
@@ -469,73 +502,73 @@ generation
             "curriculum_line_id": line.id,
         }
 
-    def action_import_homeroom(self):
-        """Add assignment lines for the homeroom teachers of the year.
+    def action_generate_homeroom_rows(self):
+        """Add homeroom teacher rows, one per class and term.
 
-        Triggered by the **Import Homeroom Teachers** button of a draft
-        planning that has a school. One line is created per class and
-        homeroom teacher of the academic year of the planning, so a
-        class that has a homeroom in each term gets one line, not two.
-        Importing again adds no duplicate line.
+        Triggered by the **Generate Rows** button of the Homeroom
+        Teachers tab of a draft planning that has a school. A class and
+        term that already has a row is kept as it is, so the button can
+        be clicked again safely.
 
-        :return: nothing; the new lines appear on the Additional
-            Assignments tab
+        :return: nothing; the new rows appear on the Homeroom Teachers
+            tab
         """
         for record in self.sudo():
-            record._import_homeroom()
+            record._generate_homeroom_rows()
 
-    def _import_homeroom(self):
-        """Create or complete the homeroom teacher lines of the planning.
+    def _generate_homeroom_rows(self):
+        """Create one homeroom row per active class and academic term.
 
-        The open homerooms of the school and of the academic year that
-        no line of the planning links yet are grouped by class and
-        teacher employee. A group whose key already belongs to an
-        imported homeroom line is added to that line; any other group
-        gets a new line locked on the teacher and the hours. A homeroom
-        without a teacher, or with a teacher without an employee, gives
-        a vacant line. Existing lines are never changed except for the
-        homerooms linked to them.
+        The classes are the active classes of the school, the terms are
+        the terms of the academic year of the planning. A row is made
+        for every pair that has no row yet. The new row has no employee,
+        so it is vacant, and takes the default hours of the homeroom
+        teacher type of the school. Existing rows are never changed or
+        removed.
 
         :raises UserError: when the planning is not a draft with a
             school and an academic year, or the school has no homeroom
             teacher assignment type
         """
         self.ensure_one()
-        if not self._check_import_homeroom_condition():
-            error_message = _(
-                """
-Context: Import homeroom teachers
+        if not self._check_generate_homeroom_condition():
+            raise UserError(
+                _(
+                    """
+Context: Generate homeroom teacher rows
 Database ID: %s
 Problem: Manpower planning is not in draft, has no school or academic
 year, or the school has no homeroom teacher assignment type
 Solution: Select a school and an academic year on a draft manpower
 planning, and set the MPP Homeroom Teacher Type on the school before
-the import
+the generation
 """
+                )
+                % (self.id,)
             )
-            raise UserError(error_message % (self.id,))
-        linked = self.assignment_ids.mapped("homeroom_ids")
-        homerooms = self.env["school_homeroom"].search(
-            self._get_homeroom_criteria() + [("id", "not in", linked.ids)],
-            order="id",
+        terms = self.env["school_academic_term"].search(
+            [("year_id", "=", self.academic_year_id.id)]
         )
-        existing = {}
-        for line in self.assignment_ids.filtered(self._is_homeroom_line):
-            existing.setdefault(self._get_homeroom_line_key(line), line)
-        groups = OrderedDict()
-        for homeroom in homerooms:
-            key = self._get_homeroom_group_key(homeroom)
-            groups[key] = groups.get(key, homeroom.browse()) | homeroom
-        assignment_model = self.env["manpower_planning_assignment"]
-        for key, group in groups.items():
-            line = existing.get(key)
-            if line:
-                line.write({"homeroom_ids": [(4, x.id) for x in group]})
-                continue
-            assignment_model.create(self._prepare_homeroom_assignment_data(group))
+        grade_classes = self.env["school_grade_class"].search(
+            self._get_homeroom_class_criteria()
+        )
+        homeroom_model = self.env["manpower_planning_homeroom"]
+        done = {
+            (x.academic_term_id.id, x.grade_class_id.id)
+            for x in self.homeroom_teacher_ids
+        }
+        for term in terms:
+            for grade_class in grade_classes:
+                key = (term.id, grade_class.id)
+                if key in done:
+                    continue
+                homeroom_model.create(
+                    self._prepare_homeroom_row_data(term, grade_class)
+                )
+                done.add(key)
 
-    def _check_import_homeroom_condition(self):
-        """Tell whether the planning can import the homeroom teachers.
+    def _check_generate_homeroom_condition(self):
+        """Tell whether the planning can generate the homeroom rows.
 
         :return: True when the planning is in draft, has a school and an
             academic year, and the school has a homeroom teacher
@@ -549,74 +582,34 @@ the import
             and self.school_id.manpower_homeroom_type_id
         )
 
-    def _get_homeroom_criteria(self):
-        """Build the domain of the homerooms to import.
+    def _get_homeroom_class_criteria(self):
+        """Build the domain of the classes that get a homeroom row.
 
-        Extension point: override to narrow or widen the source.
+        Extension point: override to narrow or widen the classes.
 
-        :return: search domain of the open homerooms of the school and
-            of the academic year of the planning
+        :return: search domain of the classes of the planning school;
+            archived classes are left out by the active filter
         """
         self.ensure_one()
-        return [
-            ("state", "=", "open"),
-            ("school_id", "=", self.school_id.id),
-            ("academic_year_id", "=", self.academic_year_id.id),
-        ]
+        return [("school_id", "=", self.school_id.id)]
 
-    def _get_homeroom_group_key(self, homeroom):
-        """Build the key that decides which homerooms share a line.
+    def _prepare_homeroom_row_data(self, term, grade_class):
+        """Build the values of the homeroom row of a class and a term.
 
-        Extension point: override to group the homerooms differently.
+        Extension point: override to carry extra fields into the row.
 
-        :param homeroom: a ``school_homeroom`` record
-        :return: tuple of the class id and the teacher employee id; the
-            employee id is False when there is no teacher employee
-        """
-        return (
-            homeroom.grade_class_id.id,
-            homeroom.teacher_id.employee_id.id,
-        )
-
-    def _is_homeroom_line(self, line):
-        """Tell whether an assignment line is an imported homeroom line.
-
-        :param line: a ``manpower_planning_assignment`` record
-        :return: True when the line was imported and has homerooms
-        """
-        return bool(line.is_imported and line.homeroom_ids)
-
-    def _get_homeroom_line_key(self, line):
-        """Build the group key of an existing imported homeroom line.
-
-        It is the same key as ``_get_homeroom_group_key``, built from
-        the first homeroom and the employee of the line.
-
-        :param line: an imported ``manpower_planning_assignment`` record
-        :return: tuple of the class id and the employee id of the line
-        """
-        return (
-            line.homeroom_ids[0].grade_class_id.id,
-            line.employee_id.id,
-        )
-
-    def _prepare_homeroom_assignment_data(self, homerooms):
-        """Build the values of the assignment line of a homeroom group.
-
-        Extension point: override to carry extra fields into the line.
-
-        :param homerooms: the ``school_homeroom`` records of one group
-        :return: dict of ``manpower_planning_assignment`` values; the
-            hours are the default hours of the homeroom teacher type
+        :param term: a ``school_academic_term`` record
+        :param grade_class: a ``school_grade_class`` record
+        :return: dict of ``manpower_planning_homeroom`` values; the
+            employee is empty and the hours are the default hours of the
+            homeroom teacher type of the school
         """
         self.ensure_one()
-        assignment_type = self.school_id.manpower_homeroom_type_id
+        homeroom_type = self.school_id.manpower_homeroom_type_id
         return {
             "planning_id": self.id,
-            "type_id": assignment_type.id,
-            "employee_id": homerooms[0].teacher_id.employee_id.id,
-            "hours": assignment_type.default_hours,
-            "class_count": 1,
-            "is_imported": True,
-            "homeroom_ids": [(6, 0, homerooms.ids)],
+            "academic_term_id": term.id,
+            "grade_id": grade_class.grade_id.id,
+            "grade_class_id": grade_class.id,
+            "hours": homeroom_type.default_hours,
         }

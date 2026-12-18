@@ -28,9 +28,9 @@ class School(models.Model):
         comodel_name="manpower_planning_assignment_type",
         domain="[('category', '=', 'additional'), ('hour_basis', '=', 'week')]",
         ondelete="restrict",
-        help="Assignment type of the homeroom teacher. It is used by "
-        "the import of the homeroom teachers. The category must be "
-        "additional duty and the hours are counted per week.",
+        help="Assignment type of the homeroom teacher. It gives the "
+        "hours and the job position of the homeroom teacher plan "
+        "lines.",
     )
     manpower_picket_type_id = fields.Many2one(
         string="MPP Picket Type",
