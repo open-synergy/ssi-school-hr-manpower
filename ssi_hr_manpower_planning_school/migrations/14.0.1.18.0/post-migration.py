@@ -56,6 +56,8 @@ def migrate(env, version):
         len(planning_ids),
     )
     # The deleted lines were counted by the stored manpower figures.
+    # The raw DELETE left the cached assignment_ids of the plannings stale.
+    env["manpower_planning"].invalidate_cache()
     plannings = env["manpower_planning"].browse(planning_ids)
     for name in ("quantity_needed", "quantity_filled", "quantity_vacant"):
         env.add_to_compute(plannings._fields[name], plannings)
