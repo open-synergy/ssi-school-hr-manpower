@@ -594,11 +594,11 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
                 // Flow 6 -- Click the pivot view button.
                 {
                     content: "Click the pivot view button",
-                    trigger: ".o_cp_switch_buttons .o_cp_switch_pivot",
+                    trigger: "button.o_switch_view.o_pivot",
                 },
                 {
                     content: "The pivot view is displayed",
-                    trigger: ".o_pivot",
+                    trigger: "div.o_pivot",
                     run: function () {
                         // Assertion only.
                     },
