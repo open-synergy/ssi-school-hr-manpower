@@ -14,6 +14,29 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_homeroom.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a homeroom teacher plan line\n"
+"Database ID: %s\n"
+"Problem: The class already has a homeroom line for the same term in\n"
+"this planning\n"
+"Solution: Edit the existing line, or select another class or term\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_homeroom.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a homeroom teacher plan line\n"
+"Database ID: %s\n"
+"Problem: The term is not a term of the academic year of the planning\n"
+"Solution: Select a term of the academic year of the manpower planning\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_teaching.py:0
 #, python-format
 msgid ""
@@ -38,6 +61,20 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Generate homeroom teacher rows\n"
+"Database ID: %s\n"
+"Problem: Manpower planning is not in draft, has no school or academic\n"
+"year, or the school has no homeroom teacher assignment type\n"
+"Solution: Select a school and an academic year on a draft manpower\n"
+"planning, and set the MPP Homeroom Teacher Type on the school before\n"
+"the generation\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
 #, python-format
 msgid ""
@@ -48,20 +85,6 @@ msgid ""
 "the academic term is not a term of its academic year\n"
 "Solution: Select a done manpower planning with a school and an academic\n"
 "year, and an academic term of that year\n"
-msgstr ""
-
-#. module: ssi_hr_manpower_planning_school
-#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
-#, python-format
-msgid ""
-"\n"
-"Context: Import homeroom teachers\n"
-"Database ID: %s\n"
-"Problem: Manpower planning is not in draft, has no school or academic\n"
-"year, or the school has no homeroom teacher assignment type\n"
-"Solution: Select a school and an academic year on a draft manpower\n"
-"planning, and set the MPP Homeroom Teacher Type on the school before\n"
-"the import\n"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -89,6 +112,7 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__planning_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__planning_id
@@ -106,6 +130,7 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__academic_term_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__academic_term_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__academic_term_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__academic_term_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__academic_term_id
@@ -210,6 +235,7 @@ msgid "Actual Hours"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__realization_employee_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_employee_id
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
 msgid "Actual Teacher"
@@ -296,9 +322,8 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_homeroom_type_id
 msgid ""
-"Assignment type of the homeroom teacher. It is used by the import of the "
-"homeroom teachers. The category must be additional duty and the hours are "
-"counted per week."
+"Assignment type of the homeroom teacher. It gives the hours and the job "
+"position of the homeroom teacher plan lines."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -358,6 +383,7 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__is_vacant
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__is_vacant
 msgid "Checked automatically when no employee is selected."
 msgstr ""
 
@@ -389,8 +415,15 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__grade_class_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__grade_class_id
 msgid "Class"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__grade_class_id
+msgid ""
+"Class the homeroom teacher is planned for. Selecting it fills the grade."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -512,6 +545,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__create_uid
 msgid "Created by"
 msgstr ""
@@ -520,6 +554,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__create_date
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__create_date
 msgid "Created on"
 msgstr ""
@@ -571,6 +606,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary__display_name
@@ -613,6 +649,7 @@ msgstr ""
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__employee_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__employee_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__employee_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__employee_id
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
@@ -627,6 +664,12 @@ msgstr ""
 msgid ""
 "Employee of the teacher of the assignment line. Empty when nothing is "
 "assigned."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__employee_id
+msgid ""
+"Employee planned as homeroom teacher. Leave empty when the line is vacant."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -652,6 +695,11 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__employee_id
 msgid ""
 "Employee who holds the assignment. Leave empty when the line is vacant."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__realization_employee_id
+msgid "Employee who is the homeroom teacher of the linked homeroom."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -729,7 +777,9 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_workload__assignment_weekly_hours
 msgid ""
-"Final hours of the assignment lines other than picket counted per week."
+"Final hours of the assignment lines other than picket counted per week, plus"
+" the hours of the homeroom teacher lines averaged over the terms of the "
+"academic year."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -822,6 +872,11 @@ msgid "Generate"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Generate Rows"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
 #: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
@@ -846,6 +901,7 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__grade_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__grade_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__grade_id
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
@@ -854,6 +910,7 @@ msgid "Grade"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__grade_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__grade_id
 msgid "Grade of the class."
 msgstr ""
@@ -861,6 +918,11 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__grade_id
 msgid "Grade the subject is taught on."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__homeroom_id
+msgid "Homeroom"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -874,8 +936,19 @@ msgid "Homeroom Realization Hours"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__homeroom_ids
-msgid "Homerooms"
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_manpower_planning_homeroom
+msgid "Homeroom Teacher Plan"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__homeroom_teacher_ids
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Homeroom Teachers"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__homeroom_teacher_ids
+msgid "Homeroom teacher plan per class and academic term."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -901,6 +974,7 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__hours
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__hours
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
 #, python-format
 msgid "Hours"
@@ -938,6 +1012,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary__id
@@ -970,11 +1045,6 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_has_error
 msgid "If checked, some messages have a delivery error."
-msgstr ""
-
-#. module: ssi_hr_manpower_planning_school
-#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
-msgid "Import Homeroom Teachers"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1037,6 +1107,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary____last_update
@@ -1054,6 +1125,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__write_uid
 msgid "Last Updated by"
 msgstr ""
@@ -1062,6 +1134,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__write_date
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__write_date
 msgid "Last Updated on"
 msgstr ""
@@ -1226,6 +1299,11 @@ msgid "Manpower planning document that owns this assignment line."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__planning_id
+msgid "Manpower planning document that owns this homeroom line."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__planning_id
 msgid "Manpower planning document that owns this teaching line."
 msgstr ""
@@ -1270,6 +1348,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom__homeroom_status__match
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__realization_state__match
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
 msgid "Match"
@@ -1327,6 +1406,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_assignment_type__category__non_teacher
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_summary__category__non_teacher
 msgid "Non-Teacher"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom__homeroom_status__not_applied
+msgid "Not Applied"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1640,10 +1724,10 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__homeroom_ids
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__homeroom_id
 msgid ""
-"School homerooms this line was imported from. The homerooms of the same "
-"class and teacher in different terms of the academic year share one line."
+"School homeroom this plan line was applied to. It is empty until the plan is"
+" applied."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1681,6 +1765,13 @@ msgid "Semester of the academic year of the planning."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__academic_term_id
+msgid ""
+"Semester the homeroom teacher is planned for. It must be a term of the "
+"academic year of the planning."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_summary__category
 msgid "Source of the manpower lines the summary row is built from."
 msgstr ""
@@ -1706,6 +1797,7 @@ msgid "State of the manpower planning."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__homeroom_status
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_state
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
 msgid "Status"
@@ -1813,6 +1905,7 @@ msgid "Teacher"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom__homeroom_status__teacher_changed
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__realization_state__teacher_changed
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
 msgid "Teacher Changed"
@@ -2102,6 +2195,7 @@ msgstr ""
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__is_vacant
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__is_vacant
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__is_vacant
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
 #, python-format
@@ -2116,9 +2210,18 @@ msgid "Vacant (%)"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_homeroom__homeroom_status__vacant
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__realization_state__vacant
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
 msgid "Vacant Plan"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__homeroom_status
+msgid ""
+"Vacant Plan: no employee is planned. Not Applied: the plan is not linked to "
+"a homeroom yet. Match: the homeroom teacher is the planned employee. Teacher"
+" Changed: the homeroom has another teacher than the planned employee."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -2179,6 +2282,13 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_weekly_hours
 msgid ""
 "Weekly hours of the assignment line. It is zero when nothing is assigned."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__hours
+msgid ""
+"Weekly hours of the homeroom teacher of the class. Filled with the default "
+"hours of the homeroom teacher type of the school and can be changed."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
