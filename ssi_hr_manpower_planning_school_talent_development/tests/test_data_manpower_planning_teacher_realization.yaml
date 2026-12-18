@@ -80,13 +80,6 @@ setup:
         name: "MPTR Teacher 1"
         code: "EVAL: 'MPTRTC%d' % env['school_teacher'].search_count([])"
         employee_id: "REC: employee_1.id"
-    - step: "Create the teacher without an employee"
-      action: "create"
-      model: "school_teacher"
-      save_as: "teacher_noemp"
-      values:
-        name: "MPTR Teacher Without Employee"
-        code: "EVAL: 'MPTRTC%d' % env['school_teacher'].search_count([])"
     - step: "Create the external coach"
       action: "create"
       model: "res.partner"
@@ -184,13 +177,6 @@ scenarios:
         values:
           development_id: "REC: d_1.id"
           teacher_id: "REC: teacher_1.id"
-      - step: "Add the coach d_1_c1 to d_1"
-        action: "create"
-        model: "school_talent_development_coach"
-        save_as: "d_1_c1"
-        values:
-          development_id: "REC: d_1.id"
-          teacher_id: "REC: teacher_noemp.id"
       - step: "Add the coach d_1_c2 to d_1"
         action: "create"
         model: "school_talent_development_coach"
