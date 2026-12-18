@@ -164,6 +164,39 @@ are zero or more
         self.ensure_one()
         return self.final_hours >= 0
 
+    @api.constrains("type_id", "planning_id")
+    def _check_type_not_homeroom(self):
+        """Reject the homeroom teacher type of the school of the planning.
+
+        The homeroom teacher is planned in the Homeroom Teachers tab,
+        not as an additional assignment.
+
+        :raises ValidationError: when the condition method returns False
+        """
+        for record in self.sudo():
+            if not record._check_type_not_homeroom_condition():
+                raise ValidationError(
+                    _(
+                        """
+Context: Create or update an additional assignment plan line
+Database ID: %s
+Problem: The assignment type is the homeroom teacher type of the school
+Solution: Plan the homeroom teacher in the Homeroom Teachers tab of the
+manpower planning, or select another assignment type
+"""
+                    )
+                    % (record.id,)
+                )
+
+    def _check_type_not_homeroom_condition(self):
+        """Tell whether the type is not the homeroom teacher type.
+
+        :return: True when valid; never raises
+        """
+        self.ensure_one()
+        homeroom_type = self.planning_id.school_id.manpower_homeroom_type_id
+        return not homeroom_type or self.type_id != homeroom_type
+
     @api.onchange("type_id")
     def onchange_hours(self):
         self.hours = 0

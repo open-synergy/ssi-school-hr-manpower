@@ -16,6 +16,7 @@ from . import test_homeroom_migration  # noqa: F401
 from . import test_manpower_planning_assignment  # noqa: F401
 from . import test_manpower_planning_workload  # noqa: F401
 from . import test_manpower_planning_teaching_realization  # noqa: F401
+from . import test_manpower_planning_homeroom_realization  # noqa: F401
 from . import test_manpower_planning_subject_need  # noqa: F401
 from . import test_manpower_planning_teacher_realization  # noqa: F401
 from . import test_manpower_planning_subject_realization  # noqa: F401

@@ -93,6 +93,13 @@ class ManpowerPlanning(models.Model):
         help="Number of teaching realization rows of this planning whose "
         "status is not Match.",
     )
+    homeroom_realization_count = fields.Integer(
+        string="Homeroom Realization Count",
+        compute="_compute_homeroom_realization_count",
+        compute_sudo=True,
+        help="Number of homeroom realization rows of this planning "
+        "whose status is not Match.",
+    )
     teacher_realization_count = fields.Integer(
         string="Teacher Realization Count",
         compute="_compute_teacher_realization_count",
@@ -216,6 +223,42 @@ class ManpowerPlanning(models.Model):
 
         :return: domain on the teaching realization view limited to this
             planning and to the rows whose status is not Match
+        """
+        self.ensure_one()
+        return [
+            ("planning_id", "=", self._origin.id),
+            ("realization_state", "!=", "match"),
+        ]
+
+    @api.depends(
+        "school_id",
+        "academic_year_id",
+        "homeroom_teacher_ids",
+        "homeroom_teacher_ids.employee_id",
+        "homeroom_teacher_ids.homeroom_id",
+        "homeroom_teacher_ids.grade_class_id",
+        "homeroom_teacher_ids.academic_term_id",
+    )
+    def _compute_homeroom_realization_count(self):
+        """Count the homeroom realization rows that are not a match.
+
+        The rows come from the SQL view that compares the homeroom
+        teacher plan with the school homerooms, so the count is read
+        from the view and is not stored. A planning that is not saved
+        yet matches no row.
+        """
+        Realization = self.env["manpower_planning_homeroom_realization"]
+        for record in self:
+            result = Realization.search_count(
+                record._get_homeroom_realization_criteria()
+            )
+            record.homeroom_realization_count = result
+
+    def _get_homeroom_realization_criteria(self):
+        """Return the domain of the homeroom rows that are not a match.
+
+        :return: domain on the homeroom realization view limited to
+            this planning and to the rows whose status is not Match
         """
         self.ensure_one()
         return [

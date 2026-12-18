@@ -50,6 +50,12 @@ class ManpowerPlanningTeacherRealization(models.Model):
             "date_start",
             "date_end",
         ],
+        "manpower_planning_homeroom": [
+            "planning_id",
+            "academic_term_id",
+            "employee_id",
+            "hours",
+        ],
         "manpower_planning_assignment_type": ["default_hours"],
         "school": [
             "teacher_mandatory_weekly_hours",
@@ -267,6 +273,7 @@ class ManpowerPlanningTeacherRealization(models.Model):
             self._get_teaching_plan_query(),
             self._get_teaching_realization_query(),
             self._get_assignment_plan_query(),
+            self._get_homeroom_plan_query(),
             self._get_homeroom_realization_query(),
         ]
 
@@ -362,8 +369,9 @@ class ManpowerPlanningTeacherRealization(models.Model):
         is counted per week. The line goes into every term of the
         academic year of the planning that overlaps its dates; a line
         without dates goes into all the terms. The hours are put in the
-        column of the duty: the homeroom teacher type of the school,
-        picket, extracurricular, coaching, or other.
+        column of the duty: picket, extracurricular, coaching, or
+        other. The homeroom teacher plan is not an assignment line; it
+        has its own source query.
 
         :return: SQL SELECT string following the hook contract
         :rtype: str
@@ -375,29 +383,23 @@ class ManpowerPlanningTeacherRealization(models.Model):
             a.employee_id AS employee_id,
             0::float AS teaching_plan_hours,
             0::float AS teaching_realization_hours,
-            CASE WHEN a.type_id = s.manpower_homeroom_type_id
-                THEN COALESCE(a.final_hours, 0)::float ELSE 0::float
-            END AS homeroom_plan_hours,
+            0::float AS homeroom_plan_hours,
             0::float AS homeroom_realization_hours,
             CASE WHEN a.category = 'picket'
-                AND a.type_id IS DISTINCT FROM s.manpower_homeroom_type_id
                 THEN COALESCE(a.final_hours, 0)::float ELSE 0::float
             END AS picket_plan_hours,
             0::float AS picket_realization_hours,
             CASE WHEN a.category = 'extracurricular'
-                AND a.type_id IS DISTINCT FROM s.manpower_homeroom_type_id
                 THEN COALESCE(a.final_hours, 0)::float ELSE 0::float
             END AS extracurricular_plan_hours,
             0::float AS extracurricular_realization_hours,
             CASE WHEN a.category IN (
                     'binpres_academic', 'binpres_non_academic'
                 )
-                AND a.type_id IS DISTINCT FROM s.manpower_homeroom_type_id
                 THEN COALESCE(a.final_hours, 0)::float ELSE 0::float
             END AS binpres_plan_hours,
             0::float AS binpres_realization_hours,
-            CASE WHEN a.type_id IS DISTINCT FROM s.manpower_homeroom_type_id
-                AND a.category NOT IN (
+            CASE WHEN a.category NOT IN (
                     'picket', 'extracurricular',
                     'binpres_academic', 'binpres_non_academic'
                 )
@@ -405,7 +407,6 @@ class ManpowerPlanningTeacherRealization(models.Model):
             END AS other_plan_hours
         FROM manpower_planning_assignment a
         JOIN manpower_planning ap ON ap.id = a.planning_id
-        LEFT JOIN school s ON s.id = ap.school_id
         JOIN school_academic_term term
             ON term.year_id = ap.academic_year_id
             AND (a.date_start IS NULL OR term.date_end IS NULL
@@ -414,6 +415,37 @@ class ManpowerPlanningTeacherRealization(models.Model):
                 OR a.date_end >= term.date_start)
         WHERE a.employee_id IS NOT NULL
             AND a.hour_basis = 'week'
+        """
+
+    @api.model
+    def _get_homeroom_plan_query(self):
+        """Return the source query of the planned homeroom hours.
+
+        Every homeroom teacher line of the planning that has an
+        employee puts its hours in the term of the line. The recap is
+        per term, so the hours are not divided.
+
+        :return: SQL SELECT string following the hook contract
+        :rtype: str
+        """
+        return """
+        SELECT
+            ph.planning_id AS planning_id,
+            ph.academic_term_id AS academic_term_id,
+            ph.employee_id AS employee_id,
+            0::float AS teaching_plan_hours,
+            0::float AS teaching_realization_hours,
+            COALESCE(ph.hours, 0)::float AS homeroom_plan_hours,
+            0::float AS homeroom_realization_hours,
+            0::float AS picket_plan_hours,
+            0::float AS picket_realization_hours,
+            0::float AS extracurricular_plan_hours,
+            0::float AS extracurricular_realization_hours,
+            0::float AS binpres_plan_hours,
+            0::float AS binpres_realization_hours,
+            0::float AS other_plan_hours
+        FROM manpower_planning_homeroom ph
+        WHERE ph.employee_id IS NOT NULL
         """
 
     @api.model

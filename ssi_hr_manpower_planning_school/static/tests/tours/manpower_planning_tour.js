@@ -859,4 +859,78 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
             ]
         )
     );
+
+    // IK: docs/manpower_planning/29-view-homeroom-realization.md
+    tour.register(
+        "ssi_hr_manpower_planning_school_manpower_planning_view_homeroom_realization",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Human Resource > Manpower Planning >
+            // Manpower Plannings menu.
+            openPlanningList(),
+            [
+                // Flow 2 -- Open the planning, told apart by the unique
+                // department name.
+                {
+                    content: "Open the manpower planning",
+                    trigger: ".o_data_row:contains(Tour MPHR Dept) .o_data_cell:first",
+                    extra_trigger: ".o_list_view",
+                },
+                {
+                    content: "Form is open",
+                    trigger: ".o_form_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 3 -- Read the Homeroom Realization button.
+                {
+                    content: "The Homeroom Realization button is shown",
+                    trigger:
+                        ".oe_button_box .oe_stat_button:contains(Homeroom Realization)",
+                    extra_trigger: ".o_form_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 4 -- Click the Homeroom Realization button.
+                {
+                    content: "Click the Homeroom Realization button",
+                    trigger:
+                        ".oe_button_box .oe_stat_button:contains(Homeroom Realization)",
+                },
+
+                // Flow 5 -- Read the list, filtered on Not Match.
+                {
+                    content: "The Homeroom Realization list is displayed",
+                    trigger:
+                        ".o_control_panel .breadcrumb-item.active:contains(Homeroom Realization)",
+                    extra_trigger: ".o_list_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "The list is filtered on Not Match",
+                    trigger: ".o_searchview .o_facet_values:contains(Not Match)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "The planned class is shown as not applied",
+                    trigger:
+                        ".o_list_view .o_data_row:contains(Tour MPHR Class):contains(Not Applied)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
 });
