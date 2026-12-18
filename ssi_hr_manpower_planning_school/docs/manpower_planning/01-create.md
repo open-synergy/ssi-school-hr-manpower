@@ -51,13 +51,14 @@ as needed:
 - **Teacher**: Select the employee who teaches. Leave empty when the line is vacant.
 - **Co-Teacher**: Select the employee who assists the teacher. It must be a different
   employee than the teacher.
-- **Teaching Assignment Lines**: Shown as tags at the end of the line. Filled when the
-  line is imported from a teaching assignment (see the Import Teaching Lines from
-  Teaching Assignment work instruction); leave it empty for a manual line. A line can
-  also be generated from the curriculum (see the Generate Teaching Lines from Curriculum
-  work instruction). On such a line the **Subject**, **Grade**, **Classes** and **Weekly
-  Hours per Class** are read-only, and so are the **Teacher** and **Co-Teacher** of an
-  imported line; use **Correction Hours** to adjust the figure.
+- **Teaching Assignment Lines**: Shown as tags at the end of the line. Filled with the
+  lines of the teaching assignments generated from the line (see the Generate Teaching
+  Assignment work instruction); leave it empty for a manual line. A line can also be
+  generated from the curriculum (see the Generate Teaching Lines from Curriculum work
+  instruction). On such a line the **Subject**, **Grade**, **Classes** and **Weekly
+  Hours per Class** are read-only, and so are the **Teacher** and **Co-Teacher** of a
+  line with generated teaching assignment lines; use **Correction Hours** to adjust the
+  figure.
 - **Curriculum Line**: Shown at the end of the line. Filled when the line is generated
   from the curriculum. Read-only.
 

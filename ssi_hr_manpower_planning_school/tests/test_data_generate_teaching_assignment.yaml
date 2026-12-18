@@ -1,0 +1,819 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "MPPG Grade Type"
+        code: "EVAL: 'MPPGGT%d' % env['school_grade_type'].search_count([])"
+        sequence: 10
+    - step: "Create the school of the planning"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "MPPG School"
+        code: "EVAL: 'MPPGSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "MPPG Year"
+        code: "EVAL: 'MPPGAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the first term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_1"
+      values:
+        name: "MPPG Term 1"
+        code: "EVAL: 'MPPGTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: year.id"
+    - step: "Create grade X"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_x"
+      values:
+        name: "MPPG Grade X"
+        code: "EVAL: 'MPPGGR%d' % env['school_grade'].search_count([])"
+        sequence: 10
+        type_id: "REC: grade_type.id"
+    - step: "Create class X-1"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_1"
+      values:
+        name: "MPPG X-1"
+        code: "EVAL: 'MPPGCL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-2"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_2"
+      values:
+        name: "MPPG X-2"
+        code: "EVAL: 'MPPGCL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-3, which has no homeroom in the term"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_z"
+      values:
+        name: "MPPG X-3"
+        code: "EVAL: 'MPPGCL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create mathematics taught on grade X"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_math"
+      values:
+        name: "MPPG Mathematics"
+        code: "EVAL: 'MPPGSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
+    - step: "Create physics taught on grade X"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_physics"
+      values:
+        name: "MPPG Physics"
+        code: "EVAL: 'MPPGSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
+    - step: "Create the homeroom of class X-1 in term 1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "hr_1"
+      values:
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_1.id"
+    - step: "Create the homeroom of class X-2 in term 1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "hr_2"
+      values:
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_2.id"
+    - step: "Create the home address of employee 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_1"
+      values:
+        name: "MPPG Teacher Home 1"
+    - step: "Create employee 1"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "MPPG Teacher Employee 1"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_1.id"
+    - step: "Create teacher 1, the only employee that already has a teacher record"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "MPPG Teacher 1"
+        code: "EVAL: 'MPPGTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+    - step: "Create the home address of employee 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_2"
+      values:
+        name: "MPPG Teacher Home 2"
+    - step: "Create employee 2"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "MPPG Teacher Employee 2"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_2.id"
+    - step: "Create the home address of employee 3"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_3"
+      values:
+        name: "MPPG Teacher Home 3"
+    - step: "Create employee 3"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_3"
+      values:
+        name: "MPPG Teacher Employee 3"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_3.id"
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "MPPG Department"
+    - step: "Create job"
+      action: "create"
+      model: "hr.job"
+      save_as: "job"
+      values:
+        name: "MPPG Job"
+    - step: "Create the done planning of the school and the year"
+      action: "create"
+      model: "manpower_planning"
+      save_as: "planning"
+      values:
+        department_id: "REC: department.id"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+        formation_ids:
+          - - 0
+            - 0
+            - job_id: "REC: job.id"
+              quantity: 1
+    - step: "Plan line 1, mathematics in X-1 and X-2 with a teacher and a co-teacher"
+      action: "create"
+      model: "manpower_planning_teaching"
+      save_as: "plan_math"
+      values:
+        planning_id: "REC: planning.id"
+        subject_id: "REC: subject_math.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_ids:
+          - - 6
+            - 0
+            - - "REC: class_1.id"
+              - "REC: class_2.id"
+        weekly_hours: 4
+        employee_id: "REC: employee_1.id"
+        co_employee_id: "REC: employee_2.id"
+    - step: "Plan line 2, a vacant physics line in X-1"
+      action: "create"
+      model: "manpower_planning_teaching"
+      save_as: "plan_vacant"
+      values:
+        planning_id: "REC: planning.id"
+        subject_id: "REC: subject_physics.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_ids:
+          - - 6
+            - 0
+            - - "REC: class_1.id"
+        weekly_hours: 3
+    - step: "Plan line 3, physics in X-3 which has no homeroom"
+      action: "create"
+      model: "manpower_planning_teaching"
+      save_as: "plan_no_homeroom"
+      values:
+        planning_id: "REC: planning.id"
+        subject_id: "REC: subject_physics.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_ids:
+          - - 6
+            - 0
+            - - "REC: class_z.id"
+        weekly_hours: 2
+        employee_id: "REC: employee_3.id"
+    - step: "Confirm the planning"
+      action: "call"
+      target: "planning"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the planning"
+      action: "call"
+      target: "planning"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Mark the planning as done"
+      action: "call"
+      target: "planning"
+      method: "action_done"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "done"
+
+scenarios:
+  - name: "Generate Teaching - Teacher and co-teacher get draft assignments"
+    steps:
+      - step: "Open the generate wizard and select the term"
+        action: "form"
+        model: "generate_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the generation"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "The teacher has one draft assignment in the term"
+        action: "search"
+        model: "school_teaching_assignment"
+        domain:
+          - ["teacher_id.employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["state", "=", "draft"]
+        save_as: "assignment_1"
+        expect_count: 1
+      - step: "The teacher has two main lines of 4 hours, one per class"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        domain:
+          - ["assignment_id", "=", "REC: assignment_1.id"]
+          - ["role", "=", "main"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+          - ["weekly_hours", "=", 4]
+        save_as: "found_1"
+        expect_count: 2
+      - step: "The employee without a teacher record now has one"
+        action: "search"
+        model: "school_teacher"
+        domain:
+          - ["employee_id", "=", "REC: employee_2.id"]
+        save_as: "teacher_2"
+        expect_count: 1
+      - step: "The co-teacher has one draft assignment in the term"
+        action: "search"
+        model: "school_teaching_assignment"
+        domain:
+          - ["teacher_id", "=", "REC: teacher_2.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["state", "=", "draft"]
+        save_as: "assignment_2"
+        expect_count: 1
+      - step: "The co-teacher has two assistant lines of 4 hours"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        domain:
+          - ["assignment_id", "=", "REC: assignment_2.id"]
+          - ["role", "=", "assistant"]
+          - ["weekly_hours", "=", 4]
+        save_as: "found_2"
+        expect_count: 2
+      - step: "All four lines are linked to the plan line"
+        action: "assert"
+        target: "plan_math"
+        asserts:
+          teaching_assignment_line_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 4
+      - step: "The vacant plan line is not linked to anything"
+        action: "assert"
+        target: "plan_vacant"
+        asserts:
+          teaching_assignment_line_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 0
+      - step: "The result names the new teacher and the vacant line"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "MPPG Teacher Employee 2"
+      - step: "The vacant line is reported"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "MPPG Physics / MPPG Grade X"
+      - step: "The result is posted on the planning"
+        action: "search"
+        model: "mail.message"
+        domain:
+          - ["model", "=", "manpower_planning"]
+          - ["res_id", "=", "REC: planning.id"]
+          - ["body", "like", "MPPG Teacher Employee 2"]
+        save_as: "found_3"
+        expect_count: 1
+
+  - name: "Generate Teaching - Running again adds nothing"
+    steps:
+      - step: "Open the generate wizard and select the term"
+        action: "form"
+        model: "generate_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard_first"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the generation"
+        action: "call"
+        target: "wizard_first"
+        method: "action_confirm"
+      - step: "Four lines exist after the first run"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        domain:
+          - ["assignment_id.academic_term_id", "=", "REC: term_1.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+        save_as: "found_4"
+        expect_count: 4
+      - step: "Open the generate wizard again"
+        action: "form"
+        model: "generate_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard_second"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the generation again"
+        action: "call"
+        target: "wizard_second"
+        method: "action_confirm"
+      - step: "Still four lines after the second run"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        domain:
+          - ["assignment_id.academic_term_id", "=", "REC: term_1.id"]
+          - ["subject_id", "=", "REC: subject_math.id"]
+        save_as: "found_5"
+        expect_count: 4
+      - step: "The plan line still links four lines"
+        action: "assert"
+        target: "plan_math"
+        asserts:
+          teaching_assignment_line_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 4
+
+  - name: "Generate Teaching - Teachers with an assignment in the term"
+    steps:
+      - step: "Create the open assignment of the teacher"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "header_1"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "Create its line, a subject the plan does not give to X-1"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_physics"
+        values:
+          assignment_id: "REC: header_1.id"
+          homeroom_id: "REC: hr_1.id"
+          subject_id: "REC: subject_physics.id"
+          role: "main"
+          weekly_hours: 3
+      - step: "Confirm the teaching assignment header_1"
+        action: "call"
+        target: "header_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the teaching assignment header_1, which opens it"
+        action: "call"
+        target: "header_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the teacher record of the co-teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher_2"
+        values:
+          name: "MPPG Teacher 2"
+          code: "EVAL: 'MPPGTC%d' % env['school_teacher'].search_count([])"
+          employee_id: "REC: employee_2.id"
+      - step: "Create the draft assignment of the co-teacher"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "header_2"
+        values:
+          teacher_id: "REC: teacher_2.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "Open the generate wizard and select the term"
+        action: "form"
+        model: "generate_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the generation"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "The teacher whose assignment is open gets no new line"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        domain:
+          - ["assignment_id", "=", "REC: header_1.id"]
+        save_as: "found_6"
+        expect_count: 1
+      - step: "The skipped teacher is reported with the status"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "MPPG Teacher 1"
+      - step: "The co-teacher keeps one assignment in the term"
+        action: "search"
+        model: "school_teaching_assignment"
+        domain:
+          - ["teacher_id", "=", "REC: teacher_2.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+        save_as: "found_7"
+        expect_count: 1
+      - step: "The assistant lines went into that draft assignment"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        domain:
+          - ["assignment_id", "=", "REC: header_2.id"]
+          - ["role", "=", "assistant"]
+        save_as: "found_8"
+        expect_count: 2
+      - step: "The added lines are reported"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "Lines added to a draft teaching assignment of"
+
+  - name: "Generate Teaching - A class without a homeroom is skipped"
+    steps:
+      - step: "Open the generate wizard and select the term"
+        action: "form"
+        model: "generate_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the generation"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "No line is made for the class without a homeroom"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        domain:
+          - ["grade_class_id", "=", "REC: class_z.id"]
+        save_as: "found_9"
+        expect_count: 0
+      - step: "The class is reported"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "MPPG X-3"
+      - step: "The teacher of that line gets no teacher record"
+        action: "search"
+        model: "school_teacher"
+        domain:
+          - ["employee_id", "=", "REC: employee_3.id"]
+        save_as: "found_10"
+        expect_count: 0
+
+  - name: "Generate Teaching - A homeroom and subject with a main teacher is skipped"
+    steps:
+      - step: "Create the home address of another teacher"
+        action: "create"
+        model: "res.partner"
+        save_as: "partner_4"
+        values:
+          name: "MPPG Teacher Home 4"
+      - step: "Create the employee of another teacher"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_4"
+        values:
+          name: "MPPG Teacher Employee 4"
+          company_id: "base.main_company"
+          address_home_id: "REC: partner_4.id"
+      - step: "Create another teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher_4"
+        values:
+          name: "MPPG Teacher 4"
+          code: "EVAL: 'MPPGTC%d' % env['school_teacher'].search_count([])"
+          employee_id: "REC: employee_4.id"
+      - step: "Create the draft assignment of the other teacher"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "header_4"
+        values:
+          teacher_id: "REC: teacher_4.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "The other teacher is the main teacher of mathematics in X-1"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_taken"
+        values:
+          assignment_id: "REC: header_4.id"
+          homeroom_id: "REC: hr_1.id"
+          subject_id: "REC: subject_math.id"
+          role: "main"
+          weekly_hours: 4
+      - step: "Open the generate wizard and select the term"
+        action: "form"
+        model: "generate_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the generation"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "The teacher gets no main line in X-1"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        domain:
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+          - ["homeroom_id", "=", "REC: hr_1.id"]
+        save_as: "found_11"
+        expect_count: 0
+      - step: "The teacher still gets the main line in X-2"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        domain:
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+          - ["homeroom_id", "=", "REC: hr_2.id"]
+          - ["role", "=", "main"]
+        save_as: "found_12"
+        expect_count: 1
+      - step: "The skipped homeroom and subject is reported"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "Homerooms and subjects skipped, already taken"
+
+  - name: "Generate Teaching - A planning that is not done is rejected"
+    steps:
+      - step: "Create a draft planning of the school and the year"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_draft"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create the wizard of that planning"
+        action: "create"
+        model: "generate_teaching_assignment"
+        save_as: "wizard"
+        values:
+          planning_id: "REC: planning_draft.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "The generation is rejected"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+        expect_error:
+          type: "UserError"
+          message_contains: "not done"
+
+  - name: "Generate Teaching - A term of another year is rejected"
+    steps:
+      - step: "Create another academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "year_other"
+        values:
+          name: "MPPG Other Year"
+          code: "EVAL: 'MPPGAY%d' % env['school_academic_year'].search_count([])"
+          date_start: 2027-07-01
+          date_end: 2028-06-30
+      - step: "Create a term of that year"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "term_other"
+        values:
+          name: "MPPG Other Term"
+          code: "EVAL: 'MPPGTM%d' % env['school_academic_term'].search_count([])"
+          date_start: 2027-07-01
+          date_end: 2027-12-31
+          year_id: "REC: year_other.id"
+      - step: "Create the wizard with that term"
+        action: "create"
+        model: "generate_teaching_assignment"
+        save_as: "wizard"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_other.id"
+      - step: "The generation is rejected"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+        expect_error:
+          type: "UserError"
+          message_contains: "the academic term is not a term of its academic year"
+      - step: "The wizard offers only the terms of the planning year"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          allowed_academic_term_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: term_1"
+
+  - name: "Generate Teaching - A term is required"
+    steps:
+      - step: "The wizard cannot be saved without an academic term"
+        action: "form"
+        model: "generate_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        expect_error:
+          type: "AssertionError"
+          message_contains: "required field"
+        ops:
+          - assert:
+              planning_id:
+                type: "m2o"
+                expected: "REC: planning"
+
+  - name: "Generate Teaching - A teacher without teacher record takes the employee name"
+    steps:
+      - step: "Run the generation"
+        action: "create"
+        model: "generate_teaching_assignment"
+        save_as: "wizard"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "Run it"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "The new teacher record carries the employee name and the free code"
+        action: "search"
+        model: "school_teacher"
+        domain:
+          - ["employee_id", "=", "REC: employee_2.id"]
+          - ["name", "=", "MPPG Teacher Employee 2"]
+          - ["code", "=", "/"]
+        save_as: "found_13"
+        expect_count: 1
+
+  - name: "Generate Teaching - A done planning without teaching lines makes nothing"
+    steps:
+      - step: "Create a planning with a formation line only"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_empty"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          formation_ids:
+            - - 0
+              - 0
+              - job_id: "REC: job.id"
+                quantity: 1
+      - step: "Confirm the planning"
+        action: "call"
+        target: "planning_empty"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the planning"
+        action: "call"
+        target: "planning_empty"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Mark the planning as done"
+        action: "call"
+        target: "planning_empty"
+        method: "action_done"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Create the wizard of that planning"
+        action: "create"
+        model: "generate_teaching_assignment"
+        save_as: "wizard"
+        values:
+          planning_id: "REC: planning_empty.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "Run the generation"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "The result says nothing was generated"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "Nothing was generated."

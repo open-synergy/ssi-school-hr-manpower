@@ -174,17 +174,20 @@ class ManpowerPlanning(models.Model):
             ("state", "=", "open"),
         ]
 
-    def action_import_teaching_assignment(self):
-        """Open the wizard that imports teaching lines from assignments.
+    def action_generate_teaching_assignment(self):
+        """Open the wizard that generates teaching assignments.
+
+        Triggered by the **Generate Teaching Assignment** button of a
+        done planning that has a school and an academic year.
 
         :return: an ``ir.actions.act_window`` dict opening the wizard
         """
         for record in self.sudo():
-            result = record._import_teaching_assignment()
+            result = record._generate_teaching_assignment()
         return result
 
-    def _import_teaching_assignment(self):
-        """Build the action that opens the import wizard.
+    def _generate_teaching_assignment(self):
+        """Build the action that opens the generate wizard.
 
         The wizard creates nothing until it is confirmed, so this method
         writes nothing itself.
@@ -194,11 +197,45 @@ class ManpowerPlanning(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": "Import from Teaching Assignment",
-            "res_model": "import_teaching_assignment",
+            "name": _("Generate Teaching Assignment"),
+            "res_model": "generate_teaching_assignment",
             "view_mode": "form",
             "target": "new",
             "context": {"default_planning_id": self.id},
+        }
+
+    def _get_teacher(self, employee):
+        """Find the school teacher of an employee.
+
+        Extension point: override to change how the teacher is found.
+
+        :param employee: an ``hr.employee`` record
+        :return: the ``school_teacher`` record of the employee, empty
+            when the employee has no teacher record
+        """
+        self.ensure_one()
+        return (
+            self.env["school_teacher"]
+            .sudo()
+            .search([("employee_id", "=", employee.id)], limit=1)
+        )
+
+    def _prepare_teacher_data(self, employee):
+        """Build the values of a school teacher made from an employee.
+
+        The code is ``/``, which the duplicate check of the master data
+        lets through; the administrator fills it in later.
+
+        Extension point: override to carry extra fields.
+
+        :param employee: an ``hr.employee`` record
+        :return: dict of ``school_teacher`` values
+        """
+        self.ensure_one()
+        return {
+            "name": employee.name,
+            "code": "/",
+            "employee_id": employee.id,
         }
 
     def action_generate_teaching_from_curriculum(self):

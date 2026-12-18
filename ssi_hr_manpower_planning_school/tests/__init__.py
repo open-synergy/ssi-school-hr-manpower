@@ -7,7 +7,8 @@ from . import test_manpower_planning_generate_curriculum  # noqa: F401
 from . import test_manpower_planning_school  # noqa: F401
 from . import test_manpower_planning_school_setting  # noqa: F401
 from . import test_manpower_planning_teaching  # noqa: F401
-from . import test_import_teaching_assignment  # noqa: F401
+from . import test_generate_teaching_assignment  # noqa: F401
+from . import test_generate_teaching_assignment_action  # noqa: F401
 from . import test_import_homeroom  # noqa: F401
 from . import test_manpower_planning_assignment  # noqa: F401
 from . import test_manpower_planning_workload  # noqa: F401
