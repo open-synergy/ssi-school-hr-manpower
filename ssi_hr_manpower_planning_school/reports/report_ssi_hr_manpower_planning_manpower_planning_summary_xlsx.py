@@ -211,7 +211,7 @@ class ReportSsiHrManpowerPlanningManpowerPlanningSummaryXlsx(models.AbstractMode
             sheet.write_number(row, 1, line["teaching_hours"], formats["number"])
             sheet.write_number(row, 2, line["co_teaching_hours"], formats["percent"])
             sheet.write_number(
-                row, 3, line["assignment_weekly_hours"], formats["number"]
+                row, 3, line["assignment_weekly_hours"], formats["percent"]
             )
             sheet.write_number(row, 4, line["picket_weekly_hours"], formats["number"])
             sheet.write_number(row, 5, line["total_weekly_hours"], formats["percent"])

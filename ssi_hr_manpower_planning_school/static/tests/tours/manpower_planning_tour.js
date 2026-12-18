@@ -458,9 +458,9 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
             ]
         )
     );
-    // IK: docs/manpower_planning/19-import-homeroom.md
+    // IK: docs/manpower_planning/27-generate-homeroom-rows.md
     tour.register(
-        "ssi_hr_manpower_planning_school_manpower_planning_import_homeroom",
+        "ssi_hr_manpower_planning_school_manpower_planning_generate_homeroom_rows",
         {
             test: true,
             url: "/web",
@@ -485,33 +485,48 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
                     },
                 },
 
-                // Flow 3 -- Click the Import Homeroom Teachers button.
+                // Flow 3 -- Click the Homeroom Teachers tab.
                 {
-                    content: "Click the Import Homeroom Teachers button",
-                    trigger:
-                        ".o_statusbar_buttons button[name='action_import_homeroom']",
-                    extra_trigger: ".o_form_view",
-                },
-
-                // Post-Condition -- the Additional Assignments tab lists the
-                // imported line with the type and the employee.
-                {
-                    content: "Open the Additional Assignments tab",
-                    trigger: ".o_notebook .nav-link:contains(Additional Assignments)",
+                    content: "Open the Homeroom Teachers tab",
+                    trigger: ".o_notebook .nav-link:contains(Homeroom Teachers)",
                     extra_trigger: "body:not(:has(.modal)) .o_form_view",
                 },
                 {
-                    content: "The imported homeroom line is listed",
+                    content: "The table has no row before the generation",
                     trigger:
-                        ".o_field_x2many[name='assignment_ids'] .o_data_row:contains(Tour MPPH Type)",
+                        ".o_field_x2many[name='homeroom_teacher_ids']:not(:has(.o_data_row))",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 4 -- Click the Generate Rows button above the table.
+                {
+                    content: "Click the Generate Rows button",
+                    trigger:
+                        ".o_form_view button[name='action_generate_homeroom_rows']",
+                    extra_trigger: ".o_form_view",
+                },
+
+                // Post-Condition -- the Homeroom Teachers tab lists the
+                // generated row, vacant, with the term and the class.
+                {
+                    content: "Open the Homeroom Teachers tab again",
+                    trigger: ".o_notebook .nav-link:contains(Homeroom Teachers)",
+                    extra_trigger: "body:not(:has(.modal)) .o_form_view",
+                },
+                {
+                    content: "The generated row is listed with the class",
+                    trigger:
+                        ".o_field_x2many[name='homeroom_teacher_ids'] .o_data_row:contains(Tour MPPH Class)",
                     run: function () {
                         // Assertion only.
                     },
                 },
                 {
-                    content: "The line has the homeroom teacher as employee",
+                    content: "The generated row is a vacant plan",
                     trigger:
-                        ".o_field_x2many[name='assignment_ids'] .o_data_row:contains(Tour MPPH Type):contains(Tour MPPH Teacher)",
+                        ".o_field_x2many[name='homeroom_teacher_ids'] .o_data_row:contains(Tour MPPH Class):contains(Vacant Plan)",
                     run: function () {
                         // Assertion only.
                     },

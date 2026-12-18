@@ -45,6 +45,12 @@ class ManpowerPlanningWorkload(models.Model):
             "hour_basis",
             "final_hours",
         ],
+        "manpower_planning_homeroom": [
+            "planning_id",
+            "employee_id",
+            "hours",
+        ],
+        "school_academic_term": ["year_id"],
         "school": [
             "teacher_mandatory_weekly_hours",
             "co_teaching_hour_factor",
@@ -111,11 +117,12 @@ class ManpowerPlanningWorkload(models.Model):
         readonly=True,
         help="Number of teaching lines the employee assists as co-teacher.",
     )
-    assignment_weekly_hours = fields.Integer(
+    assignment_weekly_hours = fields.Float(
         string="Assignment Hours per Week",
         readonly=True,
         help="Final hours of the assignment lines other than picket "
-        "counted per week.",
+        "counted per week, plus the hours of the homeroom teacher "
+        "lines averaged over the terms of the academic year.",
     )
     assignment_daily_hours = fields.Integer(
         string="Assignment Hours per Day",
@@ -266,8 +273,12 @@ class ManpowerPlanningWorkload(models.Model):
         """Return the FROM clause of the workload view.
 
         The inner query unions the teaching lines (as teacher and as
-        co-teacher) and the assignment lines, one row per line and
-        employee, so the outer query only has to sum them. A teaching
+        co-teacher), the assignment lines and the homeroom teacher lines,
+        one row per line and employee, so the outer query only has to
+        sum them. A homeroom line counts its hours divided by the number
+        of terms of the academic year of the planning, so a teacher who
+        leads a class in every term gets the hours once, not once per
+        term. A teaching
         or assignment line without an employee is kept with an empty
         employee; a teaching line without a teacher does not make an
         employee a teacher. A line without a co-teacher adds no row.
@@ -320,6 +331,26 @@ class ManpowerPlanningWorkload(models.Model):
                     THEN COALESCE(a.final_hours, 0) ELSE 0
                 END AS picket_weekly_hours
             FROM manpower_planning_assignment a
+            UNION ALL
+            SELECT
+                h.planning_id AS planning_id,
+                h.employee_id AS employee_id,
+                0 AS teaching_hours,
+                0 AS co_teaching_count,
+                0 AS co_teaching_base_hours,
+                0 AS teaching_line_count,
+                COALESCE(h.hours, 0)::float / GREATEST(
+                    COALESCE(n.term_count, 0), 1
+                ) AS assignment_weekly_hours,
+                0 AS assignment_daily_hours,
+                0 AS picket_weekly_hours
+            FROM manpower_planning_homeroom h
+            JOIN manpower_planning hp ON hp.id = h.planning_id
+            LEFT JOIN (
+                SELECT t.year_id AS year_id, COUNT(*) AS term_count
+                FROM school_academic_term t
+                GROUP BY t.year_id
+            ) n ON n.year_id = hp.academic_year_id
         ) w
         JOIN manpower_planning p ON p.id = w.planning_id
         LEFT JOIN school s ON s.id = p.school_id

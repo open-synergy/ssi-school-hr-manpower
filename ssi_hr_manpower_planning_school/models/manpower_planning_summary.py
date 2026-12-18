@@ -24,7 +24,13 @@ class ManpowerPlanningSummary(models.Model):
             "employee_id",
             "category",
         ],
-        "manpower_planning_assignment_type": ["job_id"],
+        "manpower_planning_assignment_type": ["job_id", "category"],
+        "manpower_planning_homeroom": [
+            "planning_id",
+            "grade_class_id",
+            "employee_id",
+        ],
+        "school": ["manpower_homeroom_type_id"],
     }
 
     category = fields.Selection(
@@ -57,9 +63,11 @@ class ManpowerPlanningSummary(models.Model):
         """Return the SELECT queries the summary rows are built from.
 
         It adds the teaching lines and the additional assignment lines
-        to the sources of the base. Each line is one needed position;
-        it is filled when it has an employee and vacant otherwise. The
-        co-teacher is not a position, so it is not counted.
+        and the homeroom teacher lines to the sources of the base. Each
+        line is one needed position; it is filled when it has an employee
+        and vacant otherwise. A homeroom position is one class and one
+        employee, whatever the number of terms. The co-teacher is not a
+        position, so it is not counted.
 
         :return: list of SQL SELECT strings, one per source
         :rtype: list
@@ -90,7 +98,29 @@ class ManpowerPlanningSummary(models.Model):
         FROM manpower_planning_assignment a
         JOIN manpower_planning_assignment_type ty ON ty.id = a.type_id
         """
-        result = result + [teaching_query, assignment_query]
+        homeroom_query = """
+        SELECT
+            d.planning_id AS planning_id,
+            hty.job_id AS job_id,
+            COALESCE(hty.category, 'additional')::varchar AS category,
+            1 AS quantity_needed,
+            CASE WHEN d.employee_id IS NULL THEN 0 ELSE 1 END
+                AS quantity_filled,
+            CASE WHEN d.employee_id IS NULL THEN 1 ELSE 0 END
+                AS quantity_vacant
+        FROM (
+            SELECT DISTINCT
+                h.planning_id AS planning_id,
+                h.grade_class_id AS grade_class_id,
+                h.employee_id AS employee_id
+            FROM manpower_planning_homeroom h
+        ) d
+        JOIN manpower_planning hp ON hp.id = d.planning_id
+        LEFT JOIN school hs ON hs.id = hp.school_id
+        LEFT JOIN manpower_planning_assignment_type hty
+            ON hty.id = hs.manpower_homeroom_type_id
+        """
+        result = result + [teaching_query, assignment_query, homeroom_query]
         return result
 
     @api.model

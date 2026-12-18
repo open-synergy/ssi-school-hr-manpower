@@ -191,7 +191,7 @@
                                 <t t-esc="'%.2f' % line['co_teaching_hours']" />
                             </td>
                             <td class="text-right">
-                                <t t-esc="line['assignment_weekly_hours']" />
+                                <t t-esc="'%.2f' % line['assignment_weekly_hours']" />
                             </td>
                             <td class="text-right">
                                 <t t-esc="line['picket_weekly_hours']" />

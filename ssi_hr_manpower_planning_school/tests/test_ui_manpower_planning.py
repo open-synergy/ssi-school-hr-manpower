@@ -372,19 +372,19 @@ class TestUiManpowerPlanningGenerate(HttpSavepointCase):
 
 
 @tagged("post_install", "-at_install")
-class TestUiManpowerPlanningImportHomeroom(HttpSavepointCase):
-    """Tour test of the import of homeroom teachers into a planning."""
+class TestUiManpowerPlanningGenerateHomeroomRows(HttpSavepointCase):
+    """Tour test of the generation of the homeroom teacher rows."""
 
     @classmethod
     def setUpClass(cls):
-        """Create a draft school planning and one open homeroom.
+        """Create a draft school planning with a class and a term.
 
-        The Pre-Condition of the import work instruction asks for a
+        The Pre-Condition of the generate work instruction asks for a
         draft planning with a school and an academic year, a school with
-        a homeroom teacher assignment type, and an open homeroom of that
-        school and year. The homeroom is taken through its approval, as
-        a user does. The planning gets an explicit ``user_id`` so the
-        internal user record rule cannot hide it from the tour session.
+        a homeroom teacher assignment type, and an active class of the
+        school and a term of the year. The planning gets an explicit
+        ``user_id`` so the internal user record rule cannot hide it from
+        the tour session.
         """
         super().setUpClass()
         env = cls.env
@@ -407,7 +407,7 @@ class TestUiManpowerPlanningImportHomeroom(HttpSavepointCase):
                 "type_id": grade_type.id,
             }
         )
-        grade_class = env["school_grade_class"].create(
+        env["school_grade_class"].create(
             {
                 "name": "Tour MPPH Class",
                 "code": "/",
@@ -423,7 +423,7 @@ class TestUiManpowerPlanningImportHomeroom(HttpSavepointCase):
                 "date_end": "2027-06-30",
             }
         )
-        term = env["school_academic_term"].create(
+        env["school_academic_term"].create(
             {
                 "name": "Tour MPPH Term",
                 "code": "/",
@@ -431,17 +431,6 @@ class TestUiManpowerPlanningImportHomeroom(HttpSavepointCase):
                 "date_end": "2026-12-31",
                 "year_id": year.id,
             }
-        )
-        partner = env["res.partner"].create({"name": "Tour MPPH Teacher Home"})
-        employee = env["hr.employee"].create(
-            {
-                "name": "Tour MPPH Teacher",
-                "company_id": env.ref("base.main_company").id,
-                "address_home_id": partner.id,
-            }
-        )
-        teacher = env["school_teacher"].create(
-            {"name": "Tour MPPH Teacher", "code": "/", "employee_id": employee.id}
         )
         school.manpower_homeroom_type_id = env[
             "manpower_planning_assignment_type"
@@ -453,26 +442,6 @@ class TestUiManpowerPlanningImportHomeroom(HttpSavepointCase):
                 "hour_basis": "week",
                 "default_hours": 2,
             }
-        )
-        homeroom = env["school_homeroom"].create(
-            {
-                "date": "2026-07-01",
-                "academic_year_id": year.id,
-                "academic_term_id": term.id,
-                "school_id": school.id,
-                "grade_id": grade.id,
-                "grade_class_id": grade_class.id,
-                "teacher_id": teacher.id,
-                "capacity": 30,
-            }
-        )
-        for method in ("action_confirm", "action_approve_approval"):
-            homeroom.invalidate_cache()
-            getattr(homeroom.with_user(admin), method)()
-            homeroom.invalidate_cache()
-        assert homeroom.state == "open", (
-            "Tour Pre-Condition not met: homeroom state is %s, not open"
-            % homeroom.state
         )
         department = env["hr.department"].create({"name": "Tour MPPH Dept"})
         cls.planning = (
@@ -490,14 +459,14 @@ class TestUiManpowerPlanningImportHomeroom(HttpSavepointCase):
             )
         )
 
-    def test_import_homeroom(self):
-        """Run the import tour of the homeroom teachers of the planning.
+    def test_generate_homeroom_rows(self):
+        """Run the generate tour of the homeroom teacher rows.
 
-        IK: docs/manpower_planning/19-import-homeroom.md
+        IK: docs/manpower_planning/27-generate-homeroom-rows.md
         """
         self.start_tour(
             "/web",
-            "ssi_hr_manpower_planning_school_manpower_planning_import_homeroom",
+            "ssi_hr_manpower_planning_school_manpower_planning_generate_homeroom_rows",
             login="admin",
         )
 
