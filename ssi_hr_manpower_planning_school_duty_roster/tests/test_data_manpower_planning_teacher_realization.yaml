@@ -99,7 +99,7 @@ setup:
         date_end: 2027-06-30
 
 scenarios:
-  - name: "Teacher Realization - A line without dates counts in every term"
+  - name: "Teacher Realization - A line spanning both terms counts in every term"
     steps:
       - step: "Create the line of employee 1, three days of two hours"
         action: "create"
@@ -111,6 +111,8 @@ scenarios:
           employee_id: "REC: employee_1.id"
           weekly_duty_days: 3
           daily_hours: 2
+          date_start: 2026-07-01
+          date_end: 2027-06-30
       - step: "Find the row of employee 1 in term 1"
         action: "search"
         model: "manpower_planning_teacher_realization"
@@ -179,6 +181,8 @@ scenarios:
           is_vacant: true
           weekly_duty_days: 2
           daily_hours: 1
+          date_start: 2026-07-01
+          date_end: 2027-06-30
       - step: "Only the row of employee 1 in term 2 exists for the planning"
         action: "search"
         model: "manpower_planning_teacher_realization"
@@ -224,6 +228,8 @@ scenarios:
           employee_id: "REC: employee_2.id"
           weekly_duty_days: 5
           daily_hours: 5
+          date_start: 2026-07-01
+          date_end: 2027-06-30
       - step: "Create a cancel reason"
         action: "create"
         model: "base.cancel_reason"
