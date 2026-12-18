@@ -144,36 +144,37 @@ class TestUiManpowerPlanning(HttpSavepointCase):
 
 
 @tagged("post_install", "-at_install")
-class TestUiManpowerPlanningImport(HttpSavepointCase):
-    """Tour test of the import of teaching lines from teaching assignments."""
+class TestUiManpowerPlanningGenerateTeachingAssignment(HttpSavepointCase):
+    """Tour test of the generation of teaching assignments."""
 
     @classmethod
     def setUpClass(cls):
-        """Create a draft school planning and one teaching assignment line.
+        """Create a done school planning with one teaching line.
 
-        The Pre-Condition of the import work instruction asks for a draft
-        planning with a school, and for a main teaching assignment line of
-        the selected term in a homeroom of that school, whose assignment
-        is in progress. The planning gets
-        the academic year of the term and an explicit ``user_id`` so the
-        internal user record rule cannot hide it from the tour session.
+        The Pre-Condition of the generate work instruction asks for a done
+        planning with a school and an academic year, a teaching line with
+        a teacher employee and a class, and the homeroom of that class in
+        a term of the year. The planning is taken through its approval as
+        a user does, and gets an explicit ``user_id`` so the internal user
+        record rule cannot hide it from the tour session. The employee has
+        no teacher record, so the generation makes one.
         """
         super().setUpClass()
         env = cls.env
         admin = env.ref("base.user_admin")
         grade_type = env["school_grade_type"].create(
-            {"name": "Tour MPPI Grade Type", "code": "/", "sequence": 10}
+            {"name": "Tour MPPG Grade Type", "code": "/", "sequence": 10}
         )
         school = env["school"].create(
             {
-                "name": "Tour MPPI School",
+                "name": "Tour MPPG School",
                 "code": "/",
                 "grade_type_id": grade_type.id,
             }
         )
         grade = env["school_grade"].create(
             {
-                "name": "Tour MPPI Grade",
+                "name": "Tour MPPG Grade",
                 "code": "/",
                 "sequence": 10,
                 "type_id": grade_type.id,
@@ -181,7 +182,7 @@ class TestUiManpowerPlanningImport(HttpSavepointCase):
         )
         grade_class = env["school_grade_class"].create(
             {
-                "name": "Tour MPPI Class",
+                "name": "Tour MPPG Class",
                 "code": "/",
                 "school_id": school.id,
                 "grade_id": grade.id,
@@ -189,14 +190,14 @@ class TestUiManpowerPlanningImport(HttpSavepointCase):
         )
         subject = env["school_subject"].create(
             {
-                "name": "Tour MPPI Subject",
+                "name": "Tour MPPG Subject",
                 "code": "/",
                 "grade_ids": [(6, 0, [grade.id])],
             }
         )
         year = env["school_academic_year"].create(
             {
-                "name": "Tour MPPI Year",
+                "name": "Tour MPPG Year",
                 "code": "/",
                 "date_start": "2026-07-01",
                 "date_end": "2027-06-30",
@@ -204,14 +205,14 @@ class TestUiManpowerPlanningImport(HttpSavepointCase):
         )
         term = env["school_academic_term"].create(
             {
-                "name": "Tour MPPI Term",
+                "name": "Tour MPPG Term",
                 "code": "/",
                 "date_start": "2026-07-01",
                 "date_end": "2026-12-31",
                 "year_id": year.id,
             }
         )
-        homeroom = env["school_homeroom"].create(
+        env["school_homeroom"].create(
             {
                 "academic_year_id": year.id,
                 "academic_term_id": term.id,
@@ -220,44 +221,17 @@ class TestUiManpowerPlanningImport(HttpSavepointCase):
                 "grade_class_id": grade_class.id,
             }
         )
-        partner = env["res.partner"].create({"name": "Tour MPPI Teacher Home"})
+        partner = env["res.partner"].create({"name": "Tour MPPG Teacher Home"})
         employee = env["hr.employee"].create(
             {
-                "name": "Tour MPPI Teacher",
+                "name": "Tour MPPG Teacher",
                 "company_id": env.ref("base.main_company").id,
                 "address_home_id": partner.id,
             }
         )
-        teacher = env["school_teacher"].create(
-            {"name": "Tour MPPI Teacher", "code": "/", "employee_id": employee.id}
-        )
-        assignment = env["school_teaching_assignment"].create(
-            {
-                "teacher_id": teacher.id,
-                "academic_term_id": term.id,
-            }
-        )
-        env["school_teaching_assignment_line"].create(
-            {
-                "assignment_id": assignment.id,
-                "homeroom_id": homeroom.id,
-                "subject_id": subject.id,
-                "role": "main",
-                "weekly_hours": 3,
-            }
-        )
-        # The import reads only open or done assignments, so the
-        # assignment is taken through its approval, as a user does.
-        assignment.with_user(admin).action_confirm()
-        assignment.invalidate_cache()
-        assignment.with_user(admin).action_approve_approval()
-        assignment.invalidate_cache()
-        assert assignment.state == "open", (
-            "Tour Pre-Condition not met: teaching assignment state is %s, "
-            "not open" % assignment.state
-        )
-        department = env["hr.department"].create({"name": "Tour MPPI Dept"})
-        cls.planning = (
+        department = env["hr.department"].create({"name": "Tour MPPG Dept"})
+        job = env["hr.job"].create({"name": "Tour MPPG Job"})
+        planning = (
             env["manpower_planning"]
             .with_user(admin)
             .create(
@@ -268,18 +242,40 @@ class TestUiManpowerPlanningImport(HttpSavepointCase):
                     "date_start": "2026-07-01",
                     "date_end": "2027-06-30",
                     "user_id": admin.id,
+                    "formation_ids": [(0, 0, {"job_id": job.id, "quantity": 1})],
                 }
             )
         )
+        env["manpower_planning_teaching"].create(
+            {
+                "planning_id": planning.id,
+                "subject_id": subject.id,
+                "grade_id": grade.id,
+                "grade_class_ids": [(6, 0, [grade_class.id])],
+                "weekly_hours": 3,
+                "employee_id": employee.id,
+            }
+        )
+        # The policy fields guarding each button are computed against the
+        # state written by the previous transition, so the cache is
+        # dropped before every call.
+        for method in ("action_confirm", "action_approve_approval", "action_done"):
+            planning.invalidate_cache()
+            getattr(planning.with_user(admin), method)()
+            planning.invalidate_cache()
+        assert planning.state == "done", (
+            "Tour Pre-Condition not met: planning state is %s, not done"
+            % planning.state
+        )
 
-    def test_import_teaching_assignment(self):
-        """Run the import tour of the teaching lines of the planning.
+    def test_generate_teaching_assignment(self):
+        """Run the tour that generates teaching assignments of a planning.
 
-        IK: docs/manpower_planning/17-import-teaching-assignment.md
+        IK: docs/manpower_planning/23-generate-teaching-assignment.md
         """
         self.start_tour(
             "/web",
-            "ssi_hr_manpower_planning_school_manpower_planning_import_teaching_assignment",
+            "ssi_hr_manpower_planning_school_manpower_planning_generate_teaching_assignment",
             login="admin",
         )
 

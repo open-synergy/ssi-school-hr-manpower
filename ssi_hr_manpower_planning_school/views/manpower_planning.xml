@@ -60,11 +60,11 @@
         <data>
             <xpath expr="//header/field[@name='state']" position="before">
                 <button
-                        name="action_import_teaching_assignment"
+                        name="action_generate_teaching_assignment"
                         type="object"
-                        string="Import from Teaching Assignment"
+                        string="Generate Teaching Assignment"
                         class="oe_highlight"
-                        attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('school_id', '=', False)]}"
+                        attrs="{'invisible': ['|', '|', ('state', '!=', 'done'), ('school_id', '=', False), ('academic_year_id', '=', False)]}"
                     />
                 <button
                         name="action_import_homeroom"

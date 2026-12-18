@@ -317,9 +317,9 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
         )
     );
 
-    // IK: docs/manpower_planning/17-import-teaching-assignment.md
+    // IK: docs/manpower_planning/23-generate-teaching-assignment.md
     tour.register(
-        "ssi_hr_manpower_planning_school_manpower_planning_import_teaching_assignment",
+        "ssi_hr_manpower_planning_school_manpower_planning_generate_teaching_assignment",
         {
             test: true,
             url: "/web",
@@ -329,11 +329,11 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
             // Manpower Plannings menu.
             openPlanningList(),
             [
-                // Flow 2 -- Open the draft planning, told apart by the
+                // Flow 2 -- Open the done planning, told apart by the
                 // unique department name.
                 {
                     content: "Open the manpower planning",
-                    trigger: ".o_data_row:contains(Tour MPPI Dept) .o_data_cell:first",
+                    trigger: ".o_data_row:contains(Tour MPPG Dept) .o_data_cell:first",
                     extra_trigger: ".o_list_view",
                 },
                 {
@@ -344,11 +344,11 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
                     },
                 },
 
-                // Flow 3 -- Click the Import from Teaching Assignment button.
+                // Flow 3 -- Click the Generate Teaching Assignment button.
                 {
-                    content: "Click the Import from Teaching Assignment button",
+                    content: "Click the Generate Teaching Assignment button",
                     trigger:
-                        ".o_statusbar_buttons button[name='action_import_teaching_assignment']",
+                        ".o_statusbar_buttons button[name='action_generate_teaching_assignment']",
                     extra_trigger: ".o_form_view",
                 },
 
@@ -358,40 +358,37 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
                 {
                     content: "Fill in the Academic Term",
                     trigger: ".o_field_many2one[name='academic_term_id'] input",
-                    run: "text Tour MPPI Term",
+                    run: "text Tour MPPG Term",
                 },
                 {
                     content: "Pick the Academic Term from the dropdown",
                     trigger:
-                        ".ui-autocomplete:visible .ui-menu-item a:contains(Tour MPPI Term)",
+                        ".ui-autocomplete:visible .ui-menu-item a:contains(Tour MPPG Term)",
                     in_modal: false,
                 },
 
-                // Flow 5 -- Click Import.
+                // Flow 5 -- Click Generate.
                 {
-                    content: "Click Import",
+                    content: "Click Generate",
                     trigger: ".modal-footer button[name='action_confirm']",
                 },
 
-                // Post-Condition -- the wizard closes and the Teaching tab
-                // lists the imported line with its source tags.
+                // Post-Condition -- the wizard stays open and shows the
+                // result report that names the teacher made from the
+                // employee.
                 {
-                    content: "Open the Teaching tab",
-                    trigger: ".o_notebook .nav-link:contains(Teaching)",
-                    extra_trigger: "body:not(:has(.modal)) .o_form_view",
-                },
-                {
-                    content: "The imported teaching line is listed",
+                    content: "The result report names the new teacher",
                     trigger:
-                        ".o_field_x2many[name='teaching_ids'] .o_data_row:contains(Tour MPPI Subject)",
+                        ".o_field_widget[name='result_summary']:contains(Tour MPPG Teacher)",
                     run: function () {
                         // Assertion only.
                     },
                 },
                 {
-                    content: "The line is linked to its teaching assignment line",
-                    trigger:
-                        ".o_field_x2many[name='teaching_ids'] .o_data_row:contains(Tour MPPI Subject) .o_field_many2manytags[name='teaching_assignment_line_ids'] .badge:contains(Tour MPPI Class)",
+                    content: "The Generate button is gone from the wizard",
+                    trigger: ".modal-footer button[special='cancel']",
+                    extra_trigger:
+                        ".modal-footer:not(:has(button[name='action_confirm']:visible))",
                     run: function () {
                         // Assertion only.
                     },

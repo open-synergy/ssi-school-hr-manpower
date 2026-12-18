@@ -3,9 +3,9 @@
      Copyright 2026 PT. Simetri Sinergi Indonesia
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
-<record id="import_teaching_assignment_view_form" model="ir.ui.view">
-    <field name="name">import_teaching_assignment - form</field>
-    <field name="model">import_teaching_assignment</field>
+<record id="generate_teaching_assignment_view_form" model="ir.ui.view">
+    <field name="name">generate_teaching_assignment - form</field>
+    <field name="model">generate_teaching_assignment</field>
     <field name="arch" type="xml">
         <form>
             <group name="group_1" colspan="4" col="2">
@@ -21,16 +21,26 @@
                         name="academic_term_id"
                         options="{'no_create': True}"
                         domain="[('id', 'in', allowed_academic_term_ids)]"
+                        attrs="{'readonly': [('result_summary', '!=', False)]}"
                     />
+            </group>
+            <group
+                    name="group_2"
+                    colspan="4"
+                    col="1"
+                    attrs="{'invisible': [('result_summary', '=', False)]}"
+                >
+                <field name="result_summary" nolabel="1" />
             </group>
             <footer>
                 <button
                         name="action_confirm"
                         type="object"
-                        string="Import"
+                        string="Generate"
                         class="btn-primary"
+                        attrs="{'invisible': [('result_summary', '!=', False)]}"
                     />
-                <button string="Cancel" class="btn-default" special="cancel" />
+                <button string="Close" class="btn-default" special="cancel" />
             </footer>
         </form>
     </field>

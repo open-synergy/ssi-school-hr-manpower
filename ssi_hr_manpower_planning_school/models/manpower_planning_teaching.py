@@ -122,8 +122,8 @@ class ManpowerPlanningTeaching(models.Model):
         column1="teaching_id",
         column2="assignment_line_id",
         copy=False,
-        help="Lines of the school teaching assignment this plan line was "
-        "imported from. A line with imported lines is locked on the "
+        help="Lines of the school teaching assignment generated from this "
+        "plan line. A line with linked lines is locked on the "
         "teacher, the subject, the grade, the classes and the hours; use "
         "the correction hours to adjust the figure.",
     )
