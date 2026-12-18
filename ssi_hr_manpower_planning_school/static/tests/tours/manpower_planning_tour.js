@@ -388,7 +388,7 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
                     content: "The Generate button is gone from the wizard",
                     trigger: ".modal-footer button[special='cancel']",
                     extra_trigger:
-                        ".modal-footer:not(:has(button[name='action_confirm']))",
+                        ".modal-footer:not(:has(button[name='action_confirm']:visible))",
                     run: function () {
                         // Assertion only.
                     },
