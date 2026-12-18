@@ -1,0 +1,586 @@
+# T-01: the setup block replays before every scenario, so every unique code
+# is generated per replay and every search is limited to its own planning.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "MPTR Grade Type"
+        code: "EVAL: 'MPTRGT%d' % env['school_grade_type'].search_count([])"
+        sequence: 10
+    - step: "Create the school of the planning"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "MPTR School"
+        code: "EVAL: 'MPTRSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create another school"
+      action: "create"
+      model: "school"
+      save_as: "school_other"
+      values:
+        name: "MPTR Other School"
+        code: "EVAL: 'MPTRSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year of the planning"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "MPTR Year"
+        code: "EVAL: 'MPTRAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-08-03
+        date_end: 2026-08-30
+    - step: "Create the first term of two weeks"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_1"
+      values:
+        name: "MPTR Term 1"
+        code: "EVAL: 'MPTRT1%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-08-03
+        date_end: 2026-08-16
+        year_id: "REC: year.id"
+    - step: "Create the second term of two weeks"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_2"
+      values:
+        name: "MPTR Term 2"
+        code: "EVAL: 'MPTRT2%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-08-17
+        date_end: 2026-08-30
+        year_id: "REC: year.id"
+    - step: "Create the home address of the first teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_1"
+      values:
+        name: "MPTR Teacher Home 1"
+    - step: "Create the employee of the first teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "MPTR Teacher Employee 1"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_1.id"
+    - step: "Create the first teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "MPTR Teacher 1"
+        code: "EVAL: 'MPTRTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+    - step: "Create the external coach"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_ext"
+      values:
+        name: "MPTR External Coach"
+    - step: "Create the contact of the student"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_1"
+      values:
+        name: "MPTR Student Contact"
+    - step: "Create the student of the participants"
+      action: "create"
+      model: "school_student"
+      save_as: "student_1"
+      values:
+        name: "MPTR Student"
+        code: "EVAL: 'MPTRST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_1.id"
+        school_id: "REC: school.id"
+    - step: "Create the academic talent program of the school"
+      action: "create"
+      model: "school_talent_program"
+      save_as: "prog_acad"
+      values:
+        name: "MPTR Mathematics Olympiad"
+        code: "EVAL: 'MPTRPR%d' % env['school_talent_program'].search_count([])"
+        school_id: "REC: school.id"
+        talent_type: "academic"
+        field_area: "Mathematics olympiad"
+    - step: "Create the non-academic talent program of the school"
+      action: "create"
+      model: "school_talent_program"
+      save_as: "prog_non"
+      values:
+        name: "MPTR Badminton"
+        code: "EVAL: 'MPTRPR%d' % env['school_talent_program'].search_count([])"
+        school_id: "REC: school.id"
+        talent_type: "non_academic"
+        field_area: "Badminton"
+    - step: "Create the talent program of the other school"
+      action: "create"
+      model: "school_talent_program"
+      save_as: "prog_other"
+      values:
+        name: "MPTR Other Badminton"
+        code: "EVAL: 'MPTRPR%d' % env['school_talent_program'].search_count([])"
+        school_id: "REC: school_other.id"
+        talent_type: "non_academic"
+        field_area: "Badminton"
+    - step: "Create the cancel reason"
+      action: "create"
+      model: "base.cancel_reason"
+      save_as: "cancel_reason"
+      values:
+        name: "MPTR Cancel Reason"
+        code: "EVAL: 'MPTRCR%d' % env['base.cancel_reason'].search_count([])"
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "MPTR Department"
+    - step: "Create the planning of the school and the academic year"
+      action: "create"
+      model: "manpower_planning"
+      save_as: "planning"
+      values:
+        department_id: "REC: department.id"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        date_start: 2026-08-03
+        date_end: 2026-08-16
+
+scenarios:
+  - name:
+      "Teacher Realization - Hours of the sessions in the term over the weeks of the
+      term"
+    steps:
+      - step: "Create the talent development d_1"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_1"
+        values:
+          program_id: "REC: prog_acad.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-30
+      - step: "Add the coach d_1_c0 to d_1"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "d_1_c0"
+        values:
+          development_id: "REC: d_1.id"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the coach d_1_c2 to d_1"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "d_1_c2"
+        values:
+          development_id: "REC: d_1.id"
+          coach_partner_id: "REC: partner_ext.id"
+      - step: "Add the participant to d_1"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: d_1.id"
+          student_id: "REC: student_1.id"
+      - step: "Confirm d_1"
+        action: "call"
+        target: "d_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve d_1, which opens it"
+        action: "call"
+        target: "d_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the session s_1 of d_1"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_1"
+        values:
+          development_id: "REC: d_1.id"
+          topic: "MPTR s_1"
+          date: 2026-08-04
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the session s_2 of d_1"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_2"
+        values:
+          development_id: "REC: d_1.id"
+          topic: "MPTR s_2"
+          date: 2026-08-11
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the session s_t2 of d_1"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_t2"
+        values:
+          development_id: "REC: d_1.id"
+          topic: "MPTR s_t2"
+          date: 2026-08-18
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the session s_noend of d_1"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_noend"
+        values:
+          development_id: "REC: d_1.id"
+          topic: "MPTR s_noend"
+          date: 2026-08-05
+          time_start: 8.0
+      - step: "Create the session s_cancel of d_1"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_cancel"
+        values:
+          development_id: "REC: d_1.id"
+          topic: "MPTR s_cancel"
+          date: 2026-08-06
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Cancel the session s_cancel through the reason wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "s_cancel"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Count the recap rows of the planning"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "rows"
+        expect_count: 2
+      - step: "Find the row of employee_1 in term_1"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+        save_as: "row_t1"
+        expect_count: 1
+      - step:
+          "Term 1 has four hours over two weeks, the cancelled and the unfinished
+          sessions are not counted"
+        action: "assert"
+        target: "row_t1"
+        asserts:
+          binpres_realization_hours:
+            type: "value"
+            expected: 2
+          binpres_plan_hours:
+            type: "value"
+            expected: 0
+          teaching_realization_hours:
+            type: "value"
+            expected: 0
+          extracurricular_realization_hours:
+            type: "value"
+            expected: 0
+      - step: "Find the row of employee_1 in term_2"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_2.id"]
+        save_as: "row_t2"
+        expect_count: 1
+      - step: "Term 2 has two hours over two weeks"
+        action: "assert"
+        target: "row_t2"
+        asserts:
+          binpres_realization_hours:
+            type: "value"
+            expected: 1
+          binpres_plan_hours:
+            type: "value"
+            expected: 0
+          teaching_realization_hours:
+            type: "value"
+            expected: 0
+          extracurricular_realization_hours:
+            type: "value"
+            expected: 0
+  - name:
+      "Teacher Realization - Academic and non-academic programs share one column and are
+      rounded"
+    steps:
+      - step: "Create the talent development d_acad"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_acad"
+        values:
+          program_id: "REC: prog_acad.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-30
+      - step: "Add the coach d_acad_c0 to d_acad"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "d_acad_c0"
+        values:
+          development_id: "REC: d_acad.id"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the participant to d_acad"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: d_acad.id"
+          student_id: "REC: student_1.id"
+      - step: "Confirm d_acad"
+        action: "call"
+        target: "d_acad"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve d_acad, which opens it"
+        action: "call"
+        target: "d_acad"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the talent development d_non"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_non"
+        values:
+          program_id: "REC: prog_non.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-30
+      - step: "Add the coach d_non_c0 to d_non"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "d_non_c0"
+        values:
+          development_id: "REC: d_non.id"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the participant to d_non"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: d_non.id"
+          student_id: "REC: student_1.id"
+      - step: "Confirm d_non"
+        action: "call"
+        target: "d_non"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve d_non, which opens it"
+        action: "call"
+        target: "d_non"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the session s_a of d_acad"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_a"
+        values:
+          development_id: "REC: d_acad.id"
+          topic: "MPTR s_a"
+          date: 2026-08-04
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the session s_n of d_non"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_n"
+        values:
+          development_id: "REC: d_non.id"
+          topic: "MPTR s_n"
+          date: 2026-08-05
+          time_start: 9.0
+          time_end: 12.0
+      - step: "Count the recap rows of the planning"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "rows"
+        expect_count: 1
+      - step: "Find the row of employee_1 in term_1"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+        save_as: "row_t1"
+        expect_count: 1
+      - step: "Five hours over two weeks is two and a half, rounded to three"
+        action: "assert"
+        target: "row_t1"
+        asserts:
+          binpres_realization_hours:
+            type: "value"
+            expected: 3
+          binpres_plan_hours:
+            type: "value"
+            expected: 0
+          teaching_realization_hours:
+            type: "value"
+            expected: 0
+          extracurricular_realization_hours:
+            type: "value"
+            expected: 0
+  - name:
+      "Teacher Realization - Not open programs and programs of another school have no
+      realization"
+    steps:
+      - step: "Create the talent development d_done"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_done"
+        values:
+          program_id: "REC: prog_acad.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-30
+      - step: "Add the coach d_done_c0 to d_done"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "d_done_c0"
+        values:
+          development_id: "REC: d_done.id"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the participant to d_done"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: d_done.id"
+          student_id: "REC: student_1.id"
+      - step: "Confirm d_done"
+        action: "call"
+        target: "d_done"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve d_done, which opens it"
+        action: "call"
+        target: "d_done"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the talent development d_other"
+        action: "create"
+        model: "school_talent_development"
+        save_as: "d_other"
+        values:
+          program_id: "REC: prog_other.id"
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-30
+      - step: "Add the coach d_other_c0 to d_other"
+        action: "create"
+        model: "school_talent_development_coach"
+        save_as: "d_other_c0"
+        values:
+          development_id: "REC: d_other.id"
+          teacher_id: "REC: teacher_1.id"
+      - step: "Add the participant to d_other"
+        action: "create"
+        model: "school_talent_development_participant"
+        values:
+          development_id: "REC: d_other.id"
+          student_id: "REC: student_1.id"
+      - step: "Confirm d_other"
+        action: "call"
+        target: "d_other"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve d_other, which opens it"
+        action: "call"
+        target: "d_other"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the session s_done of d_done"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_done"
+        values:
+          development_id: "REC: d_done.id"
+          topic: "MPTR s_done"
+          date: 2026-08-04
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Create the session s_other of d_other"
+        action: "create"
+        model: "school_talent_development_session"
+        save_as: "s_other"
+        values:
+          development_id: "REC: d_other.id"
+          topic: "MPTR s_other"
+          date: 2026-08-04
+          time_start: 14.0
+          time_end: 16.0
+      - step: "Finish the talent development d_done"
+        action: "write"
+        target: "d_done"
+        values:
+          state: "done"
+      - step: "Count the recap rows of the planning"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "rows"
+        expect_count: 0
