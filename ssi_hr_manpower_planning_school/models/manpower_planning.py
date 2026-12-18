@@ -355,6 +355,36 @@ class ManpowerPlanning(models.Model):
             "context": {"default_planning_id": self.id},
         }
 
+    def action_apply_homeroom_teacher(self):
+        """Open the wizard that applies the homeroom teachers.
+
+        Triggered by the **Apply Homeroom Teacher** button of a done
+        planning that has a school and an academic year.
+
+        :return: an ``ir.actions.act_window`` dict opening the wizard
+        """
+        for record in self.sudo():
+            result = record._apply_homeroom_teacher()
+        return result
+
+    def _apply_homeroom_teacher(self):
+        """Build the action that opens the apply wizard.
+
+        The wizard writes nothing until it is confirmed, so this method
+        writes nothing itself.
+
+        :return: an ``ir.actions.act_window`` dict opening the wizard
+        """
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Apply Homeroom Teacher"),
+            "res_model": "apply_homeroom_teacher",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_planning_id": self.id},
+        }
+
     def _get_teacher(self, employee):
         """Find the school teacher of an employee.
 

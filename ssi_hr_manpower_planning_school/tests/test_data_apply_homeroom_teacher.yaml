@@ -1,0 +1,817 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "MPPA Grade Type"
+        code: "EVAL: 'MPPAGT%d' % env['school_grade_type'].search_count([])"
+        sequence: 10
+    - step: "Create the school of the planning"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "MPPA School"
+        code: "EVAL: 'MPPASC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "MPPA Year"
+        code: "EVAL: 'MPPAAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the first term, open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_1"
+      values:
+        name: "MPPA Term 1"
+        code: "EVAL: 'MPPATM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: year.id"
+        enrollment_state: "open"
+    - step: "Create the second term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_2"
+      values:
+        name: "MPPA Term 2"
+        code: "EVAL: 'MPPATM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-01-01
+        date_end: 2027-06-30
+        year_id: "REC: year.id"
+        enrollment_state: "open"
+    - step: "Create grade X"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_x"
+      values:
+        name: "MPPA Grade X"
+        code: "EVAL: 'MPPAGR%d' % env['school_grade'].search_count([])"
+        sequence: 10
+        type_id: "REC: grade_type.id"
+    - step: "Create class X-1"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_1"
+      values:
+        name: "MPPA X-1"
+        code: "EVAL: 'MPPACL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-2"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_2"
+      values:
+        name: "MPPA X-2"
+        code: "EVAL: 'MPPACL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-3"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_3"
+      values:
+        name: "MPPA X-3"
+        code: "EVAL: 'MPPACL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        capacity: 32
+    - step: "Create class X-4"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_4"
+      values:
+        name: "MPPA X-4"
+        code: "EVAL: 'MPPACL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-5"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_5"
+      values:
+        name: "MPPA X-5"
+        code: "EVAL: 'MPPACL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-6"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_6"
+      values:
+        name: "MPPA X-6"
+        code: "EVAL: 'MPPACL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-7"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_7"
+      values:
+        name: "MPPA X-7"
+        code: "EVAL: 'MPPACL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create the home address of employee 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_1"
+      values:
+        name: "MPPA Home 1"
+    - step: "Create employee 1"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "MPPA Employee 1"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_1.id"
+    - step: "Create the home address of employee 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_2"
+      values:
+        name: "MPPA Home 2"
+    - step: "Create employee 2"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "MPPA Employee 2"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_2.id"
+    - step: "Create the home address of employee 3"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_3"
+      values:
+        name: "MPPA Home 3"
+    - step: "Create employee 3"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_3"
+      values:
+        name: "MPPA Employee 3"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_3.id"
+    - step: "Create teacher 1, the employee 1 already has a teacher record"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "MPPA Teacher 1"
+        code: "EVAL: 'MPPATC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+    - step: "Create teacher 3, the old homeroom teacher of two classes"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_3"
+      values:
+        name: "MPPA Teacher 3"
+        code: "EVAL: 'MPPATC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_3.id"
+    - step: "Create the homeroom of class X-1 in term_1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "hr_1"
+      values:
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_1.id"
+    - step: "Create the homeroom of class X-2 in term_1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "hr_2"
+      values:
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_2.id"
+        teacher_id: "REC: teacher_3.id"
+    - step: "Create the homeroom of class X-4 in term_1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "hr_4"
+      values:
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_4.id"
+        teacher_id: "REC: teacher_3.id"
+    - step: "Create the homeroom of class X-6 in term_1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "hr_6a"
+      values:
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_6.id"
+    - step: "Create the homeroom of class X-6 in term_1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "hr_6b"
+      values:
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_6.id"
+    - step: "Create the homeroom of class X-7 in term_1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "hr_7"
+      values:
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_7.id"
+    - step: "Create the homeroom of class X-1 in term_2"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "hr_1b"
+      values:
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_2.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_1.id"
+    - step: "action_confirm hr_4"
+      action: "call"
+      target: "hr_4"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "action_approve_approval hr_4"
+      action: "call"
+      target: "hr_4"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "action_confirm hr_7"
+      action: "call"
+      target: "hr_7"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "MPPA Department"
+    - step: "Create job"
+      action: "create"
+      model: "hr.job"
+      save_as: "job"
+      values:
+        name: "MPPA Job"
+    - step: "Create the planning of the school and the year"
+      action: "create"
+      model: "manpower_planning"
+      save_as: "planning"
+      values:
+        department_id: "REC: department.id"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+        formation_ids:
+          - - 0
+            - 0
+            - job_id: "REC: job.id"
+              quantity: 1
+    - step: "Plan line of class X-1 in term_1"
+      action: "create"
+      model: "manpower_planning_homeroom"
+      save_as: "pl_1"
+      values:
+        planning_id: "REC: planning.id"
+        academic_term_id: "REC: term_1.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_1.id"
+        employee_id: "REC: employee_1.id"
+    - step: "Plan line of class X-2 in term_1"
+      action: "create"
+      model: "manpower_planning_homeroom"
+      save_as: "pl_2"
+      values:
+        planning_id: "REC: planning.id"
+        academic_term_id: "REC: term_1.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_2.id"
+        employee_id: "REC: employee_2.id"
+    - step: "Plan line of class X-3 in term_1"
+      action: "create"
+      model: "manpower_planning_homeroom"
+      save_as: "pl_3"
+      values:
+        planning_id: "REC: planning.id"
+        academic_term_id: "REC: term_1.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_3.id"
+        employee_id: "REC: employee_1.id"
+    - step: "Plan line of class X-4 in term_1"
+      action: "create"
+      model: "manpower_planning_homeroom"
+      save_as: "pl_4"
+      values:
+        planning_id: "REC: planning.id"
+        academic_term_id: "REC: term_1.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_4.id"
+        employee_id: "REC: employee_2.id"
+    - step: "Plan line of class X-5 in term_1"
+      action: "create"
+      model: "manpower_planning_homeroom"
+      save_as: "pl_5"
+      values:
+        planning_id: "REC: planning.id"
+        academic_term_id: "REC: term_1.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_5.id"
+    - step: "Plan line of class X-6 in term_1"
+      action: "create"
+      model: "manpower_planning_homeroom"
+      save_as: "pl_6"
+      values:
+        planning_id: "REC: planning.id"
+        academic_term_id: "REC: term_1.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_6.id"
+        employee_id: "REC: employee_1.id"
+    - step: "Plan line of class X-7 in term_1"
+      action: "create"
+      model: "manpower_planning_homeroom"
+      save_as: "pl_7"
+      values:
+        planning_id: "REC: planning.id"
+        academic_term_id: "REC: term_1.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_7.id"
+        employee_id: "REC: employee_1.id"
+    - step: "Plan line of class X-1 in term_2"
+      action: "create"
+      model: "manpower_planning_homeroom"
+      save_as: "pl_1b"
+      values:
+        planning_id: "REC: planning.id"
+        academic_term_id: "REC: term_2.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_1.id"
+        employee_id: "REC: employee_3.id"
+    - step: "action_confirm planning"
+      action: "call"
+      target: "planning"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "action_approve_approval planning"
+      action: "call"
+      target: "planning"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "action_done planning"
+      action: "call"
+      target: "planning"
+      method: "action_done"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "done"
+
+scenarios:
+  - name: "Apply Homeroom - Fill, make, overwrite and skip by case"
+    steps:
+      - step: "Open the apply wizard and select the term"
+        action: "form"
+        model: "apply_homeroom_teacher"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the apply"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "The employee without a teacher record now has one"
+        action: "search"
+        model: "school_teacher"
+        domain:
+          - ["employee_id", "=", "REC: employee_2.id"]
+        save_as: "teacher_2"
+        expect_count: 1
+      - step: "The empty draft homeroom of X-1 got the teacher"
+        action: "assert"
+        target: "hr_1"
+        asserts:
+          teacher_id:
+            type: "m2o"
+            expected: "REC: teacher_1"
+      - step: "The draft homeroom of X-2 was overwritten"
+        action: "assert"
+        target: "hr_2"
+        asserts:
+          teacher_id:
+            type: "m2o"
+            expected: "REC: teacher_2"
+      - step: "The class X-3 got a draft homeroom"
+        action: "search"
+        model: "school_homeroom"
+        domain:
+          - ["grade_class_id", "=", "REC: class_3.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["state", "=", "draft"]
+        save_as: "hr_3"
+        expect_count: 1
+      - step: "The new homeroom has the capacity of the class"
+        action: "assert"
+        target: "hr_3"
+        asserts:
+          capacity:
+            type: "value"
+            expected: 32
+          teacher_id:
+            type: "m2o"
+            expected: "REC: teacher_1"
+      - step: "The open homeroom of X-4 keeps its teacher"
+        action: "assert"
+        target: "hr_4"
+        asserts:
+          teacher_id:
+            type: "m2o"
+            expected: "REC: teacher_3"
+      - step: "The two homerooms of X-6 got no teacher"
+        action: "search"
+        model: "school_homeroom"
+        domain:
+          - ["grade_class_id", "=", "REC: class_6.id"]
+          - ["teacher_id", "!=", false]
+        save_as: "found_1"
+        expect_count: 0
+      - step: "The homeroom of the other term is not touched"
+        action: "assert"
+        target: "hr_1b"
+        asserts:
+          teacher_id:
+            type: "value"
+            expected: false
+      - step: "The overwrite is reported with the old teacher"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "MPPA X-2: MPPA Teacher 3"
+      - step: "The open and confirmed homerooms are reported"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "MPPA X-4 (On Progress)"
+      - step: "The confirmed homeroom is reported"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "MPPA X-7 (Waiting for Approval)"
+      - step: "The vacant line is reported"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "MPPA X-5"
+      - step: "The class with two homerooms is reported"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "MPPA X-6"
+      - step: "The new teacher is reported"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "MPPA Employee 2"
+      - step: "The overwritten homeroom got a message"
+        action: "search"
+        model: "mail.message"
+        domain:
+          - ["model", "=", "school_homeroom"]
+          - ["res_id", "=", "REC: hr_2.id"]
+          - ["body", "like", "Homeroom teacher filled from"]
+        save_as: "found_2"
+        expect_count: 1
+      - step: "The result is posted on the planning"
+        action: "search"
+        model: "mail.message"
+        domain:
+          - ["model", "=", "manpower_planning"]
+          - ["res_id", "=", "REC: planning.id"]
+          - ["body", "like", "MPPA X-2"]
+        save_as: "found_3"
+        expect_count: 1
+      - step: "The plan lines of the applied classes link their homeroom"
+        action: "search"
+        model: "manpower_planning_homeroom"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["homeroom_id", "!=", false]
+        save_as: "found_4"
+        expect_count: 5
+      - step: "The vacant, duplicate and other term lines stay unlinked"
+        action: "search"
+        model: "manpower_planning_homeroom"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["homeroom_id", "=", false]
+        save_as: "found_5"
+        expect_count: 3
+
+  - name: "Apply Homeroom - Running again adds nothing"
+    steps:
+      - step: "Open the apply wizard and select the term"
+        action: "form"
+        model: "apply_homeroom_teacher"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard_first"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the apply"
+        action: "call"
+        target: "wizard_first"
+        method: "action_confirm"
+      - step: "Open the apply wizard again"
+        action: "form"
+        model: "apply_homeroom_teacher"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard_second"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the apply again"
+        action: "call"
+        target: "wizard_second"
+        method: "action_confirm"
+      - step: "Class X-3 still has one homeroom in the term"
+        action: "search"
+        model: "school_homeroom"
+        domain:
+          - ["grade_class_id", "=", "REC: class_3.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+        save_as: "found_6"
+        expect_count: 1
+      - step: "Employee 2 still has one teacher record"
+        action: "search"
+        model: "school_teacher"
+        domain:
+          - ["employee_id", "=", "REC: employee_2.id"]
+        save_as: "found_7"
+        expect_count: 1
+      - step: "The draft homerooms with the planned teacher are reported"
+        action: "assert"
+        target: "wizard_second"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "already have the teacher"
+      - step: "The lines are still linked"
+        action: "search"
+        model: "manpower_planning_homeroom"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["homeroom_id", "!=", false]
+        save_as: "found_8"
+        expect_count: 5
+
+  - name: "Apply Homeroom - The homeroom shows its plan line"
+    steps:
+      - step: "Open the apply wizard and select the term"
+        action: "form"
+        model: "apply_homeroom_teacher"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the apply"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "The homeroom of X-1 lists the plan line it came from"
+        action: "assert"
+        target: "hr_1"
+        asserts:
+          manpower_planning_homeroom_ids:
+            type: "o2m"
+            check: "exact"
+            expected_records:
+              - "REC: pl_1"
+
+  - name: "Apply Homeroom - Only a done planning and a term of its year"
+    steps:
+      - step: "Create a planning that stays a draft"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_draft"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          formation_ids:
+            - - 0
+              - 0
+              - job_id: "REC: job.id"
+                quantity: 1
+      - step: "Create the wizard of the draft planning"
+        action: "create"
+        model: "apply_homeroom_teacher"
+        save_as: "wizard_draft"
+        values:
+          planning_id: "REC: planning_draft.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "The apply is rejected"
+        action: "call"
+        target: "wizard_draft"
+        method: "action_confirm"
+        expect_error:
+          type: "UserError"
+          message_contains: "is not done"
+      - step: "Create an academic year with a term of another year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "year_other"
+        values:
+          name: "MPPA Other Year"
+          code: "EVAL: 'MPPAAY%d' % env['school_academic_year'].search_count([])"
+          date_start: 2027-07-01
+          date_end: 2028-06-30
+      - step: "Create the term of the other year"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "term_other"
+        values:
+          name: "MPPA Other Term"
+          code: "EVAL: 'MPPATM%d' % env['school_academic_term'].search_count([])"
+          date_start: 2027-07-01
+          date_end: 2027-12-31
+          year_id: "REC: year_other.id"
+      - step: "Create the wizard with the term of the other year"
+        action: "create"
+        model: "apply_homeroom_teacher"
+        save_as: "wizard_other"
+        values:
+          planning_id: "REC: planning.id"
+          academic_term_id: "REC: term_other.id"
+      - step: "The apply is rejected"
+        action: "call"
+        target: "wizard_other"
+        method: "action_confirm"
+        expect_error:
+          type: "UserError"
+          message_contains: "is not a term of the academic year"
+      - step: "The wizard offers only the terms of the planning year"
+        action: "assert"
+        target: "wizard_other"
+        asserts:
+          allowed_academic_term_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: term_1"
+              - "REC: term_2"
+
+  - name: "Apply Homeroom - A term is required"
+    steps:
+      - step: "The wizard cannot be saved without an academic term"
+        action: "form"
+        model: "apply_homeroom_teacher"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        expect_error:
+          type: "AssertionError"
+          message_contains: "required field"
+        ops:
+          - assert:
+              planning_id:
+                type: "m2o"
+                expected: "REC: planning"
+
+  - name: "Apply Homeroom - A term without plan lines applies nothing"
+    steps:
+      - step: "Create a done planning without homeroom lines"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_empty"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          formation_ids:
+            - - 0
+              - 0
+              - job_id: "REC: job.id"
+                quantity: 1
+      - step: "Confirm the empty planning"
+        action: "call"
+        target: "planning_empty"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the empty planning"
+        action: "call"
+        target: "planning_empty"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Mark the empty planning as done"
+        action: "call"
+        target: "planning_empty"
+        method: "action_done"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Create the wizard of that planning"
+        action: "create"
+        model: "apply_homeroom_teacher"
+        save_as: "wizard_empty"
+        values:
+          planning_id: "REC: planning_empty.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "Run the apply"
+        action: "call"
+        target: "wizard_empty"
+        method: "action_confirm"
+      - step: "The result says nothing was applied"
+        action: "assert"
+        target: "wizard_empty"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "Nothing was applied."
