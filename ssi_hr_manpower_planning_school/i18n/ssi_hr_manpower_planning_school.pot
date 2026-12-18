@@ -38,6 +38,19 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Generate teaching assignment\n"
+"Database ID: %s\n"
+"Problem: Manpower planning is not done, has no school or academic year, or\n"
+"the academic term is not a term of its academic year\n"
+"Solution: Select a done manpower planning with a school and an academic\n"
+"year, and an academic term of that year\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
 #, python-format
 msgid ""
@@ -74,7 +87,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_import_teaching_assignment__planning_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__planning_id
@@ -89,13 +102,13 @@ msgid "Academic Achievement Coaching"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_import_teaching_assignment__academic_term_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__academic_term_id
 msgid "Academic Term"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_import_teaching_assignment__academic_year_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__academic_year_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__academic_year_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__academic_year_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_summary__academic_year_id
@@ -110,12 +123,12 @@ msgid "Academic Year"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_import_teaching_assignment__academic_term_id
-msgid "Academic term (semester) whose teaching assignments are imported."
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__academic_term_id
+msgid "Academic term (semester) the teaching assignments are made for."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_import_teaching_assignment__allowed_academic_term_ids
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__allowed_academic_term_ids
 msgid ""
 "Academic terms that can be selected, following the academic year of the "
 "planning."
@@ -129,10 +142,10 @@ msgid "Academic year of the manpower planning."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_import_teaching_assignment__academic_year_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__academic_year_id
 msgid ""
-"Academic year of the planning. When it is filled, only the academic terms of"
-" that year can be selected."
+"Academic year of the planning. Only the academic terms of that year can be "
+"selected."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -193,7 +206,7 @@ msgid "Additional Duty"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_import_teaching_assignment__allowed_academic_term_ids
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__allowed_academic_term_ids
 msgid "Allowed Academic Terms"
 msgstr ""
 
@@ -284,11 +297,6 @@ msgid "Branch of the selected school, copied from the school."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.import_teaching_assignment_view_form
-msgid "Cancel"
-msgstr ""
-
-#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_need__state__cancel
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_workload__state__cancel
 msgid "Cancelled"
@@ -348,6 +356,17 @@ msgstr ""
 msgid ""
 "Classes of the grade that are taught. A class can be used by only one line "
 "of the same subject in a planning."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Classes skipped, no homeroom in the term"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.generate_teaching_assignment_view_form
+msgid "Close"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -419,7 +438,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_import_teaching_assignment__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__create_uid
@@ -427,7 +446,7 @@ msgid "Created by"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_import_teaching_assignment__create_date
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__create_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__create_date
@@ -460,7 +479,7 @@ msgid "Default Hours"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_import_teaching_assignment__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__display_name
@@ -478,6 +497,13 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_subject_need__state__done
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_workload__state__done
 msgid "Done"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__planning_id
+msgid ""
+"Done manpower planning whose teaching lines are turned into teaching "
+"assignments."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -622,6 +648,24 @@ msgid "Free-form remarks about this teaching line."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.generate_teaching_assignment_view_form
+msgid "Generate"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+#, python-format
+msgid "Generate Teaching Assignment"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_generate_teaching_assignment
+msgid "Generate Teaching Assignment from Manpower Planning"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
 msgid "Generate from Curriculum"
 msgstr ""
@@ -642,6 +686,12 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__homeroom_ids
 msgid "Homerooms"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Homerooms and subjects skipped, already taken"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -688,7 +738,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_import_teaching_assignment__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__id
@@ -724,23 +774,8 @@ msgid "If checked, some messages have a delivery error."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.import_teaching_assignment_view_form
-msgid "Import"
-msgstr ""
-
-#. module: ssi_hr_manpower_planning_school
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
 msgid "Import Homeroom Teachers"
-msgstr ""
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model,name:ssi_hr_manpower_planning_school.model_import_teaching_assignment
-msgid "Import Teaching Lines from Teaching Assignment"
-msgstr ""
-
-#. module: ssi_hr_manpower_planning_school
-#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
-msgid "Import from Teaching Assignment"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -793,7 +828,7 @@ msgid "Lacking Weekly Hours"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_import_teaching_assignment____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type____last_update
@@ -808,7 +843,7 @@ msgid "Last Modified on"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_import_teaching_assignment__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__write_uid
@@ -816,7 +851,7 @@ msgid "Last Updated by"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_import_teaching_assignment__write_date
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__write_date
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__write_date
@@ -842,11 +877,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Lines added to a draft teaching assignment of"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__teaching_assignment_line_ids
 msgid ""
-"Lines of the school teaching assignment this plan line was imported from. A "
-"line with imported lines is locked on the teacher, the subject, the grade, "
-"the classes and the hours; use the correction hours to adjust the figure."
+"Lines of the school teaching assignment generated from this plan line. A "
+"line with linked lines is locked on the teacher, the subject, the grade, the"
+" classes and the hours; use the correction hours to adjust the figure."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -967,11 +1008,6 @@ msgid "Manpower planning document the workload belongs to."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_import_teaching_assignment__planning_id
-msgid "Manpower planning that receives the imported teaching lines."
-msgstr ""
-
-#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__active
 msgid ""
 "Master data status\n"
@@ -1056,6 +1092,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__notes
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__notes
 msgid "Notes"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Nothing was generated."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1161,6 +1203,13 @@ msgid "Rejected"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__result_summary
+msgid ""
+"Report of what was made, added and skipped. It is also posted on the "
+"manpower planning."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__user_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__user_id
 msgid "Responsible"
@@ -1169,6 +1218,11 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_user_id
 msgid "Responsible User"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_generate_teaching_assignment__result_summary
+msgid "Result"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1365,6 +1419,18 @@ msgid "Teacher need recap per subject."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Teachers made from employees"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Teachers skipped, assignment not in draft"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_summary__category__teaching
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
@@ -1404,6 +1470,12 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__teaching_ids
 msgid "Teaching assignment plan per subject, grade and class."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Teaching assignments created"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1513,6 +1585,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_summary_content_school
 #, python-format
 msgid "Vacant (%)"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Vacant lines skipped"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
