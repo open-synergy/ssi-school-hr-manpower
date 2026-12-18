@@ -20,6 +20,10 @@ stay in line with the duty roster; a correction is entered in the correction hou
 picket line cannot be made by hand: it needs a duty roster line, and the picket types are
 not offered when a line is added in the planning.
 
+Duplicating a planning does not copy its picket lines: they are imported from the duty
+roster, so the copy starts without them. Press **Import Duty Roster** on the copy to
+add the picket lines again. The other additional assignment lines are copied as usual.
+
 This module is installed automatically when both modules it connects are installed.
 
 
