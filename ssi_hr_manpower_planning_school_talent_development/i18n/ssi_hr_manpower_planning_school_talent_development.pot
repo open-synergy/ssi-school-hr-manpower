@@ -53,12 +53,14 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school_talent_development
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_talent_development.field_manpower_planning__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_talent_development.field_manpower_planning_assignment__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_talent_development.field_manpower_planning_teacher_realization__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school_talent_development
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_talent_development.field_manpower_planning__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_talent_development.field_manpower_planning_assignment__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_talent_development.field_manpower_planning_teacher_realization__id
 msgid "ID"
 msgstr ""
 
@@ -70,12 +72,18 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school_talent_development
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_talent_development.field_manpower_planning____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_talent_development.field_manpower_planning_assignment____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_talent_development.field_manpower_planning_teacher_realization____last_update
 msgid "Last Modified on"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school_talent_development
 #: model:ir.model,name:ssi_hr_manpower_planning_school_talent_development.model_manpower_planning
 msgid "Manpower Planning"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school_talent_development
+#: model:ir.model,name:ssi_hr_manpower_planning_school_talent_development.model_manpower_planning_teacher_realization
+msgid "Manpower Planning Teacher Realization"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school_talent_development
