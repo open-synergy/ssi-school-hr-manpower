@@ -86,6 +86,20 @@ class ManpowerPlanning(models.Model):
         help="Number of teaching realization rows of this planning whose "
         "status is not Match.",
     )
+    teacher_realization_count = fields.Integer(
+        string="Teacher Realization Count",
+        compute="_compute_teacher_realization_count",
+        compute_sudo=True,
+        help="Number of teacher realization rows of this planning, one "
+        "per employee and academic term.",
+    )
+    subject_realization_count = fields.Integer(
+        string="Subject Realization Count",
+        compute="_compute_subject_realization_count",
+        compute_sudo=True,
+        help="Number of subject realization rows of this planning, one "
+        "per subject and academic term.",
+    )
     subject_need_ids = fields.One2many(
         string="Subject Needs",
         comodel_name="manpower_planning_subject_need",
@@ -175,6 +189,69 @@ class ManpowerPlanning(models.Model):
             ("planning_id", "=", self._origin.id),
             ("realization_state", "!=", "match"),
         ]
+
+    @api.depends(
+        "school_id",
+        "academic_year_id",
+        "teaching_ids",
+        "teaching_ids.employee_id",
+        "teaching_ids.weekly_hours",
+        "assignment_ids",
+        "assignment_ids.employee_id",
+        "assignment_ids.final_hours",
+    )
+    def _compute_teacher_realization_count(self):
+        """Count the teacher realization rows of the planning.
+
+        The rows come from the SQL view that recaps the hours per
+        employee and term, so the count is read from the view and is
+        not stored. A planning that is not saved yet matches no row.
+        """
+        Realization = self.env["manpower_planning_teacher_realization"]
+        for record in self:
+            result = Realization.search_count(
+                record._get_teacher_realization_criteria()
+            )
+            record.teacher_realization_count = result
+
+    def _get_teacher_realization_criteria(self):
+        """Return the domain of the teacher realization rows.
+
+        :return: domain on the teacher realization view limited to this
+            planning
+        """
+        self.ensure_one()
+        return [("planning_id", "=", self._origin.id)]
+
+    @api.depends(
+        "school_id",
+        "academic_year_id",
+        "teaching_ids",
+        "teaching_ids.subject_id",
+        "teaching_ids.weekly_hours",
+    )
+    def _compute_subject_realization_count(self):
+        """Count the subject realization rows of the planning.
+
+        The rows come from the SQL view that recaps the teacher need
+        per subject and term, so the count is read from the view and is
+        not stored. A planning that is not saved yet matches no row.
+        """
+        Realization = self.env["manpower_planning_subject_realization"]
+        for record in self:
+            result = Realization.search_count(
+                record._get_subject_realization_criteria()
+            )
+            record.subject_realization_count = result
+
+    def _get_subject_realization_criteria(self):
+        """Return the domain of the subject realization rows.
+
+        :return: domain on the subject realization view limited to this
+            planning
+        """
+        self.ensure_one()
+        return [("planning_id", "=", self._origin.id)]
 
     @api.onchange("academic_year_id")
     def onchange_date_start(self):

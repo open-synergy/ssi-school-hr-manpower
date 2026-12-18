@@ -616,3 +616,235 @@ class TestUiManpowerPlanningViewTeachingRealization(HttpSavepointCase):
             "ssi_hr_manpower_planning_school_manpower_planning_view_teaching_realization",
             login="admin",
         )
+
+
+@tagged("post_install", "-at_install")
+class TestUiManpowerPlanningViewTeacherRealization(HttpSavepointCase):
+    """Tour test of the teacher realization smart button."""
+
+    @classmethod
+    def setUpClass(cls):
+        """Create a draft school planning with one planned teaching line.
+
+        The Pre-Condition of the view work instruction asks for a
+        planning with a school and an academic year, a teaching line with
+        an employee, a class and a subject, and a term in the year. The
+        recap rows come from the plan alone, so no teaching assignment is
+        needed. The planning gets an explicit ``user_id`` so the internal
+        user record rule cannot hide it from the tour session.
+        """
+        super().setUpClass()
+        env = cls.env
+        admin = env.ref("base.user_admin")
+        grade_type = env["school_grade_type"].create(
+            {"name": "Tour MPTR Grade Type", "code": "/", "sequence": 10}
+        )
+        school = env["school"].create(
+            {
+                "name": "Tour MPTR School",
+                "code": "/",
+                "grade_type_id": grade_type.id,
+            }
+        )
+        grade = env["school_grade"].create(
+            {
+                "name": "Tour MPTR Grade",
+                "code": "/",
+                "sequence": 10,
+                "type_id": grade_type.id,
+            }
+        )
+        grade_class = env["school_grade_class"].create(
+            {
+                "name": "Tour MPTR Class",
+                "code": "/",
+                "school_id": school.id,
+                "grade_id": grade.id,
+            }
+        )
+        subject = env["school_subject"].create(
+            {
+                "name": "Tour MPTR Subject",
+                "code": "/",
+                "grade_ids": [(6, 0, [grade.id])],
+            }
+        )
+        year = env["school_academic_year"].create(
+            {
+                "name": "Tour MPTR Year",
+                "code": "/",
+                "date_start": "2026-07-01",
+                "date_end": "2027-06-30",
+            }
+        )
+        env["school_academic_term"].create(
+            {
+                "name": "Tour MPTR Term",
+                "code": "/",
+                "date_start": "2026-07-01",
+                "date_end": "2026-12-31",
+                "year_id": year.id,
+            }
+        )
+        partner = env["res.partner"].create({"name": "Tour MPTR Teacher Home"})
+        employee = env["hr.employee"].create(
+            {
+                "name": "Tour MPTR Teacher",
+                "company_id": env.ref("base.main_company").id,
+                "address_home_id": partner.id,
+            }
+        )
+        department = env["hr.department"].create({"name": "Tour MPTR Dept"})
+        job = env["hr.job"].create({"name": "Tour MPTR Job"})
+        planning = (
+            env["manpower_planning"]
+            .with_user(admin)
+            .create(
+                {
+                    "department_id": department.id,
+                    "school_id": school.id,
+                    "academic_year_id": year.id,
+                    "date_start": "2026-07-01",
+                    "date_end": "2027-06-30",
+                    "user_id": admin.id,
+                    "formation_ids": [(0, 0, {"job_id": job.id, "quantity": 1})],
+                }
+            )
+        )
+        env["manpower_planning_teaching"].create(
+            {
+                "planning_id": planning.id,
+                "subject_id": subject.id,
+                "grade_id": grade.id,
+                "grade_class_ids": [(6, 0, [grade_class.id])],
+                "weekly_hours": 3,
+                "employee_id": employee.id,
+            }
+        )
+
+    def test_view_teacher_realization(self):
+        """Run the tour that opens the teacher realization of a planning.
+
+        IK: docs/manpower_planning/25-view-teacher-realization.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_hr_manpower_planning_school_manpower_planning_view_teacher_realization",
+            login="admin",
+        )
+
+
+@tagged("post_install", "-at_install")
+class TestUiManpowerPlanningViewSubjectRealization(HttpSavepointCase):
+    """Tour test of the subject realization smart button."""
+
+    @classmethod
+    def setUpClass(cls):
+        """Create a draft school planning with one planned teaching line.
+
+        The Pre-Condition of the view work instruction asks for a
+        planning with a school and an academic year, a teaching line with
+        an employee, a class and a subject, and a term in the year. The
+        recap rows come from the plan alone, so no teaching assignment is
+        needed. The planning gets an explicit ``user_id`` so the internal
+        user record rule cannot hide it from the tour session.
+        """
+        super().setUpClass()
+        env = cls.env
+        admin = env.ref("base.user_admin")
+        grade_type = env["school_grade_type"].create(
+            {"name": "Tour MPSR Grade Type", "code": "/", "sequence": 10}
+        )
+        school = env["school"].create(
+            {
+                "name": "Tour MPSR School",
+                "code": "/",
+                "grade_type_id": grade_type.id,
+            }
+        )
+        grade = env["school_grade"].create(
+            {
+                "name": "Tour MPSR Grade",
+                "code": "/",
+                "sequence": 10,
+                "type_id": grade_type.id,
+            }
+        )
+        grade_class = env["school_grade_class"].create(
+            {
+                "name": "Tour MPSR Class",
+                "code": "/",
+                "school_id": school.id,
+                "grade_id": grade.id,
+            }
+        )
+        subject = env["school_subject"].create(
+            {
+                "name": "Tour MPSR Subject",
+                "code": "/",
+                "grade_ids": [(6, 0, [grade.id])],
+            }
+        )
+        year = env["school_academic_year"].create(
+            {
+                "name": "Tour MPSR Year",
+                "code": "/",
+                "date_start": "2026-07-01",
+                "date_end": "2027-06-30",
+            }
+        )
+        env["school_academic_term"].create(
+            {
+                "name": "Tour MPSR Term",
+                "code": "/",
+                "date_start": "2026-07-01",
+                "date_end": "2026-12-31",
+                "year_id": year.id,
+            }
+        )
+        partner = env["res.partner"].create({"name": "Tour MPSR Teacher Home"})
+        employee = env["hr.employee"].create(
+            {
+                "name": "Tour MPSR Teacher",
+                "company_id": env.ref("base.main_company").id,
+                "address_home_id": partner.id,
+            }
+        )
+        department = env["hr.department"].create({"name": "Tour MPSR Dept"})
+        job = env["hr.job"].create({"name": "Tour MPSR Job"})
+        planning = (
+            env["manpower_planning"]
+            .with_user(admin)
+            .create(
+                {
+                    "department_id": department.id,
+                    "school_id": school.id,
+                    "academic_year_id": year.id,
+                    "date_start": "2026-07-01",
+                    "date_end": "2027-06-30",
+                    "user_id": admin.id,
+                    "formation_ids": [(0, 0, {"job_id": job.id, "quantity": 1})],
+                }
+            )
+        )
+        env["manpower_planning_teaching"].create(
+            {
+                "planning_id": planning.id,
+                "subject_id": subject.id,
+                "grade_id": grade.id,
+                "grade_class_ids": [(6, 0, [grade_class.id])],
+                "weekly_hours": 3,
+                "employee_id": employee.id,
+            }
+        )
+
+    def test_view_subject_realization(self):
+        """Run the tour that opens the subject realization of a planning.
+
+        IK: docs/manpower_planning/26-view-subject-realization.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_hr_manpower_planning_school_manpower_planning_view_subject_realization",
+            login="admin",
+        )

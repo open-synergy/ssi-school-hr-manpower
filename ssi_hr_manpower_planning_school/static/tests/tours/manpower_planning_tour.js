@@ -606,4 +606,162 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
             ]
         )
     );
+
+    // IK: docs/manpower_planning/25-view-teacher-realization.md
+    tour.register(
+        "ssi_hr_manpower_planning_school_manpower_planning_view_teacher_realization",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Human Resource > Manpower Planning >
+            // Manpower Plannings menu.
+            openPlanningList(),
+            [
+                // Flow 2 -- Open the planning, told apart by the unique
+                // department name.
+                {
+                    content: "Open the manpower planning",
+                    trigger: ".o_data_row:contains(Tour MPTR Dept) .o_data_cell:first",
+                    extra_trigger: ".o_list_view",
+                },
+                {
+                    content: "Form is open",
+                    trigger: ".o_form_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 3 -- Read the Teacher Realization button.
+                {
+                    content: "The Teacher Realization button is shown",
+                    trigger:
+                        ".oe_button_box .oe_stat_button:contains(Teacher Realization)",
+                    extra_trigger: ".o_form_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 4 -- Click the Teacher Realization button.
+                {
+                    content: "Click the Teacher Realization button",
+                    trigger:
+                        ".oe_button_box .oe_stat_button:contains(Teacher Realization)",
+                },
+
+                // Flow 5 -- Read the list, filtered on the planning.
+                {
+                    content: "The Teacher Realization list is displayed",
+                    trigger:
+                        ".o_control_panel .breadcrumb-item.active:contains(Teacher Realization)",
+                    extra_trigger: ".o_list_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "The row of the planning is shown",
+                    trigger: ".o_list_view .o_data_row:contains(Tour MPTR Teacher)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 6 -- Click the pivot view button.
+                {
+                    content: "Click the pivot view button",
+                    trigger: "button.o_switch_view.o_pivot",
+                },
+                {
+                    content: "The pivot view is displayed",
+                    trigger: "div.o_pivot",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
+
+    // IK: docs/manpower_planning/26-view-subject-realization.md
+    tour.register(
+        "ssi_hr_manpower_planning_school_manpower_planning_view_subject_realization",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Human Resource > Manpower Planning >
+            // Manpower Plannings menu.
+            openPlanningList(),
+            [
+                // Flow 2 -- Open the planning, told apart by the unique
+                // department name.
+                {
+                    content: "Open the manpower planning",
+                    trigger: ".o_data_row:contains(Tour MPSR Dept) .o_data_cell:first",
+                    extra_trigger: ".o_list_view",
+                },
+                {
+                    content: "Form is open",
+                    trigger: ".o_form_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 3 -- Read the Subject Realization button.
+                {
+                    content: "The Subject Realization button is shown",
+                    trigger:
+                        ".oe_button_box .oe_stat_button:contains(Subject Realization)",
+                    extra_trigger: ".o_form_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 4 -- Click the Subject Realization button.
+                {
+                    content: "Click the Subject Realization button",
+                    trigger:
+                        ".oe_button_box .oe_stat_button:contains(Subject Realization)",
+                },
+
+                // Flow 5 -- Read the list, filtered on the planning.
+                {
+                    content: "The Subject Realization list is displayed",
+                    trigger:
+                        ".o_control_panel .breadcrumb-item.active:contains(Subject Realization)",
+                    extra_trigger: ".o_list_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "The row of the planning is shown",
+                    trigger: ".o_list_view .o_data_row:contains(Tour MPSR Subject)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+
+                // Flow 6 -- Click the pivot view button.
+                {
+                    content: "Click the pivot view button",
+                    trigger: "button.o_switch_view.o_pivot",
+                },
+                {
+                    content: "The pivot view is displayed",
+                    trigger: "div.o_pivot",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
 });

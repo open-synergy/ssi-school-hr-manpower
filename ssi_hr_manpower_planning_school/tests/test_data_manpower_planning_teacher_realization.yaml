@@ -1,0 +1,753 @@
+# T-01: the setup block replays before every scenario, so every unique code
+# is generated per replay and every search is limited to its own planning.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "MPPT Grade Type"
+        code: "EVAL: 'MPPTGT%d' % env['school_grade_type'].search_count([])"
+        sequence: 10
+    - step: "Create the school of the planning"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "MPPT School"
+        code: "EVAL: 'MPPTSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+        teacher_mandatory_weekly_hours: 10
+    - step: "Create academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "MPPT Year"
+        code: "EVAL: 'MPPTAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the first term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_1"
+      values:
+        name: "MPPT Term 1"
+        code: "EVAL: 'MPPTTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: year.id"
+    - step: "Create the second term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_2"
+      values:
+        name: "MPPT Term 2"
+        code: "EVAL: 'MPPTT2%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-01-01
+        date_end: 2027-06-30
+        year_id: "REC: year.id"
+    - step: "Create grade X"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_x"
+      values:
+        name: "MPPT Grade X"
+        code: "EVAL: 'MPPTGR%d' % env['school_grade'].search_count([])"
+        sequence: 10
+        type_id: "REC: grade_type.id"
+    - step: "Create class X-1"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_1"
+      values:
+        name: "MPPT X-1"
+        code: "EVAL: 'MPPTCL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-2"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_2"
+      values:
+        name: "MPPT X-2"
+        code: "EVAL: 'MPPTCL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class X-3, which the planning does not plan"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_3"
+      values:
+        name: "MPPT X-3"
+        code: "EVAL: 'MPPTCL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create mathematics taught on grade X"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_math"
+      values:
+        name: "MPPT Mathematics"
+        code: "EVAL: 'MPPTSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
+    - step: "Create the user of teacher 1"
+      action: "create"
+      model: "res.users"
+      save_as: "user_1"
+      values:
+        name: "MPPT Teacher User 1"
+        login: "EVAL: 'mppr_user_1_%d' % env['res.users'].search_count([])"
+        groups_id:
+          [
+            [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_school_academic.school_score_sheet_user_group",
+              ],
+            ],
+          ]
+    - step: "Create the home address of employee 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_1"
+      values:
+        name: "MPPT Teacher Home 1"
+    - step: "Create employee 1"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "MPPT Teacher Employee 1"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_1.id"
+        user_id: "REC: user_1.id"
+    - step: "Create teacher 1, who already has a teacher record"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "MPPT Teacher 1"
+        code: "EVAL: 'MPPTTC1%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+    - step: "Create employee 2, who does not teach"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "MPPT Duty Employee 2"
+        company_id: "base.main_company"
+    - step: "Create the homeroom teacher assignment type of 2 hours"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_homeroom"
+      values:
+        name: "MPPT Homeroom Type"
+        code: "/"
+        category: "additional"
+        hour_basis: "week"
+        default_hours: 2
+    - step: "Create the picket assignment type"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_picket"
+      values:
+        name: "MPPT Picket Type"
+        code: "/"
+        category: "picket"
+        hour_basis: "week"
+        default_hours: 2
+    - step: "Create the extracurricular assignment type"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_extra"
+      values:
+        name: "MPPT Extracurricular Type"
+        code: "/"
+        category: "extracurricular"
+        hour_basis: "week"
+        default_hours: 2
+    - step: "Create the academic coaching assignment type"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_binpres"
+      values:
+        name: "MPPT Coaching Type"
+        code: "/"
+        category: "binpres_academic"
+        hour_basis: "week"
+        default_hours: 3
+    - step: "Create the structural assignment type"
+      action: "create"
+      model: "manpower_planning_assignment_type"
+      save_as: "type_structural"
+      values:
+        name: "MPPT Structural Type"
+        code: "/"
+        category: "structural"
+        hour_basis: "week"
+        default_hours: 1
+    - step: "Save the homeroom teacher type on the school"
+      action: "write"
+      target: "school"
+      values:
+        manpower_homeroom_type_id: "REC: type_homeroom.id"
+    - step: "Create the homeroom of class X-1 in term 1, which stays a draft"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "hr_1"
+      values:
+        date: "2026-07-01"
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_1.id"
+        capacity: 30
+    - step: "Create the homeroom of class X-3 led by teacher 1 in term 1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "hr_3"
+      values:
+        date: "2026-07-01"
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_3.id"
+        teacher_id: "REC: teacher_1.id"
+        capacity: 30
+    - step: "Confirm the homeroom of class X-3"
+      action: "call"
+      target: "hr_3"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the homeroom of class X-3, which opens it"
+      action: "call"
+      target: "hr_3"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "MPPT Department"
+    - step: "Create job"
+      action: "create"
+      model: "hr.job"
+      save_as: "job"
+      values:
+        name: "MPPT Job"
+    - step: "Create the planning of the school and the year"
+      action: "create"
+      model: "manpower_planning"
+      save_as: "planning"
+      values:
+        department_id: "REC: department.id"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+        formation_ids:
+          - - 0
+            - 0
+            - job_id: "REC: job.id"
+              quantity: 1
+    - step: "Plan math in X-1 and X-2, 3 hours each, taught by teacher 1"
+      action: "create"
+      model: "manpower_planning_teaching"
+      save_as: "plan_math"
+      values:
+        planning_id: "REC: planning.id"
+        subject_id: "REC: subject_math.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_ids:
+          - - 6
+            - 0
+            - - "REC: class_1.id"
+              - "REC: class_2.id"
+        weekly_hours: 3
+        employee_id: "REC: employee_1.id"
+
+scenarios:
+  - name: "Teacher Realization - Teaching and homeroom plan against realization"
+    steps:
+      - step: "Teacher 1 is planned as homeroom teacher for 4 hours"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_homeroom"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_homeroom.id"
+          employee_id: "REC: employee_1.id"
+          hours: 4
+      - step: "Teacher 1 is planned for a picket duty of 2 hours"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_picket"
+        context:
+          skip_picket_roster_check: true
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_picket.id"
+          employee_id: "REC: employee_1.id"
+          hours: 2
+      - step: "Teacher 1 holds a structural position of 1 hour"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_structural"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_structural.id"
+          employee_id: "REC: employee_1.id"
+          hours: 1
+      - step: "Confirm the planning"
+        action: "call"
+        target: "planning"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the planning"
+        action: "call"
+        target: "planning"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Mark the planning as done"
+        action: "call"
+        target: "planning"
+        method: "action_done"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Open the generate wizard and select the term"
+        action: "form"
+        model: "generate_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set: {academic_term_id: "REC: term_1"}
+      - step: "Run the generation"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "Find the draft assignment of teacher 1"
+        action: "search"
+        model: "school_teaching_assignment"
+        domain:
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["state", "=", "draft"]
+        save_as: "assignment_1"
+        expect_count: 1
+      - step: "Confirm the assignment of teacher 1"
+        action: "call"
+        target: "assignment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the assignment of teacher 1, which opens it"
+        action: "call"
+        target: "assignment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Find the row of teacher 1 in term 1"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+        save_as: "row_t1"
+        expect_count: 1
+      - step: "Term 1 compares the plan with the teaching and the homeroom"
+        action: "assert"
+        target: "row_t1"
+        asserts:
+          teaching_plan_hours:
+            type: "value"
+            expected: 6
+          teaching_realization_hours:
+            type: "value"
+            expected: 3
+          homeroom_plan_hours:
+            type: "value"
+            expected: 4
+          homeroom_realization_hours:
+            type: "value"
+            expected: 2
+          picket_plan_hours:
+            type: "value"
+            expected: 2
+          picket_realization_hours:
+            type: "value"
+            expected: 0
+          extracurricular_plan_hours:
+            type: "value"
+            expected: 0
+          extracurricular_realization_hours:
+            type: "value"
+            expected: 0
+          binpres_plan_hours:
+            type: "value"
+            expected: 0
+          binpres_realization_hours:
+            type: "value"
+            expected: 0
+          other_plan_hours:
+            type: "value"
+            expected: 1
+          total_plan_hours:
+            type: "value"
+            expected: 13
+          total_realization_hours:
+            type: "value"
+            expected: 5
+          mandatory_weekly_hours:
+            type: "value"
+            expected: 10
+          lack_weekly_hours:
+            type: "value"
+            expected: 5
+          excess_weekly_hours:
+            type: "value"
+            expected: 0
+      - step: "Find the row of teacher 1 in term 2"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_2.id"]
+        save_as: "row_t2"
+        expect_count: 1
+      - step: "Term 2 has the plan but no realization and no mandatory hours"
+        action: "assert"
+        target: "row_t2"
+        asserts:
+          teaching_plan_hours:
+            type: "value"
+            expected: 6
+          teaching_realization_hours:
+            type: "value"
+            expected: 0
+          homeroom_plan_hours:
+            type: "value"
+            expected: 4
+          homeroom_realization_hours:
+            type: "value"
+            expected: 0
+          total_plan_hours:
+            type: "value"
+            expected: 13
+          total_realization_hours:
+            type: "value"
+            expected: 0
+          mandatory_weekly_hours:
+            type: "value"
+            expected: 0
+          lack_weekly_hours:
+            type: "value"
+            expected: 0
+          excess_weekly_hours:
+            type: "value"
+            expected: 0
+      - step: "The planning counts one row per employee and term"
+        action: "assert"
+        target: "planning"
+        asserts:
+          teacher_realization_count:
+            type: "value"
+            expected: 2
+      - step: "The school now requires only 2 hours per week"
+        action: "write"
+        target: "school"
+        values:
+          teacher_mandatory_weekly_hours: 2
+      - step: "Find the row of teacher 1 in term 1 again"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+        save_as: "row_excess"
+        expect_count: 1
+      - step: "Teacher 1 carries 5 of 2 hours and has 3 excess hours"
+        action: "assert"
+        target: "row_excess"
+        asserts:
+          mandatory_weekly_hours:
+            type: "value"
+            expected: 2
+          lack_weekly_hours:
+            type: "value"
+            expected: 0
+          excess_weekly_hours:
+            type: "value"
+            expected: 3
+      - step: "The school sets no mandatory hours"
+        action: "write"
+        target: "school"
+        values:
+          teacher_mandatory_weekly_hours: 0
+      - step: "Find the row of teacher 1 in term 1 without mandatory hours"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_1.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+        save_as: "row_nomandatory"
+        expect_count: 1
+      - step: "Without mandatory hours nothing is lacking or in excess"
+        action: "assert"
+        target: "row_nomandatory"
+        asserts:
+          mandatory_weekly_hours:
+            type: "value"
+            expected: 0
+          lack_weekly_hours:
+            type: "value"
+            expected: 0
+          excess_weekly_hours:
+            type: "value"
+            expected: 0
+
+  - name: "Teacher Realization - A dated line enters only the overlapping term"
+    steps:
+      - step: "Employee 2 coaches an extracurricular only in term 2, 2 hours"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_extra"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_extra.id"
+          employee_id: "REC: employee_2.id"
+          hours: 2
+          date_start: 2027-01-01
+          date_end: 2027-06-30
+      - step: "Employee 2 has an academic coaching without dates, 3 hours"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_binpres"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_binpres.id"
+          employee_id: "REC: employee_2.id"
+          hours: 3
+      - step: "Find the row of employee 2 in term 1"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_2.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+        save_as: "row_t1"
+        expect_count: 1
+      - step: "Term 1 has the coaching but not the dated extracurricular"
+        action: "assert"
+        target: "row_t1"
+        asserts:
+          extracurricular_plan_hours:
+            type: "value"
+            expected: 0
+          binpres_plan_hours:
+            type: "value"
+            expected: 3
+          total_plan_hours:
+            type: "value"
+            expected: 3
+      - step: "Find the row of employee 2 in term 2"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_2.id"]
+          - ["academic_term_id", "=", "REC: term_2.id"]
+        save_as: "row_t2"
+        expect_count: 1
+      - step: "Term 2 has both lines"
+        action: "assert"
+        target: "row_t2"
+        asserts:
+          extracurricular_plan_hours:
+            type: "value"
+            expected: 2
+          binpres_plan_hours:
+            type: "value"
+            expected: 3
+          total_plan_hours:
+            type: "value"
+            expected: 5
+
+  - name: "Teacher Realization - Duty plan without realization, not a teacher"
+    steps:
+      - step: "Employee 2 is planned for a picket duty of 2 hours"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_picket"
+        context:
+          skip_picket_roster_check: true
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_picket.id"
+          employee_id: "REC: employee_2.id"
+          hours: 2
+      - step: "Employee 2 has an extracurricular without dates, 2 hours"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_extra"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_extra.id"
+          employee_id: "REC: employee_2.id"
+          hours: 2
+      - step: "Employee 2 has a coaching without dates, 3 hours"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_binpres"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_binpres.id"
+          employee_id: "REC: employee_2.id"
+          hours: 3
+      - step: "A vacant line has no employee and gives no row"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_vacant"
+        values:
+          planning_id: "REC: planning.id"
+          type_id: "REC: type_structural.id"
+          hours: 1
+      - step: "Find the row of employee 2 in term 1"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", "REC: employee_2.id"]
+          - ["academic_term_id", "=", "REC: term_1.id"]
+        save_as: "row_t1"
+        expect_count: 1
+      - step: "The plan is listed and every realization is zero"
+        action: "assert"
+        target: "row_t1"
+        asserts:
+          picket_plan_hours:
+            type: "value"
+            expected: 2
+          picket_realization_hours:
+            type: "value"
+            expected: 0
+          extracurricular_plan_hours:
+            type: "value"
+            expected: 2
+          extracurricular_realization_hours:
+            type: "value"
+            expected: 0
+          binpres_plan_hours:
+            type: "value"
+            expected: 3
+          binpres_realization_hours:
+            type: "value"
+            expected: 0
+          total_plan_hours:
+            type: "value"
+            expected: 7
+          total_realization_hours:
+            type: "value"
+            expected: 0
+          mandatory_weekly_hours:
+            type: "value"
+            expected: 0
+          lack_weekly_hours:
+            type: "value"
+            expected: 0
+          excess_weekly_hours:
+            type: "value"
+            expected: 0
+      - step: "Rows of the planning have an employee, no vacant row exists"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["employee_id", "=", false]
+        save_as: "vacant_rows"
+        expect_count: 0
+
+  - name: "Teacher Realization - A planning without school has no row"
+    steps:
+      - step: "Create a planning without school and academic year"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning_plain"
+        values:
+          department_id: "REC: department.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          formation_ids:
+            - - 0
+              - 0
+              - job_id: "REC: job.id"
+                quantity: 1
+      - step: "Employee 2 holds a structural position in it"
+        action: "create"
+        model: "manpower_planning_assignment"
+        save_as: "line_plain"
+        values:
+          planning_id: "REC: planning_plain.id"
+          type_id: "REC: type_structural.id"
+          employee_id: "REC: employee_2.id"
+          hours: 1
+      - step: "The planning without school has no teacher realization row"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - ["planning_id", "=", "REC: planning_plain.id"]
+        save_as: "plain_rows"
+        expect_count: 0
+      - step: "Both counts of the planning without school are zero"
+        action: "assert"
+        target: "planning_plain"
+        asserts:
+          teacher_realization_count:
+            type: "value"
+            expected: 0
+          subject_realization_count:
+            type: "value"
+            expected: 0
