@@ -357,7 +357,6 @@ scenarios:
             - - 0
               - 0
               - job_id: "REC: job.id"
-                employee_id: "REC: staff.id"
                 quantity: 1
       - step: "Add a non-teacher assignment line"
         action: "create"
