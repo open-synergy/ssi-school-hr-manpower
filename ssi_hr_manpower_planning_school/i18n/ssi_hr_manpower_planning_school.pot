@@ -72,6 +72,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_teaching.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a teaching assignment plan line\n"
+"Database ID: %s\n"
+"Problem: The group capacity is lower than zero\n"
+"Solution: Set the group capacity to 0 or more\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_assignment.py:0
 #, python-format
 msgid ""
@@ -123,6 +134,30 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Reload the number of students from the enrollments\n"
+"Database ID: %s\n"
+"Problem: Manpower planning is not in draft or has no school or academic\n"
+"year\n"
+"Solution: Select a school and an academic year on a draft manpower\n"
+"planning before the reload\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/school.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save school\n"
+"Database ID: %s\n"
+"Problem: The MPP special needs job position is not a teacher job position\n"
+"Solution: Select a job position of a teacher job family\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/school.py:0
 #, python-format
 msgid ""
@@ -157,6 +192,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__planning_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_workload__planning_id
 msgid "# Manpower Planning"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
+#, python-format
+msgid "%s (%s), %s: %s groups exist, %s planned"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -276,6 +317,11 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__activity_type_icon
 msgid "Activity Type Icon"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_group_count
+msgid "Actual Groups"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -493,6 +539,11 @@ msgid "Class"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching__load_basis__class
+msgid "Class Group"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__grade_class_id
 msgid ""
 "Class the homeroom teacher is planned for. Selecting it fills the grade."
@@ -648,13 +699,13 @@ msgid "Created on"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__curriculum_id
-msgid "Curriculum"
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__curriculum_line_id
+msgid "Curriculum Line"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__curriculum_line_id
-msgid "Curriculum Line"
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__curriculum_ids
+msgid "Curriculums"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -707,6 +758,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school_curriculum_line__display_name
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school_homeroom__display_name
 msgid "Display Name"
 msgstr ""
@@ -1057,6 +1109,34 @@ msgid "Grade the subject is taught on."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__group_capacity
+msgid "Group Capacity"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__realization_state__group_count_changed
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
+msgid "Group Count Changed"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__group_count_warning
+msgid "Group Count Warning"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Groups not formed yet"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
+#, python-format
+msgid "Groups without plan"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__homeroom_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__homeroom_id
 msgid "Homeroom"
@@ -1217,6 +1297,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school_curriculum_line__id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school_homeroom__id
 msgid "ID"
 msgstr ""
@@ -1261,6 +1342,22 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__job_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__job_id
 msgid "Job Position"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__job_id
+msgid ""
+"Job position of the line, taken from the school of the manpower planning: "
+"the special needs teacher job position for a subject class group chosen by "
+"individual students, when the school has one, otherwise the teacher job "
+"position."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_special_needs_job_id
+msgid ""
+"Job position of the teachers of subject class groups that individual "
+"students take. When empty, the teacher job position is used."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1315,6 +1412,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school_curriculum_line____last_update
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school_homeroom____last_update
 msgid "Last Modified on"
 msgstr ""
@@ -1372,6 +1470,11 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__load_basis
+msgid "Load Basis"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_binpres_academic_type_id
 msgid "MPP Academic Coaching Type"
 msgstr ""
@@ -1394,6 +1497,11 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_picket_type_id
 msgid "MPP Picket Type"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_special_needs_job_id
+msgid "MPP Special Needs Teacher Job Position"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1578,6 +1686,13 @@ msgid "Messages"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__group_capacity
+msgid ""
+"Most students of one subject class group. 0 means all the students are in "
+"one group. It cannot be negative."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr ""
@@ -1677,6 +1792,11 @@ msgid "Number of Classes"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__group_count
+msgid "Number of Groups"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__class_count
 msgid ""
 "Number of classes handled by the coaching or the extracurricular activity."
@@ -1707,6 +1827,20 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__message_has_error_counter
 msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_group_count
+msgid ""
+"Number of subject class groups of the term that have an active main teacher."
+" It is zero on a class row."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__plan_group_count
+msgid ""
+"Number of subject class groups the planning plans for the subject and grade."
+" It is zero on a class row."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1815,6 +1949,11 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__plan_group_count
+msgid "Planned Groups"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__plan_weekly_hours
 msgid "Planned Hours"
 msgstr ""
@@ -1829,6 +1968,13 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__position
 msgid "Position"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__student_count
+msgid ""
+"Projected number of students taking the subject. Used by a Subject Class "
+"Group line. It can be overwritten."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1867,6 +2013,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__state__reject
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_workload__state__reject
 msgid "Rejected"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
+msgid "Reload from Enrollment"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1919,8 +2070,10 @@ msgstr ""
 msgid ""
 "Result of the comparison, the first matching rule wins: Vacant Plan, the "
 "planned line has no teacher; Unplanned, assigned but not planned; Not "
-"Realized, planned but not assigned; Teacher Changed, another employee "
-"teaches; Hours Changed, the weekly hours differ; Match, nothing differs."
+"Realized, planned but not assigned; Group Count Changed, the number of "
+"groups with a main teacher differs from the planned number; Teacher Changed,"
+" another employee teaches; Hours Changed, the weekly hours differ; Match, "
+"nothing differs."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -1964,6 +2117,11 @@ msgid "School Branch"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model,name:ssi_hr_manpower_planning_school.model_school_curriculum_line
+msgid "School Curriculum Line"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model,name:ssi_hr_manpower_planning_school.model_school_homeroom
 msgid "School Homeroom"
 msgstr ""
@@ -1976,10 +2134,11 @@ msgid "School Recap"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__curriculum_id
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__curriculum_ids
 msgid ""
-"School curriculum this manpower planning follows. It is filled with the open"
-" curriculum of the school and can be emptied. Optional."
+"School curriculums this manpower planning follows, one per grade. They are "
+"filled with all the open curriculums of the school for the academic year and"
+" can be removed. Optional."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -2104,6 +2263,18 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__student_count
+msgid "Students"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__group_count
+msgid ""
+"Students divided by the group capacity, rounded up. It can be overwritten "
+"until the students or the capacity change."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__subject_id
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__subject_id
@@ -2115,6 +2286,16 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
 #, python-format
 msgid "Subject"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching__load_basis__group
+msgid "Subject Class Group"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__study_group_ids
+msgid "Subject Class Groups"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -2134,6 +2315,13 @@ msgid "Subject Realization Count"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__study_group_ids
+msgid ""
+"Subject class groups the teaching assignments of this line were generated "
+"for."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__subject_id
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__subject_id
 msgid "Subject that is planned or actually taught."
@@ -2147,6 +2335,13 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_need__subject_id
 msgid "Subject the teacher need is recapped for."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__group_count_warning
+msgid ""
+"Subjects whose planned number of groups is lower than the subject class "
+"groups that already exist in a semester of the academic year. It only warns."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -2212,13 +2407,6 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__teacher_realization_count
 msgid "Teacher Realization Count"
-msgstr ""
-
-#. module: ssi_hr_manpower_planning_school
-#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__job_id
-msgid ""
-"Teacher job position of the school of the manpower planning. It follows the "
-"school setting."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -2592,7 +2780,9 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__total_weekly_hours
-msgid "Weekly hours per class multiplied by the number of classes."
+msgid ""
+"Weekly hours per class multiplied by the number of classes, or by the number"
+" of groups for a Subject Class Group line."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
@@ -2607,6 +2797,13 @@ msgstr ""
 msgid ""
 "Weekly picket hours actually done. It stays zero until a module that records"
 " the picket duty adds its source."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__load_basis
+msgid ""
+"What the weekly hours are multiplied by: the classes selected on the line, "
+"or the number of subject class groups."
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
