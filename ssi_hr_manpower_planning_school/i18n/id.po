@@ -7,8 +7,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-26 00:00+0000\n"
-"PO-Revision-Date: 2026-11-26 00:00+0000\n"
-"Last-Translator: \n"
+"PO-Revision-Date: 2026-12-23 11:29+0000\n"
+"Last-Translator: \"Claude (MCP Weblate)\" <claude-tutur@tutur.undagi.io>\n"
 "Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-hr-"
 "manpower-14/ssi_hr_manpower_planning_school/id/>\n"
 "Language: id\n"
@@ -16,6 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/wizards/apply_homeroom_teacher.py:0
@@ -105,19 +106,12 @@ msgstr ""
 "Konteks: Membuat atau mengubah baris rencana penugasan mengajar\n"
 "ID Basis Data: %s\n"
 "Masalah: Jam per minggu final lebih kecil dari nol\n"
-"Solusi: Kurangi jam koreksi yang negatif agar jam per minggu final bernilai "
-"nol atau lebih\n"
+"Solusi: Kurangi jam koreksi yang negatif agar jam per minggu final\n"
+"bernilai nol atau lebih\n"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_teaching.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Context: Create or update a teaching assignment plan line\n"
-#| "Database ID: %s\n"
-#| "Problem: The final weekly hours are lower than zero\n"
-#| "Solution: Reduce the negative correction hours so that the final weekly\n"
-#| "hours are zero or more\n"
+#, python-format
 msgid ""
 "\n"
 "Context: Create or update a teaching assignment plan line\n"
@@ -128,9 +122,8 @@ msgstr ""
 "\n"
 "Konteks: Membuat atau mengubah baris rencana penugasan mengajar\n"
 "ID Basis Data: %s\n"
-"Masalah: Jam per minggu final lebih kecil dari nol\n"
-"Solusi: Kurangi jam koreksi yang negatif agar jam per minggu final bernilai "
-"nol atau lebih\n"
+"Masalah: Kapasitas kelompok belajar lebih kecil dari nol\n"
+"Solusi: Atur kapasitas kelompok belajar menjadi 0 atau lebih\n"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_assignment.py:0
@@ -165,8 +158,8 @@ msgstr ""
 "Konteks: Membuat atau mengubah baris rencana penugasan tambahan\n"
 "ID Basis Data: %s\n"
 "Masalah: Jam final lebih kecil dari nol\n"
-"Solusi: Kurangi jam koreksi yang negatif agar jam final bernilai nol atau "
-"lebih\n"
+"Solusi: Kurangi jam koreksi yang negatif agar jam final\n"
+"bernilai nol atau lebih\n"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
@@ -215,16 +208,7 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Context: Generate homeroom teacher rows\n"
-#| "Database ID: %s\n"
-#| "Problem: Manpower planning is not in draft, has no school or academic\n"
-#| "year, or the school has no homeroom teacher assignment type\n"
-#| "Solution: Select a school and an academic year on a draft manpower\n"
-#| "planning, and set the MPP Homeroom Teacher Type on the school before\n"
-#| "the generation\n"
+#, python-format
 msgid ""
 "\n"
 "Context: Reload the number of students from the enrollments\n"
@@ -235,24 +219,17 @@ msgid ""
 "planning before the reload\n"
 msgstr ""
 "\n"
-"Konteks: Membuat baris wali kelas\n"
+"Konteks: Memuat ulang jumlah siswa dari pendaftaran\n"
 "ID Basis Data: %s\n"
-"Masalah: Perencanaan tenaga kerja tidak berstatus draf, tidak memiliki "
+"Masalah: Perencanaan tenaga kerja tidak berstatus draf atau tidak memiliki "
 "sekolah atau tahun\n"
-"ajaran, atau sekolah tidak memiliki jenis penugasan wali kelas\n"
-"Solusi: Pilih sekolah dan tahun ajaran pada perencanaan tenaga\n"
-"kerja berstatus draf, dan atur Jenis Wali Kelas MPP pada sekolah sebelum\n"
-"pembuatan baris\n"
+"ajaran\n"
+"Solusi: Pilih sekolah dan tahun ajaran pada perencanaan tenaga kerja\n"
+"berstatus draf sebelum memuat ulang\n"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/school.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Context: Save school\n"
-#| "Database ID: %s\n"
-#| "Problem: The MPP teacher job position is not a teacher job position\n"
-#| "Solution: Select a job position of a teacher job family\n"
+#, python-format
 msgid ""
 "\n"
 "Context: Save school\n"
@@ -263,7 +240,7 @@ msgstr ""
 "\n"
 "Konteks: Menyimpan sekolah\n"
 "ID Basis Data: %s\n"
-"Masalah: Jabatan guru MPP bukan jabatan guru\n"
+"Masalah: Jabatan guru kebutuhan khusus MPP bukan jabatan guru\n"
 "Solusi: Pilih jabatan dari rumpun jabatan guru\n"
 
 #. module: ssi_hr_manpower_planning_school
@@ -317,7 +294,7 @@ msgstr "# Perencanaan Tenaga Kerja"
 #: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning.py:0
 #, python-format
 msgid "%s (%s), %s: %s groups exist, %s planned"
-msgstr ""
+msgstr "%s (%s), %s: %s kelompok belajar ada, %s direncanakan"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_assignment_type__category__binpres_academic
@@ -447,10 +424,8 @@ msgstr "Ikon Jenis Aktivitas"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_group_count
-#, fuzzy
-#| msgid "Actual Hours"
 msgid "Actual Groups"
-msgstr "Jam Realisasi"
+msgstr "Kelompok Belajar Realisasi"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_weekly_hours
@@ -683,10 +658,8 @@ msgstr "Kelas"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching__load_basis__class
-#, fuzzy
-#| msgid "Class"
 msgid "Class Group"
-msgstr "Kelas"
+msgstr "Rombel"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__grade_class_id
@@ -855,8 +828,6 @@ msgstr "Baris Kurikulum"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__curriculum_ids
-#, fuzzy
-#| msgid "Curriculum"
 msgid "Curriculums"
 msgstr "Kurikulum"
 
@@ -1295,33 +1266,30 @@ msgstr "Tingkat tempat mata pelajaran diajarkan."
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__group_capacity
 msgid "Group Capacity"
-msgstr ""
+msgstr "Kapasitas Kelompok Belajar"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching_realization__realization_state__group_count_changed
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_teaching_realization_view_search
-#, fuzzy
-#| msgid "Hours Changed"
 msgid "Group Count Changed"
-msgstr "Jam Berubah"
+msgstr "Jumlah Kelompok Belajar Berubah"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__group_count_warning
 msgid "Group Count Warning"
-msgstr ""
+msgstr "Peringatan Jumlah Kelompok Belajar"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
 #, python-format
 msgid "Groups not formed yet"
-msgstr ""
+msgstr "Kelompok belajar belum dibentuk"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/wizards/generate_teaching_assignment.py:0
-#, fuzzy, python-format
-#| msgid "Homeroom Without Plan"
+#, python-format
 msgid "Groups without plan"
-msgstr "Rombel Tanpa Rencana"
+msgstr "Kelompok belajar tanpa rencana"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom__homeroom_id
@@ -1548,6 +1516,10 @@ msgid ""
 "individual students, when the school has one, otherwise the teacher job "
 "position."
 msgstr ""
+"Jabatan pada baris ini, diambil dari sekolah pada perencanaan tenaga kerja: "
+"jabatan guru kebutuhan khusus untuk kelompok belajar mata pelajaran yang "
+"dipilih siswa secara individual, bila sekolah memilikinya; bila tidak, "
+"jabatan guru."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_special_needs_job_id
@@ -1555,6 +1527,8 @@ msgid ""
 "Job position of the teachers of subject class groups that individual "
 "students take. When empty, the teacher job position is used."
 msgstr ""
+"Jabatan guru untuk kelompok belajar mata pelajaran yang diambil siswa secara "
+"individual. Bila kosong, jabatan guru yang dipakai."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_school__manpower_teacher_job_id
@@ -1677,10 +1651,8 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__load_basis
-#, fuzzy
-#| msgid "Hour Basis"
 msgid "Load Basis"
-msgstr "Dasar Jam"
+msgstr "Dasar Beban"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_binpres_academic_type_id
@@ -1709,10 +1681,8 @@ msgstr "Jenis Piket MPP"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_special_needs_job_id
-#, fuzzy
-#| msgid "MPP Teacher Job Position"
 msgid "MPP Special Needs Teacher Job Position"
-msgstr "Jabatan Guru MPP"
+msgstr "Jabatan Guru Kebutuhan Khusus MPP"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_school__manpower_teacher_job_id
@@ -1920,6 +1890,8 @@ msgid ""
 "Most students of one subject class group. 0 means all the students are in "
 "one group. It cannot be negative."
 msgstr ""
+"Jumlah siswa terbanyak dalam satu kelompok belajar mata pelajaran. 0 berarti "
+"semua siswa berada dalam satu kelompok belajar. Tidak boleh negatif."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_assignment_type__my_activity_date_deadline
@@ -2022,10 +1994,8 @@ msgstr "Jumlah Kelas"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__group_count
-#, fuzzy
-#| msgid "Number of errors"
 msgid "Number of Groups"
-msgstr "Jumlah kesalahan"
+msgstr "Jumlah Kelompok Belajar"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__class_count
@@ -2068,19 +2038,17 @@ msgid ""
 "Number of subject class groups of the term that have an active main teacher. "
 "It is zero on a class row."
 msgstr ""
+"Jumlah kelompok belajar mata pelajaran pada semester yang memiliki guru "
+"utama aktif. Bernilai nol pada baris kelas."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__plan_group_count
-#, fuzzy
-#| msgid ""
-#| "Number of subject realization rows of this planning, one per subject and "
-#| "academic term."
 msgid ""
 "Number of subject class groups the planning plans for the subject and grade. "
 "It is zero on a class row."
 msgstr ""
-"Jumlah baris realisasi mata pelajaran pada perencanaan ini, satu per mata "
-"pelajaran dan semester."
+"Jumlah kelompok belajar mata pelajaran yang direncanakan perencanaan ini "
+"untuk mata pelajaran dan tingkat tersebut. Bernilai nol pada baris kelas."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__subject_realization_count
@@ -2199,10 +2167,8 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__plan_group_count
-#, fuzzy
-#| msgid "Planned Hours"
 msgid "Planned Groups"
-msgstr "Jam Rencana"
+msgstr "Kelompok Belajar Rencana"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__plan_weekly_hours
@@ -2227,6 +2193,8 @@ msgid ""
 "Projected number of students taking the subject. Used by a Subject Class "
 "Group line. It can be overwritten."
 msgstr ""
+"Proyeksi jumlah siswa yang mengambil mata pelajaran ini. Dipakai oleh baris "
+"Kelompok Belajar Mata Pelajaran. Dapat ditimpa."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__quantity_needed
@@ -2271,7 +2239,7 @@ msgstr "Ditolak"
 #. module: ssi_hr_manpower_planning_school
 #: model_terms:ir.ui.view,arch_db:ssi_hr_manpower_planning_school.manpower_planning_view_form
 msgid "Reload from Enrollment"
-msgstr ""
+msgstr "Muat Ulang dari Pendaftaran"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_apply_homeroom_teacher__result_summary
@@ -2329,12 +2297,6 @@ msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__realization_state
-#, fuzzy
-#| msgid ""
-#| "Result of the comparison, the first matching rule wins: Vacant Plan, the "
-#| "planned line has no teacher; Unplanned, assigned but not planned; Not "
-#| "Realized, planned but not assigned; Teacher Changed, another employee "
-#| "teaches; Hours Changed, the weekly hours differ; Match, nothing differs."
 msgid ""
 "Result of the comparison, the first matching rule wins: Vacant Plan, the "
 "planned line has no teacher; Unplanned, assigned but not planned; Not "
@@ -2346,8 +2308,10 @@ msgstr ""
 "Hasil perbandingan, aturan pertama yang cocok yang berlaku: Rencana Kosong, "
 "baris rencana tidak memiliki guru; Tidak Direncanakan, ditugaskan tetapi "
 "tidak direncanakan; Belum Terealisasi, direncanakan tetapi tidak ditugaskan; "
-"Guru Berubah, karyawan lain yang mengajar; Jam Berubah, jam per minggu "
-"berbeda; Sesuai, tidak ada yang berbeda."
+"Jumlah Kelompok Belajar Berubah, jumlah kelompok belajar yang memiliki guru "
+"utama berbeda dari jumlah yang direncanakan; Guru Berubah, karyawan lain "
+"yang mengajar; Jam Berubah, jam per minggu berbeda; Sesuai, tidak ada yang "
+"berbeda."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_assignment__position
@@ -2393,10 +2357,8 @@ msgstr "Cabang Sekolah"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model,name:ssi_hr_manpower_planning_school.model_school_curriculum_line
-#, fuzzy
-#| msgid "Curriculum Line"
 msgid "School Curriculum Line"
-msgstr "Baris Kurikulum"
+msgstr "Baris Kurikulum Sekolah"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model,name:ssi_hr_manpower_planning_school.model_school_homeroom
@@ -2412,17 +2374,14 @@ msgstr "Rekap Sekolah"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning__curriculum_ids
-#, fuzzy
-#| msgid ""
-#| "School curriculum this manpower planning follows. It is filled with the "
-#| "open curriculum of the school and can be emptied. Optional."
 msgid ""
 "School curriculums this manpower planning follows, one per grade. They are "
 "filled with all the open curriculums of the school for the academic year and "
 "can be removed. Optional."
 msgstr ""
-"Kurikulum sekolah yang diikuti perencanaan tenaga kerja ini. Diisi dengan "
-"kurikulum terbuka milik sekolah dan dapat dikosongkan. Opsional."
+"Kurikulum sekolah yang diikuti perencanaan tenaga kerja ini, satu per "
+"tingkat. Diisi dengan semua kurikulum terbuka milik sekolah untuk tahun "
+"ajaran ini dan dapat dihapus. Opsional."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_homeroom_realization__homeroom_id
@@ -2560,7 +2519,7 @@ msgstr ""
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__student_count
 msgid "Students"
-msgstr ""
+msgstr "Siswa"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__group_count
@@ -2568,6 +2527,8 @@ msgid ""
 "Students divided by the group capacity, rounded up. It can be overwritten "
 "until the students or the capacity change."
 msgstr ""
+"Jumlah siswa dibagi kapasitas kelompok belajar, dibulatkan ke atas. Dapat "
+"ditimpa sampai jumlah siswa atau kapasitasnya berubah."
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
@@ -2586,12 +2547,12 @@ msgstr "Mata Pelajaran"
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_teaching__load_basis__group
 msgid "Subject Class Group"
-msgstr ""
+msgstr "Kelompok Belajar Mata Pelajaran"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__study_group_ids
 msgid "Subject Class Groups"
-msgstr ""
+msgstr "Kelompok Belajar Mata Pelajaran"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning__subject_need_ids
@@ -2611,12 +2572,11 @@ msgstr "Jumlah Realisasi Mata Pelajaran"
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__study_group_ids
-#, fuzzy
-#| msgid "Academic term (semester) the teaching assignments are made for."
 msgid ""
 "Subject class groups the teaching assignments of this line were generated "
 "for."
-msgstr "Semester tempat penugasan mengajar dibuat."
+msgstr ""
+"Kelompok belajar mata pelajaran tempat penugasan mengajar baris ini dibuat."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_subject_realization__subject_id
@@ -2640,6 +2600,9 @@ msgid ""
 "Subjects whose planned number of groups is lower than the subject class "
 "groups that already exist in a semester of the academic year. It only warns."
 msgstr ""
+"Mata pelajaran yang jumlah kelompok belajar rencananya lebih kecil daripada "
+"kelompok belajar mata pelajaran yang sudah ada pada satu semester di tahun "
+"ajaran ini. Hanya berupa peringatan."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teacher_realization__total_plan_hours
@@ -3117,12 +3080,12 @@ msgstr "Jam per minggu dari baris mengajar yang diajar pegawai."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__total_weekly_hours
-#, fuzzy
-#| msgid "Weekly hours per class multiplied by the number of classes."
 msgid ""
 "Weekly hours per class multiplied by the number of classes, or by the number "
 "of groups for a Subject Class Group line."
-msgstr "Jam per minggu per kelas dikalikan jumlah kelas."
+msgstr ""
+"Jam per minggu per kelas dikalikan jumlah kelas, atau jumlah kelompok "
+"belajar untuk baris Kelompok Belajar Mata Pelajaran."
 
 #. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__plan_weekly_hours
@@ -3148,6 +3111,8 @@ msgid ""
 "What the weekly hours are multiplied by: the classes selected on the line, "
 "or the number of subject class groups."
 msgstr ""
+"Pengali jam per minggu: kelas yang dipilih pada baris, atau jumlah kelompok "
+"belajar mata pelajaran."
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
