@@ -40,16 +40,19 @@ class ManpowerPlanning(models.Model):
         help="Academic year this manpower planning is made for. "
         "Selecting it fills the planning period.",
     )
-    curriculum_id = fields.Many2one(
-        string="Curriculum",
+    curriculum_ids = fields.Many2many(
+        string="Curriculums",
         comodel_name="school_curriculum",
+        relation="manpower_planning_school_curriculum_rel",
+        column1="planning_id",
+        column2="curriculum_id",
         readonly=True,
         states={"draft": [("readonly", False)]},
-        ondelete="restrict",
-        domain="[('school_id', '=', school_id), ('state', '=', 'open')]",
-        help="School curriculum this manpower planning follows. It is "
-        "filled with the open curriculum of the school and can be "
-        "emptied. Optional.",
+        domain="[('school_id', '=', school_id), ('state', '=', 'open'), "
+        "('academic_year_id', '=?', academic_year_id)]",
+        help="School curriculums this manpower planning follows, one per "
+        "grade. They are filled with all the open curriculums of the "
+        "school for the academic year and can be removed. Optional.",
     )
     teaching_ids = fields.One2many(
         string="Teaching Assignments",
@@ -120,6 +123,14 @@ class ManpowerPlanning(models.Model):
         inverse_name="planning_id",
         readonly=True,
         help="Teacher need recap per subject.",
+    )
+    group_count_warning = fields.Text(
+        string="Group Count Warning",
+        compute="_compute_group_count_warning",
+        compute_sudo=True,
+        help="Subjects whose planned number of groups is lower than the "
+        "subject class groups that already exist in a semester of the "
+        "academic year. It only warns.",
     )
 
     quantity_needed = fields.Integer(
@@ -199,10 +210,80 @@ class ManpowerPlanning(models.Model):
     @api.depends(
         "school_id",
         "academic_year_id",
+        "teaching_ids.subject_id",
+        "teaching_ids.grade_id",
+        "teaching_ids.load_basis",
+        "teaching_ids.group_count",
+    )
+    def _compute_group_count_warning(self):
+        """List the subjects that have more groups than planned."""
+        for record in self:
+            result = False
+            messages = record._get_group_count_warning_messages()
+            if messages:
+                result = "\n".join(messages)
+            record.group_count_warning = result
+
+    def _get_group_count_warning_messages(self):
+        """Build the warning lines of the groups beyond the plan.
+
+        The planned groups of a subject and grade are the sum of the
+        number of groups of the Subject Class Group lines. They are
+        compared with the number of groups that are not cancelled of each
+        semester of the academic year.
+
+        :return: one translated sentence per subject, grade and semester
+            with more groups than planned; empty when there is none
+        :rtype: list
+        """
+        self.ensure_one()
+        lines = self.teaching_ids.filtered(lambda r: r.load_basis == "group")
+        if not (self.school_id and self.academic_year_id and lines):
+            return []
+        planned = {}
+        for line in lines:
+            key = (line.subject_id, line.grade_id)
+            planned[key] = planned.get(key, 0) + line.group_count
+        groups = (
+            self.env["school_study_group"]
+            .sudo()
+            .search(
+                [
+                    ("school_id", "=", self.school_id.id),
+                    ("academic_year_id", "=", self.academic_year_id.id),
+                    ("state", "!=", "cancel"),
+                ]
+            )
+        )
+        messages = []
+        for (subject, grade), count in planned.items():
+            existing = groups.filtered(
+                lambda r: r.subject_id == subject and r.grade_id == grade
+            )
+            for term in existing.mapped("academic_term_id"):
+                number = len(existing.filtered(lambda r: r.academic_term_id == term))
+                if number > count:
+                    messages.append(
+                        _("%s (%s), %s: %s groups exist, %s planned")
+                        % (
+                            subject.display_name,
+                            grade.display_name,
+                            term.display_name,
+                            number,
+                            count,
+                        )
+                    )
+        return messages
+
+    @api.depends(
+        "school_id",
+        "academic_year_id",
         "teaching_ids",
         "teaching_ids.employee_id",
         "teaching_ids.grade_class_ids",
         "teaching_ids.weekly_hours",
+        "teaching_ids.load_basis",
+        "teaching_ids.group_count",
     )
     def _compute_teaching_realization_count(self):
         """Count the teaching realization rows that are not a match.
@@ -341,32 +422,36 @@ class ManpowerPlanning(models.Model):
         if self.academic_year_id:
             self.date_end = self.academic_year_id.date_end
 
-    @api.onchange("school_id")
-    def onchange_curriculum_id(self):
-        """Fill the curriculum with the open curriculum of the school.
+    @api.onchange("school_id", "academic_year_id")
+    def onchange_curriculum_ids(self):
+        """Fill the curriculums with the open curriculums of the school.
 
-        The curriculum is emptied when the school has no open curriculum
-        or when the school is cleared.
+        All the open curriculums are taken, one per grade, limited to the
+        academic year of the planning when it is set. The field is emptied
+        when the school has no open curriculum or the school is cleared.
         """
-        self.curriculum_id = False
+        self.curriculum_ids = False
         if self.school_id:
-            curriculum = self.env["school_curriculum"].search(
-                self._get_curriculum_criteria(), limit=1
+            self.curriculum_ids = self.env["school_curriculum"].search(
+                self._get_curriculum_criteria()
             )
-            self.curriculum_id = curriculum
 
     def _get_curriculum_criteria(self):
-        """Build the domain of the curriculum a school planning follows.
+        """Build the domain of the curriculums a school planning follows.
 
         Extension point: override to narrow or widen the choice.
 
-        :return: search domain of the open curriculum of the school
+        :return: search domain of the open curriculums of the school,
+            limited to the academic year of the planning when it is set
         """
         self.ensure_one()
-        return [
+        criteria = [
             ("school_id", "=", self.school_id.id),
             ("state", "=", "open"),
         ]
+        if self.academic_year_id:
+            criteria.append(("academic_year_id", "=", self.academic_year_id.id))
+        return criteria
 
     def action_generate_teaching_assignment(self):
         """Open the wizard that generates teaching assignments.
@@ -466,7 +551,7 @@ class ManpowerPlanning(models.Model):
         """Add teaching lines from the lines of the curriculum.
 
         Triggered by the **Generate from Curriculum** button of a draft
-        planning that has a curriculum. Subjects of a grade that already
+        planning that has curriculums. Subjects of a grade that already
         have a teaching line are kept as they are, so the button can be
         clicked again safely. Curriculum lines of 0 JP are skipped.
 
@@ -476,14 +561,17 @@ class ManpowerPlanning(models.Model):
             record._generate_teaching_from_curriculum()
 
     def _generate_teaching_from_curriculum(self):
-        """Create one teaching line per curriculum line of the planning.
+        """Create one teaching line per curriculum line of the curriculums.
 
-        The line takes the subject, the grade and the weekly hours of the
-        curriculum line, and the classes of the school with that grade.
+        The line takes the subject, the grade and the manpower weekly hours
+        of the curriculum line, and the classes of the school with that
+        grade. A subject that students choose gets one Subject Class Group
+        line with the projected number of students and no class.
         The teacher is left empty, so the new line is vacant. A subject
         and grade that already has a teaching line is skipped, and so is
-        a grade without a class in the school and a curriculum line
-        without weekly hours (0 JP). Existing lines are never changed or
+        a grade without a class in the school (Class Group lines only) and
+        a curriculum line without weekly hours (0 JP). Existing lines,
+        including the number of students and groups, are never changed or
         removed.
 
         :raises UserError: when the planning is not a draft or has no
@@ -504,16 +592,17 @@ generation
         class_model = self.env["school_grade_class"]
         teaching_model = self.env["manpower_planning_teaching"]
         done = {(x.subject_id.id, x.grade_id.id) for x in self.teaching_ids}
-        for line in self.curriculum_id.line_ids:
+        done_lines = self.teaching_ids.mapped("curriculum_line_id")
+        for line in self.curriculum_ids.mapped("line_ids"):
             if not self._check_generate_teaching_line_condition(line):
                 continue
             key = (line.subject_id.id, line.grade_id.id)
-            if key in done:
+            if key in done or line in done_lines:
                 continue
             grade_classes = class_model.search(
                 self._get_curriculum_class_criteria(line)
             )
-            if not grade_classes:
+            if not grade_classes and self._get_curriculum_load_basis(line) == "class":
                 continue
             teaching_model.create(
                 self._prepare_teaching_from_curriculum_data(line, grade_classes)
@@ -523,11 +612,11 @@ generation
     def _check_generate_teaching_condition(self):
         """Tell whether the planning is a draft with a curriculum.
 
-        :return: True when the planning is in draft and has a
+        :return: True when the planning is in draft and has at least one
             curriculum; never raises
         """
         self.ensure_one()
-        return self.state == "draft" and bool(self.curriculum_id)
+        return self.state == "draft" and bool(self.curriculum_ids)
 
     def _check_generate_teaching_line_condition(self, line):
         """Tell whether a curriculum line gets a teaching line.
@@ -535,11 +624,25 @@ generation
         Extension point: override to skip more curriculum lines.
 
         :param line: a ``school_curriculum_line`` record
-        :return: True when the curriculum line has weekly hours; a line
-            of 0 JP, such as guidance counseling, gives False
+        :return: True when the curriculum line has manpower weekly hours;
+            a line of 0 JP, such as guidance counseling, gives False
         """
         self.ensure_one()
-        return line.weekly_hours > 0
+        return line._get_manpower_weekly_hours() > 0
+
+    def _get_curriculum_load_basis(self, line):
+        """Return the load basis of the teaching line of a curriculum line.
+
+        :param line: a ``school_curriculum_line`` record
+        :return: ``group`` when the students choose the subject (religion,
+            student or individual selection basis), otherwise ``class``
+        :rtype: str
+        """
+        self.ensure_one()
+        basis = line._get_category_rule().selection_basis
+        if basis in ("religion", "student", "individual"):
+            return "group"
+        return "class"
 
     def _get_curriculum_class_criteria(self, line):
         """Build the domain of the classes taught for a curriculum line.
@@ -548,9 +651,12 @@ generation
 
         :param line: a ``school_curriculum_line`` record
         :return: search domain of the classes of the planning school
-            that have the grade of the curriculum line
+            that have the grade of the curriculum line; it matches no
+            class for a Subject Class Group line
         """
         self.ensure_one()
+        if self._get_curriculum_load_basis(line) == "group":
+            return [("id", "=", False)]
         return [
             ("school_id", "=", self.school_id.id),
             ("grade_id", "=", line.grade_id.id),
@@ -566,14 +672,148 @@ generation
         :return: dict of ``manpower_planning_teaching`` values
         """
         self.ensure_one()
-        return {
+        result = {
             "planning_id": self.id,
             "subject_id": line.subject_id.id,
             "grade_id": line.grade_id.id,
             "grade_class_ids": [(6, 0, grade_classes.ids)],
-            "weekly_hours": line.weekly_hours,
+            "weekly_hours": line._get_manpower_weekly_hours(),
             "curriculum_line_id": line.id,
+            "load_basis": self._get_curriculum_load_basis(line),
         }
+        if result["load_basis"] == "group":
+            result.update(
+                {
+                    "student_count": self._get_projected_student_count(line),
+                    "group_capacity": line._get_category_rule().group_capacity,
+                }
+            )
+        return result
+
+    def _get_projected_student_count(self, line):
+        """Project the number of students of a subject class group line.
+
+        The students of the grade below in the last semester of the
+        previous academic year are counted: the students of the subject
+        chosen (students and individual rules) or the students of the
+        religion of the subject (religion rules).
+
+        :param line: a ``school_curriculum_line`` record
+        :return: the projected number of students, 0 for the first grade
+            or when there is no data
+        :rtype: int
+        """
+        self.ensure_one()
+        grade = line.grade_id.previous_grade_id
+        year = self.env["school_academic_year"].search(
+            [("date_start", "<", self.academic_year_id.date_start)],
+            order="date_start desc, id desc",
+            limit=1,
+        )
+        if not (grade and self.academic_year_id and year):
+            return 0
+        term = self.env["school_academic_term"].search(
+            [("year_id", "=", year.id)], order="date_start desc, id desc", limit=1
+        )
+        if not term:
+            return 0
+        if line._get_category_rule().selection_basis == "religion":
+            religion = line.subject_id.religion_id
+            enrollments = self.env["school_enrollment"].search(
+                [
+                    ("school_id", "=", self.school_id.id),
+                    ("academic_term_id", "=", term.id),
+                    ("grade_id", "=", grade.id),
+                    ("state", "in", ["open", "done"]),
+                ]
+            )
+            students = enrollments.mapped("student_id")
+            return len(students.filtered(lambda r: r.religion_id == religion))
+        choices = self._get_subject_choices(line.subject_id, grade, term)
+        return len(choices.mapped("student_id"))
+
+    def _get_subject_choices(self, subject, grade, terms):
+        """Find the subject choices of the students of a grade.
+
+        :param subject: the ``school_subject`` chosen
+        :param grade: the ``school_grade`` of the enrollments
+        :param terms: the ``school_academic_term`` records
+        :return: the ``school_enrollment_subject`` records of the open or
+            done enrollments of the planning school that are not excluded
+        :rtype: recordset
+        """
+        self.ensure_one()
+        return self.env["school_enrollment_subject"].search(
+            [
+                ("subject_id", "=", subject.id),
+                ("excluded", "=", False),
+                ("enrollment_id.school_id", "=", self.school_id.id),
+                ("enrollment_id.grade_id", "=", grade.id),
+                ("enrollment_id.academic_term_id", "in", terms.ids),
+                ("enrollment_id.state", "in", ["open", "done"]),
+            ]
+        )
+
+    def action_reload_student_count(self):
+        """Count the students of the group lines from the enrollments.
+
+        Triggered by the **Reload from Enrollment** button of a draft
+        planning that has a school and an academic year. The number of
+        students of every Subject Class Group line is overwritten with the
+        choices of the students of the academic year of the planning.
+
+        :return: nothing; the lines on the Teaching tab are updated
+        """
+        for record in self.sudo():
+            record._reload_student_count()
+
+    def _reload_student_count(self):
+        """Overwrite the students of every Subject Class Group line.
+
+        The students of a subject are counted per semester of the academic
+        year and the highest count is taken.
+
+        :raises UserError: when the planning is not a draft with a school
+            and an academic year
+        """
+        self.ensure_one()
+        if not self._check_reload_student_count_condition():
+            error_message = (
+                _(
+                    """
+Context: Reload the number of students from the enrollments
+Database ID: %s
+Problem: Manpower planning is not in draft or has no school or academic
+year
+Solution: Select a school and an academic year on a draft manpower
+planning before the reload
+"""
+                )
+                % (self.id,)
+            )
+            raise UserError(error_message)
+        terms = self.env["school_academic_term"].search(
+            [("year_id", "=", self.academic_year_id.id)]
+        )
+        for line in self.teaching_ids.filtered(lambda r: r.load_basis == "group"):
+            counts = [
+                len(
+                    self._get_subject_choices(
+                        line.subject_id, line.grade_id, term
+                    ).mapped("student_id")
+                )
+                for term in terms
+            ]
+            line.student_count = max(counts or [0])
+
+    def _check_reload_student_count_condition(self):
+        """Tell whether the students of the planning can be reloaded.
+
+        :return: True when the planning is in draft and has a school and
+            an academic year; never raises
+        """
+        self.ensure_one()
+        return bool(self.state == "draft" and self.school_id and self.academic_year_id)
 
     def action_generate_homeroom_rows(self):
         """Add homeroom teacher rows, one per class and term.

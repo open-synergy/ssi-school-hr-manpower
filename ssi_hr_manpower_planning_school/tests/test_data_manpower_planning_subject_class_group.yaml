@@ -1,0 +1,1437 @@
+# T-01: setup replays per scenario, so every unique code is counted.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "MPP Group Grade Type"
+        code: "EVAL: 'MPPGRT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create job grade category"
+      action: "create"
+      model: "hr.job_grade_category"
+      save_as: "grade_cat"
+      values:
+        name: "MPP Group Category"
+        code: "EVAL: 'MPPGRJC%d' % env['hr.job_grade_category'].search_count([])"
+    - step: "Create job grade a"
+      action: "create"
+      model: "hr.job_grade"
+      save_as: "job_grade_a"
+      values:
+        name: "MPP Group Grade a"
+        code: "EVAL: 'MPPGRJa%d' % env['hr.job_grade'].search_count([])"
+        sequence: 10
+        category_id: "REC: grade_cat.id"
+    - step: "Create job grade b"
+      action: "create"
+      model: "hr.job_grade"
+      save_as: "job_grade_b"
+      values:
+        name: "MPP Group Grade b"
+        code: "EVAL: 'MPPGRJb%d' % env['hr.job_grade'].search_count([])"
+        sequence: 20
+        category_id: "REC: grade_cat.id"
+    - step: "Create job family grade"
+      action: "create"
+      model: "hr.job_family_grade"
+      save_as: "family_grade"
+      values:
+        name: "MPP Group Family Grade"
+        code: "EVAL: 'MPPGRFG%d' % env['hr.job_family_grade'].search_count([])"
+    - step: "Create the teacher job family"
+      action: "create"
+      model: "hr.job_family"
+      save_as: "family"
+      values:
+        name: "MPP Group Teacher Family"
+        code: "EVAL: 'MPPGRF%d' % env['hr.job_family'].search_count([])"
+        min_job_grade_id: "REC: job_grade_a.id"
+        max_job_grade_id: "REC: job_grade_b.id"
+    - step: "Create the teacher job family level"
+      action: "create"
+      model: "hr.job_family_level"
+      save_as: "level"
+      values:
+        name: "MPP Group Level"
+        code: "EVAL: 'MPPGRL%d' % env['hr.job_family_level'].search_count([])"
+        job_family_id: "REC: family.id"
+        job_family_grade_id: "REC: family_grade.id"
+        min_job_grade_id: "REC: job_grade_a.id"
+        max_job_grade_id: "REC: job_grade_b.id"
+    - step: "Flag the family as a teacher family"
+      action: "write"
+      target: "company"
+      values:
+        teacher_job_family_ids: "EVAL: [(4, registry['family'].id)]"
+    - step: "Create the Teacher job"
+      action: "create"
+      model: "hr.job"
+      save_as: "job_teacher"
+      values:
+        name: "MPP Group Teacher Job"
+        company_id: "REC: company.id"
+        job_family_level_id: "REC: level.id"
+    - step: "Create the Special Needs job"
+      action: "create"
+      model: "hr.job"
+      save_as: "job_special"
+      values:
+        name: "MPP Group Special Needs Job"
+        company_id: "REC: company.id"
+        job_family_level_id: "REC: level.id"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "MPP Group School"
+        code: "EVAL: 'MPPGRS%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+        manpower_teacher_job_id: "REC: job_teacher.id"
+        manpower_special_needs_job_id: "REC: job_special.id"
+    - step: "Create the Previous academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year_prev"
+      values:
+        name: "MPP Group Previous Year"
+        code: "EVAL: 'MPPGRY%d' % env['school_academic_year'].search_count([])"
+        date_start: "2040-07-01"
+        date_end: "2041-06-30"
+    - step: "Create the term of the Previous year"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_prev"
+      values:
+        name: "MPP Group Previous Term"
+        code: "EVAL: 'MPPGRTM%d' % env['school_academic_term'].search_count([])"
+        date_start: "2040-07-01"
+        date_end: "2040-12-31"
+        year_id: "REC: year_prev.id"
+        enrollment_state: "open"
+    - step: "Create the Current academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "MPP Group Current Year"
+        code: "EVAL: 'MPPGRY%d' % env['school_academic_year'].search_count([])"
+        date_start: "2041-07-01"
+        date_end: "2042-06-30"
+    - step: "Create the term of the Current year"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_1"
+      values:
+        name: "MPP Group Current Term"
+        code: "EVAL: 'MPPGRTM%d' % env['school_academic_term'].search_count([])"
+        date_start: "2041-07-01"
+        date_end: "2041-12-31"
+        year_id: "REC: year.id"
+        enrollment_state: "open"
+    - step: "Create grade X"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_x"
+      values:
+        name: "MPP Group Grade X"
+        code: "EVAL: 'MPPGRG%d' % env['school_grade'].search_count([])"
+        sequence: 10
+        type_id: "REC: grade_type.id"
+    - step: "Create grade XI"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_xi"
+      values:
+        name: "MPP Group Grade XI"
+        code: "EVAL: 'MPPGRG%d' % env['school_grade'].search_count([])"
+        sequence: 20
+        type_id: "REC: grade_type.id"
+    - step: "Create class X-1"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_x"
+      values:
+        name: "MPP Group X-1"
+        code: "EVAL: 'MPPGRC%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+    - step: "Create class XI-1"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_xi"
+      values:
+        name: "MPP Group XI-1"
+        code: "EVAL: 'MPPGRC%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_xi.id"
+    - step: "Create religion a"
+      action: "create"
+      model: "res_partner_religion"
+      save_as: "religion_a"
+      values:
+        name: "MPP Group Religion a"
+        code: "EVAL: 'MPPGRRa%d' % env['res_partner_religion'].search_count([])"
+    - step: "Create religion b"
+      action: "create"
+      model: "res_partner_religion"
+      save_as: "religion_b"
+      values:
+        name: "MPP Group Religion b"
+        code: "EVAL: 'MPPGRRb%d' % env['res_partner_religion'].search_count([])"
+    - step: "Create religion c"
+      action: "create"
+      model: "res_partner_religion"
+      save_as: "religion_c"
+      values:
+        name: "MPP Group Religion c"
+        code: "EVAL: 'MPPGRRc%d' % env['res_partner_religion'].search_count([])"
+    - step: "Create subject Mathematics"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_math"
+      values:
+        name: "MPP Group Mathematics"
+        code: "EVAL: 'MPPGRSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
+              - "REC: grade_xi.id"
+    - step: "Create subject Music"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_music"
+      values:
+        name: "MPP Group Music"
+        code: "EVAL: 'MPPGRSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
+              - "REC: grade_xi.id"
+    - step: "Create subject Craft"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_pkk"
+      values:
+        name: "MPP Group Craft"
+        code: "EVAL: 'MPPGRSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
+              - "REC: grade_xi.id"
+    - step: "Create subject Religion A"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_rel_a"
+      values:
+        name: "MPP Group Religion A"
+        code: "EVAL: 'MPPGRSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
+              - "REC: grade_xi.id"
+        religion_id: "REC: religion_a.id"
+    - step: "Create subject Religion B"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_rel_b"
+      values:
+        name: "MPP Group Religion B"
+        code: "EVAL: 'MPPGRSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
+              - "REC: grade_xi.id"
+        religion_id: "REC: religion_b.id"
+    - step: "Create subject Religion C"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_rel_c"
+      values:
+        name: "MPP Group Religion C"
+        code: "EVAL: 'MPPGRSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_x.id"
+              - "REC: grade_xi.id"
+        religion_id: "REC: religion_c.id"
+    - step: "Create curriculum_x"
+      action: "create"
+      model: "school_curriculum"
+      save_as: "curriculum_x"
+      values:
+        title: "MPP Group curriculum_x"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year_prev.id"
+        grade_id: "REC: grade_x.id"
+        effective_start: "2040-07-01"
+        effective_end: "2041-06-30"
+        user_id: "REF: base.user_admin"
+        line_ids:
+          - - 0
+            - 0
+            - subject_id: "REC: subject_math.id"
+              grade_id: "REC: grade_x.id"
+              intracurricular_yearly_hours: 72
+              total_class: 1
+          - - 0
+            - 0
+            - subject_id: "REC: subject_music.id"
+              grade_id: "REC: grade_x.id"
+              intracurricular_yearly_hours: 144
+              total_class: 1
+              category_id: "REF: ssi_school_academic.school_subject_category_elective"
+          - - 0
+            - 0
+            - subject_id: "REC: subject_rel_a.id"
+              grade_id: "REC: grade_x.id"
+              intracurricular_yearly_hours: 108
+              total_class: 1
+              category_id:
+                "REF: ssi_school_academic.school_subject_category_religious_education"
+          - - 0
+            - 0
+            - subject_id: "REC: subject_rel_b.id"
+              grade_id: "REC: grade_x.id"
+              intracurricular_yearly_hours: 108
+              total_class: 1
+              category_id:
+                "REF: ssi_school_academic.school_subject_category_religious_education"
+          - - 0
+            - 0
+            - subject_id: "REC: subject_rel_c.id"
+              grade_id: "REC: grade_x.id"
+              intracurricular_yearly_hours: 108
+              total_class: 1
+              category_id:
+                "REF: ssi_school_academic.school_subject_category_religious_education"
+        category_rule_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade_x.id"
+              category_id: "REF: ssi_school_academic.school_subject_category_elective"
+              rule_type: "choice"
+              selection_basis: "student"
+              min_select: 0
+              max_select: 1
+              group_capacity: 2
+          - - 0
+            - 0
+            - grade_id: "REC: grade_x.id"
+              category_id:
+                "REF: ssi_school_academic.school_subject_category_religious_education"
+              rule_type: "choice"
+              selection_basis: "religion"
+              min_select: 0
+              max_select: 1
+              group_capacity: 20
+    - step: "Confirm curriculum_x"
+      action: "call"
+      target: "curriculum_x"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve curriculum_x"
+      action: "call"
+      target: "curriculum_x"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create curriculum_xi"
+      action: "create"
+      model: "school_curriculum"
+      save_as: "curriculum_xi"
+      values:
+        title: "MPP Group curriculum_xi"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        grade_id: "REC: grade_xi.id"
+        effective_start: "2041-07-01"
+        effective_end: "2042-06-30"
+        user_id: "REF: base.user_admin"
+        line_ids:
+          - - 0
+            - 0
+            - subject_id: "REC: subject_math.id"
+              grade_id: "REC: grade_xi.id"
+              intracurricular_yearly_hours: 72
+              total_class: 1
+          - - 0
+            - 0
+            - subject_id: "REC: subject_music.id"
+              grade_id: "REC: grade_xi.id"
+              intracurricular_yearly_hours: 144
+              total_class: 1
+              category_id: "REF: ssi_school_academic.school_subject_category_elective"
+          - - 0
+            - 0
+            - subject_id: "REC: subject_rel_a.id"
+              grade_id: "REC: grade_xi.id"
+              intracurricular_yearly_hours: 108
+              total_class: 1
+              category_id:
+                "REF: ssi_school_academic.school_subject_category_religious_education"
+          - - 0
+            - 0
+            - subject_id: "REC: subject_rel_b.id"
+              grade_id: "REC: grade_xi.id"
+              intracurricular_yearly_hours: 108
+              total_class: 1
+              category_id:
+                "REF: ssi_school_academic.school_subject_category_religious_education"
+          - - 0
+            - 0
+            - subject_id: "REC: subject_rel_c.id"
+              grade_id: "REC: grade_xi.id"
+              intracurricular_yearly_hours: 108
+              total_class: 1
+              category_id:
+                "REF: ssi_school_academic.school_subject_category_religious_education"
+          - - 0
+            - 0
+            - subject_id: "REC: subject_pkk.id"
+              grade_id: "REC: grade_xi.id"
+              intracurricular_yearly_hours: 72
+              total_class: 1
+              category_id: "REF: ssi_school_academic.school_subject_category_skills"
+        category_rule_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade_xi.id"
+              category_id: "REF: ssi_school_academic.school_subject_category_elective"
+              rule_type: "choice"
+              selection_basis: "student"
+              min_select: 0
+              max_select: 1
+              group_capacity: 2
+          - - 0
+            - 0
+            - grade_id: "REC: grade_xi.id"
+              category_id:
+                "REF: ssi_school_academic.school_subject_category_religious_education"
+              rule_type: "choice"
+              selection_basis: "religion"
+              min_select: 0
+              max_select: 1
+              group_capacity: 20
+          - - 0
+            - 0
+            - grade_id: "REC: grade_xi.id"
+              category_id: "REF: ssi_school_academic.school_subject_category_skills"
+              rule_type: "choice"
+              selection_basis: "individual"
+              min_select: 0
+              max_select: 1
+              group_capacity: 10
+    - step: "Confirm curriculum_xi"
+      action: "call"
+      target: "curriculum_xi"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve curriculum_xi"
+      action: "call"
+      target: "curriculum_xi"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create contact 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_1"
+      values:
+        name: "MPP Group Student 1"
+        religion_id: "REC: religion_a.id"
+    - step: "Create student 1"
+      action: "create"
+      model: "school_student"
+      save_as: "student_1"
+      values:
+        name: "MPP Group Student 1"
+        code: "EVAL: 'MPPGRST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_1.id"
+        school_id: "REC: school.id"
+    - step: "Create the previous enrollment of student 1"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_1"
+      values:
+        academic_year_id: "REC: year_prev.id"
+        academic_term_id: "REC: term_prev.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_x.id"
+        student_id: "REC: student_1.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm enrollment 1"
+      action: "call"
+      target: "enrollment_1"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve enrollment 1"
+      action: "call"
+      target: "enrollment_1"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Find the music rule of the grade X curriculum 1"
+      action: "search"
+      model: "school_curriculum_category_rule"
+      domain:
+        - - "curriculum_id"
+          - "="
+          - "REC: curriculum_x.id"
+        - - "selection_basis"
+          - "="
+          - "student"
+      save_as: "rule_music_x"
+      expect_count: 1
+    - step: "Student 1 chooses music"
+      action: "create"
+      model: "school_enrollment_subject"
+      save_as: "choice_1"
+      values:
+        enrollment_id: "REC: enrollment_1.id"
+        category_rule_id: "REC: rule_music_x.id"
+        subject_id: "REC: subject_music.id"
+    - step: "Create contact 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_2"
+      values:
+        name: "MPP Group Student 2"
+        religion_id: "REC: religion_a.id"
+    - step: "Create student 2"
+      action: "create"
+      model: "school_student"
+      save_as: "student_2"
+      values:
+        name: "MPP Group Student 2"
+        code: "EVAL: 'MPPGRST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_2.id"
+        school_id: "REC: school.id"
+    - step: "Create the previous enrollment of student 2"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_2"
+      values:
+        academic_year_id: "REC: year_prev.id"
+        academic_term_id: "REC: term_prev.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_x.id"
+        student_id: "REC: student_2.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm enrollment 2"
+      action: "call"
+      target: "enrollment_2"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve enrollment 2"
+      action: "call"
+      target: "enrollment_2"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Find the music rule of the grade X curriculum 2"
+      action: "search"
+      model: "school_curriculum_category_rule"
+      domain:
+        - - "curriculum_id"
+          - "="
+          - "REC: curriculum_x.id"
+        - - "selection_basis"
+          - "="
+          - "student"
+      save_as: "rule_music_x"
+      expect_count: 1
+    - step: "Student 2 chooses music"
+      action: "create"
+      model: "school_enrollment_subject"
+      save_as: "choice_2"
+      values:
+        enrollment_id: "REC: enrollment_2.id"
+        category_rule_id: "REC: rule_music_x.id"
+        subject_id: "REC: subject_music.id"
+    - step: "Create contact 3"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_3"
+      values:
+        name: "MPP Group Student 3"
+        religion_id: "REC: religion_b.id"
+    - step: "Create student 3"
+      action: "create"
+      model: "school_student"
+      save_as: "student_3"
+      values:
+        name: "MPP Group Student 3"
+        code: "EVAL: 'MPPGRST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_3.id"
+        school_id: "REC: school.id"
+    - step: "Create the previous enrollment of student 3"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_3"
+      values:
+        academic_year_id: "REC: year_prev.id"
+        academic_term_id: "REC: term_prev.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_x.id"
+        grade_class_id: "REC: class_x.id"
+        student_id: "REC: student_3.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm enrollment 3"
+      action: "call"
+      target: "enrollment_3"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve enrollment 3"
+      action: "call"
+      target: "enrollment_3"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Find the music rule of the grade X curriculum 3"
+      action: "search"
+      model: "school_curriculum_category_rule"
+      domain:
+        - - "curriculum_id"
+          - "="
+          - "REC: curriculum_x.id"
+        - - "selection_basis"
+          - "="
+          - "student"
+      save_as: "rule_music_x"
+      expect_count: 1
+    - step: "Student 3 chooses music"
+      action: "create"
+      model: "school_enrollment_subject"
+      save_as: "choice_3"
+      values:
+        enrollment_id: "REC: enrollment_3.id"
+        category_rule_id: "REC: rule_music_x.id"
+        subject_id: "REC: subject_music.id"
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "MPP Group Dept"
+    - step: "Create the home address of employee 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_emp_1"
+      values:
+        name: "MPP Group Teacher Home 1"
+    - step: "Create employee 1"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "MPP Group Teacher 1"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_emp_1.id"
+    - step: "Create teacher 1"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "MPP Group Teacher 1"
+        code: "EVAL: 'MPPGRTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+    - step: "Create the home address of employee 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_emp_2"
+      values:
+        name: "MPP Group Teacher Home 2"
+    - step: "Create employee 2"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "MPP Group Teacher 2"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_emp_2.id"
+    - step: "Create teacher 2"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_2"
+      values:
+        name: "MPP Group Teacher 2"
+        code: "EVAL: 'MPPGRTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_2.id"
+
+scenarios:
+  - name: "Subject Class Group - Generate, project and reload the students"
+    steps:
+      - step: "Create the planning planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: "2041-07-01"
+          date_end: "2042-06-30"
+          curriculum_ids:
+            - - 6
+              - 0
+              - - "REC: curriculum_xi.id"
+      - step: "Generate the teaching lines"
+        action: "call"
+        target: "planning"
+        method: "action_generate_teaching_from_curriculum"
+      - step: "Find the line of line_math"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - - "planning_id"
+            - "="
+            - "REC: planning.id"
+          - - "subject_id"
+            - "="
+            - "REC: subject_math.id"
+        save_as: "line_math"
+        expect_count: 1
+      - step: "The math line is projected"
+        action: "assert"
+        target: "line_math"
+        asserts:
+          load_basis:
+            type: "value"
+            expected: "class"
+          student_count:
+            type: "value"
+            expected: 0
+          group_count:
+            type: "value"
+            expected: 0
+          total_weekly_hours:
+            type: "value"
+            expected: 2
+          job_id:
+            type: "m2o"
+            expected: "REC: job_teacher"
+      - step: "Find the line of line_music"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - - "planning_id"
+            - "="
+            - "REC: planning.id"
+          - - "subject_id"
+            - "="
+            - "REC: subject_music.id"
+        save_as: "line_music"
+        expect_count: 1
+      - step: "The music line is projected"
+        action: "assert"
+        target: "line_music"
+        asserts:
+          load_basis:
+            type: "value"
+            expected: "group"
+          student_count:
+            type: "value"
+            expected: 3
+          group_count:
+            type: "value"
+            expected: 2
+          total_weekly_hours:
+            type: "value"
+            expected: 8
+          job_id:
+            type: "m2o"
+            expected: "REC: job_teacher"
+      - step: "Find the line of line_rel_a"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - - "planning_id"
+            - "="
+            - "REC: planning.id"
+          - - "subject_id"
+            - "="
+            - "REC: subject_rel_a.id"
+        save_as: "line_rel_a"
+        expect_count: 1
+      - step: "The rel_a line is projected"
+        action: "assert"
+        target: "line_rel_a"
+        asserts:
+          load_basis:
+            type: "value"
+            expected: "group"
+          student_count:
+            type: "value"
+            expected: 2
+          group_count:
+            type: "value"
+            expected: 1
+          total_weekly_hours:
+            type: "value"
+            expected: 3
+          job_id:
+            type: "m2o"
+            expected: "REC: job_teacher"
+      - step: "Find the line of line_rel_b"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - - "planning_id"
+            - "="
+            - "REC: planning.id"
+          - - "subject_id"
+            - "="
+            - "REC: subject_rel_b.id"
+        save_as: "line_rel_b"
+        expect_count: 1
+      - step: "The rel_b line is projected"
+        action: "assert"
+        target: "line_rel_b"
+        asserts:
+          load_basis:
+            type: "value"
+            expected: "group"
+          student_count:
+            type: "value"
+            expected: 1
+          group_count:
+            type: "value"
+            expected: 1
+          total_weekly_hours:
+            type: "value"
+            expected: 3
+          job_id:
+            type: "m2o"
+            expected: "REC: job_teacher"
+      - step: "Find the line of line_rel_c"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - - "planning_id"
+            - "="
+            - "REC: planning.id"
+          - - "subject_id"
+            - "="
+            - "REC: subject_rel_c.id"
+        save_as: "line_rel_c"
+        expect_count: 1
+      - step: "The rel_c line is projected"
+        action: "assert"
+        target: "line_rel_c"
+        asserts:
+          load_basis:
+            type: "value"
+            expected: "group"
+          student_count:
+            type: "value"
+            expected: 0
+          group_count:
+            type: "value"
+            expected: 0
+          total_weekly_hours:
+            type: "value"
+            expected: 0
+          job_id:
+            type: "m2o"
+            expected: "REC: job_teacher"
+      - step: "Find the line of line_pkk"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - - "planning_id"
+            - "="
+            - "REC: planning.id"
+          - - "subject_id"
+            - "="
+            - "REC: subject_pkk.id"
+        save_as: "line_pkk"
+        expect_count: 1
+      - step: "The pkk line is projected"
+        action: "assert"
+        target: "line_pkk"
+        asserts:
+          load_basis:
+            type: "value"
+            expected: "group"
+          student_count:
+            type: "value"
+            expected: 0
+          group_count:
+            type: "value"
+            expected: 0
+          total_weekly_hours:
+            type: "value"
+            expected: 0
+          job_id:
+            type: "m2o"
+            expected: "REC: job_special"
+      - step: "Overwrite the students of music"
+        action: "write"
+        target: "line_music"
+        values:
+          student_count: 5
+      - step: "Generate the teaching lines again"
+        action: "call"
+        target: "planning"
+        method: "action_generate_teaching_from_curriculum"
+      - step: "The overwritten figures stay"
+        action: "assert"
+        target: "line_music"
+        asserts:
+          student_count:
+            type: "value"
+            expected: 5
+          group_count:
+            type: "value"
+            expected: 3
+      - step: "No line is added"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - - "planning_id"
+            - "="
+            - "REC: planning.id"
+        save_as: "all_lines"
+        expect_count: 6
+      - step: "Enroll student 1 in grade XI this year"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_xi"
+        values:
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term_1.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_xi.id"
+          grade_class_id: "REC: class_xi.id"
+          student_id: "REC: student_1.id"
+          currency_id: "EVAL: env.company.currency_id.id"
+      - step: "Confirm the XI enrollment"
+        action: "call"
+        target: "enrollment_xi"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the XI enrollment"
+        action: "call"
+        target: "enrollment_xi"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Reload the students from the enrollments"
+        action: "call"
+        target: "planning"
+        method: "action_reload_student_count"
+      - step: "Music counts the actual choice"
+        action: "assert"
+        target: "line_music"
+        asserts:
+          student_count:
+            type: "value"
+            expected: 1
+          group_count:
+            type: "value"
+            expected: 1
+      - step: "Religion A counts the actual choice"
+        action: "assert"
+        target: "line_rel_a"
+        asserts:
+          student_count:
+            type: "value"
+            expected: 1
+      - step: "Religion B has no choice this year"
+        action: "assert"
+        target: "line_rel_b"
+        asserts:
+          student_count:
+            type: "value"
+            expected: 0
+          group_count:
+            type: "value"
+            expected: 0
+      - step: "The class line is not touched"
+        action: "assert"
+        target: "line_math"
+        asserts:
+          student_count:
+            type: "value"
+            expected: 0
+          total_weekly_hours:
+            type: "value"
+            expected: 2
+  - name: "Subject Class Group - The first grade projects nothing"
+    steps:
+      - step: "Create the planning planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_prev.id"
+          date_start: "2040-07-01"
+          date_end: "2041-06-30"
+          curriculum_ids:
+            - - 6
+              - 0
+              - - "REC: curriculum_x.id"
+      - step: "Generate the lines of the first grade"
+        action: "call"
+        target: "planning"
+        method: "action_generate_teaching_from_curriculum"
+      - step: "Find the line of line_first"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - - "planning_id"
+            - "="
+            - "REC: planning.id"
+          - - "subject_id"
+            - "="
+            - "REC: subject_music.id"
+        save_as: "line_first"
+        expect_count: 1
+      - step: "The first grade projects no student"
+        action: "assert"
+        target: "line_first"
+        asserts:
+          student_count:
+            type: "value"
+            expected: 0
+          group_count:
+            type: "value"
+            expected: 0
+  - name: "Subject Class Group - The number of groups follows the students"
+    steps:
+      - step: "Create the planning planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: "2041-07-01"
+          date_end: "2042-06-30"
+          curriculum_ids:
+            - - 6
+              - 0
+              - - "REC: curriculum_xi.id"
+      - step: "Create the plan line line_manual"
+        action: "create"
+        model: "manpower_planning_teaching"
+        save_as: "line_manual"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: subject_music.id"
+          grade_id: "REC: grade_xi.id"
+          load_basis: "group"
+          weekly_hours: 4
+          student_count: 45
+          group_capacity: 20
+      - step: "45 students of 20 need 3 groups"
+        action: "assert"
+        target: "line_manual"
+        asserts:
+          group_count:
+            type: "value"
+            expected: 3
+          total_weekly_hours:
+            type: "value"
+            expected: 12
+          final_weekly_hours:
+            type: "value"
+            expected: 12
+      - step: "Overwrite the students"
+        action: "write"
+        target: "line_manual"
+        values:
+          student_count: 30
+      - step: "30 students need 2 groups"
+        action: "assert"
+        target: "line_manual"
+        asserts:
+          group_count:
+            type: "value"
+            expected: 2
+          total_weekly_hours:
+            type: "value"
+            expected: 8
+      - step: "A negative capacity is refused"
+        action: "write"
+        target: "line_manual"
+        values:
+          group_capacity: -1
+        expect_error:
+          type: "ValidationError"
+          message_contains: "lower than zero"
+  - name: "Subject Class Group - The realization follows the groups"
+    steps:
+      - step: "Create the planning planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: "2041-07-01"
+          date_end: "2042-06-30"
+      - step: "Create the plan line line_music"
+        action: "create"
+        model: "manpower_planning_teaching"
+        save_as: "line_music"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: subject_music.id"
+          grade_id: "REC: grade_xi.id"
+          load_basis: "group"
+          weekly_hours: 4
+          student_count: 5
+          group_capacity: 10
+          employee_id: "REC: employee_1.id"
+      - step: "Create the group group_1"
+        action: "create"
+        model: "school_study_group"
+        save_as: "group_1"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_xi.id"
+          subject_id: "REC: subject_music.id"
+      - step: "Create the group group_2"
+        action: "create"
+        model: "school_study_group"
+        save_as: "group_2"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_xi.id"
+          subject_id: "REC: subject_music.id"
+      - step: "More groups exist than planned"
+        action: "assert"
+        target: "planning"
+        asserts:
+          group_count_warning:
+            type: "value"
+            operator: "contains"
+            expected: "groups exist"
+      - step: "Create the assignment of teacher 1 for line_group_1"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "assignment_line_group_1"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "Assign the group line line_group_1"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_group_1"
+        values:
+          assignment_id: "REC: assignment_line_group_1.id"
+          study_group_id: "REC: group_1.id"
+          subject_id: "REC: subject_music.id"
+          role: "main"
+          weekly_hours: 4
+      - step: "Find the realization row of music"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - - "planning_id"
+            - "="
+            - "REC: planning.id"
+          - - "subject_id"
+            - "="
+            - "REC: subject_music.id"
+        save_as: "row"
+        expect_count: 1
+      - step: "The row is match"
+        action: "assert"
+        target: "row"
+        asserts:
+          realization_state:
+            type: "value"
+            expected: "match"
+          realization_weekly_hours:
+            type: "value"
+            expected: 4
+          plan_group_count:
+            type: "value"
+            expected: 1
+          realization_group_count:
+            type: "value"
+            expected: 1
+      - step: "Find the teacher recap"
+        action: "search"
+        model: "manpower_planning_teacher_realization"
+        domain:
+          - - "planning_id"
+            - "="
+            - "REC: planning.id"
+          - - "employee_id"
+            - "="
+            - "REC: employee_1.id"
+        save_as: "recap"
+        expect_count: 1
+      - step: "The group hours are realized"
+        action: "assert"
+        target: "recap"
+        asserts:
+          teaching_realization_hours:
+            type: "value"
+            expected: 4.0
+      - step: "Plan three groups"
+        action: "write"
+        target: "line_music"
+        values:
+          student_count: 30
+      - step: "Create the assignment of teacher 2 for line_group_2"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "assignment_line_group_2"
+        values:
+          teacher_id: "REC: teacher_2.id"
+          academic_term_id: "REC: term_1.id"
+      - step: "Assign the group line line_group_2"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_group_2"
+        values:
+          assignment_id: "REC: assignment_line_group_2.id"
+          study_group_id: "REC: group_2.id"
+          subject_id: "REC: subject_music.id"
+          role: "main"
+          weekly_hours: 4
+      - step: "Find the realization row of music"
+        action: "search"
+        model: "manpower_planning_teaching_realization"
+        domain:
+          - - "planning_id"
+            - "="
+            - "REC: planning.id"
+          - - "subject_id"
+            - "="
+            - "REC: subject_music.id"
+        save_as: "row"
+        expect_count: 1
+      - step: "The row is group_count_changed"
+        action: "assert"
+        target: "row"
+        asserts:
+          realization_state:
+            type: "value"
+            expected: "group_count_changed"
+          realization_weekly_hours:
+            type: "value"
+            expected: 4
+          plan_group_count:
+            type: "value"
+            expected: 3
+          realization_group_count:
+            type: "value"
+            expected: 2
+  - name: "Subject Class Group - The wizard assigns the groups"
+    steps:
+      - step: "Create the planning planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: "2041-07-01"
+          date_end: "2042-06-30"
+          formation_ids:
+            - - 0
+              - 0
+              - job_id: "REC: job_teacher.id"
+                quantity: 1
+      - step: "Create the plan line line_music"
+        action: "create"
+        model: "manpower_planning_teaching"
+        save_as: "line_music"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: subject_music.id"
+          grade_id: "REC: grade_xi.id"
+          load_basis: "group"
+          weekly_hours: 4
+          student_count: 5
+          group_capacity: 2
+          employee_id: "REC: employee_1.id"
+      - step: "Create the group group_1"
+        action: "create"
+        model: "school_study_group"
+        save_as: "group_1"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_xi.id"
+          subject_id: "REC: subject_music.id"
+      - step: "Create the group group_2"
+        action: "create"
+        model: "school_study_group"
+        save_as: "group_2"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_xi.id"
+          subject_id: "REC: subject_music.id"
+      - step: "Create the group group_other"
+        action: "create"
+        model: "school_study_group"
+        save_as: "group_other"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_xi.id"
+          subject_id: "REC: subject_rel_b.id"
+      - step: "Confirm the planning"
+        action: "call"
+        target: "planning"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the planning"
+        action: "call"
+        target: "planning"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Mark the planning as done"
+        action: "call"
+        target: "planning"
+        method: "action_done"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Open the generate wizard and select the term"
+        action: "form"
+        model: "generate_teaching_assignment"
+        context:
+          active_model: "manpower_planning"
+          active_id: "REC: planning.id"
+        save_as: "wizard"
+        ops:
+          - set:
+              academic_term_id: "REC: term_1"
+      - step: "Run the generation"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "Each group has a main line"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        domain:
+          - - "teacher_id"
+            - "="
+            - "REC: teacher_1.id"
+          - - "study_group_id"
+            - "in"
+            - - "REC: group_1.id"
+              - "REC: group_2.id"
+          - - "weekly_hours"
+            - "="
+            - 4
+        save_as: "made"
+        expect_count: 2
+      - step: "The plan line lists the groups"
+        action: "assert"
+        target: "line_music"
+        asserts:
+          study_group_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 2
+      - step: "The missing group is reported"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "Groups not formed yet"
+      - step: "The group without plan is reported"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_summary:
+            type: "value"
+            operator: "contains"
+            expected: "Groups without plan"
+      - step: "Run the generation again"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "Running again adds nothing"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        domain:
+          - - "teacher_id"
+            - "="
+            - "REC: teacher_1.id"
+        save_as: "made_again"
+        expect_count: 2

@@ -125,6 +125,7 @@ setup:
         title: "MPP Context Curriculum"
         school_id: "REC: school.id"
         academic_year_id: "REC: year.id"
+        grade_id: "REC: grade_x.id"
         effective_start: 2026-07-01
         effective_end: 2027-06-30
         user_id: "REF: base.user_admin"
@@ -138,12 +139,24 @@ setup:
         grade_id: "REC: grade_x.id"
         intracurricular_yearly_hours: 144
         total_class: 2
+    - step: "Create the draft curriculum of grade XI of the school"
+      action: "create"
+      model: "school_curriculum"
+      save_as: "curriculum_xi"
+      values:
+        title: "MPP Context Curriculum XI"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        grade_id: "REC: grade_xi.id"
+        effective_start: 2026-07-01
+        effective_end: 2027-06-30
+        user_id: "REF: base.user_admin"
     - step: "Curriculum line of history on grade XI, a grade without class"
       action: "create"
       model: "school_curriculum_line"
       save_as: "curriculum_line_history"
       values:
-        curriculum_id: "REC: curriculum.id"
+        curriculum_id: "REC: curriculum_xi.id"
         subject_id: "REC: subject_history.id"
         grade_id: "REC: grade_xi.id"
         intracurricular_yearly_hours: 108
@@ -168,6 +181,26 @@ setup:
         state:
           type: "value"
           expected: "open"
+    - step: "Confirm the curriculum of grade XI"
+      action: "call"
+      target: "curriculum_xi"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the curriculum of grade XI, which opens it"
+      action: "call"
+      target: "curriculum_xi"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
 
 scenarios:
   - name: "Manpower Planning School - Context is stored and branch follows the school"
@@ -182,7 +215,10 @@ scenarios:
           date_end: 2027-06-30
           school_id: "REC: school.id"
           academic_year_id: "REC: year.id"
-          curriculum_id: "REC: curriculum.id"
+          curriculum_ids:
+            - - 6
+              - 0
+              - - "REC: curriculum.id"
       - step: "School, branch, year and curriculum are stored"
         action: "assert"
         target: "planning"
@@ -196,9 +232,11 @@ scenarios:
           academic_year_id:
             type: "m2o"
             expected: "REC: year"
-          curriculum_id:
-            type: "m2o"
-            expected: "REC: curriculum"
+          curriculum_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: curriculum"
 
   - name: "Manpower Planning School - Planning without school data keeps working"
     steps:
@@ -229,9 +267,10 @@ scenarios:
           academic_year_id:
             type: "value"
             operator: "is_falsy"
-          curriculum_id:
-            type: "value"
-            operator: "is_falsy"
+          curriculum_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 0
           workload_ids:
             type: "o2m"
             check: "count"
@@ -283,15 +322,16 @@ scenarios:
           date_start: 2026-07-01
           date_end: 2027-06-30
           school_id: "REC: school_empty"
-      - step: "The curriculum stays empty"
+      - step: "The curriculums stay empty"
         action: "assert"
         target: "planning_empty"
         asserts:
-          curriculum_id:
-            type: "value"
-            operator: "is_falsy"
+          curriculum_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 0
 
-  - name: "Manpower Planning School - School fills the open curriculum"
+  - name: "Manpower Planning School - School fills all the open curriculums"
     steps:
       - step: "Pick the school in the planning form"
         action: "form"
@@ -302,13 +342,16 @@ scenarios:
           date_start: 2026-07-01
           date_end: 2027-06-30
           school_id: "REC: school"
-      - step: "The open curriculum of the school is filled"
+      - step: "Every open curriculum of the school is filled"
         action: "assert"
         target: "planning_form"
         asserts:
-          curriculum_id:
-            type: "m2o"
-            expected: "REC: curriculum"
+          curriculum_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: curriculum"
+              - "REC: curriculum_xi"
 
   - name: "Manpower Planning School - Curriculum model of the module is gone"
     steps:
@@ -371,9 +414,10 @@ scenarios:
         action: "assert"
         target: "planning_staff"
         asserts:
-          curriculum_id:
-            type: "value"
-            operator: "is_falsy"
+          curriculum_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 0
           teaching_ids:
             type: "o2m"
             check: "count"
@@ -405,3 +449,31 @@ scenarios:
           state:
             type: "value"
             expected: "done"
+
+  - name: "Manpower Planning School - Another academic year fills nothing"
+    steps:
+      - step: "Create another academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "year_next"
+        values:
+          name: "MPP 2028/2029 Curriculum"
+          code: "/"
+          date_start: "2028-07-01"
+          date_end: "2029-06-30"
+      - step: "Pick the school and the other year in the planning form"
+        action: "form"
+        model: "manpower_planning"
+        save_as: "planning_year"
+        values:
+          department_id: "REC: department"
+          school_id: "REC: school"
+          academic_year_id: "REC: year_next"
+      - step: "No curriculum of that year exists"
+        action: "assert"
+        target: "planning_year"
+        asserts:
+          curriculum_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 0

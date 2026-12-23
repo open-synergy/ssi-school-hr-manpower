@@ -17,6 +17,10 @@
                                 options="{'no_create': True}"
                             />
                         <field
+                                name="manpower_special_needs_job_id"
+                                options="{'no_create': True}"
+                            />
+                        <field
                                 name="manpower_homeroom_type_id"
                                 options="{'no_create': True}"
                             />

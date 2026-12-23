@@ -23,6 +23,15 @@ class School(models.Model):
         "lines of a manpower planning of the school carry it, so the "
         "teaching rows of the summary have a job position.",
     )
+    manpower_special_needs_job_id = fields.Many2one(
+        string="MPP Special Needs Teacher Job Position",
+        comodel_name="hr.job",
+        domain="[('is_teacher', '=', True)]",
+        ondelete="restrict",
+        help="Job position of the teachers of subject class groups that "
+        "individual students take. When empty, the teacher job position "
+        "is used.",
+    )
     manpower_homeroom_type_id = fields.Many2one(
         string="MPP Homeroom Teacher Type",
         comodel_name="manpower_planning_assignment_type",
@@ -165,6 +174,38 @@ Solution: Select a type of the required category counted per week
 Context: Save school
 Database ID: %s
 Problem: The MPP teacher job position is not a teacher job position
+Solution: Select a job position of a teacher job family
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    def _check_manpower_special_needs_job_condition(self):
+        """Tell whether the special needs job position is a teacher job.
+
+        :return: True when the setting is empty or the job position is
+            flagged as teacher; never raises
+        """
+        self.ensure_one()
+        if not self.manpower_special_needs_job_id:
+            return True
+        return self.manpower_special_needs_job_id.is_teacher
+
+    @api.constrains("manpower_special_needs_job_id")
+    def _check_manpower_special_needs_job(self):
+        """Reject a special needs job position that is not a teacher job.
+
+        :raises ValidationError: when the condition method returns False
+        """
+        for record in self.sudo():
+            if not record._check_manpower_special_needs_job_condition():
+                error_message = (
+                    _(
+                        """
+Context: Save school
+Database ID: %s
+Problem: The MPP special needs job position is not a teacher job position
 Solution: Select a job position of a teacher job family
 """
                     )
