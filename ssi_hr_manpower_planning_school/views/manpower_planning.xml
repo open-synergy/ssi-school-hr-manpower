@@ -136,7 +136,7 @@
                         type="object"
                         string="Generate from Curriculum"
                         class="oe_highlight"
-                        attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('curriculum_id', '=', False)]}"
+                        attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('curriculum_ids', '=', [])]}"
                     />
             </xpath>
             <xpath expr="//page[@name='summary']" position="after">
@@ -146,13 +146,27 @@
                         <field name="school_branch_id" />
                         <field name="academic_year_id" options="{'no_create': True}" />
                         <field
-                                name="curriculum_id"
+                                name="curriculum_ids"
+                                widget="many2many_tags"
                                 options="{'no_create': True}"
-                                domain="[('school_id', '=', school_id), ('state', '=', 'open')]"
+                                domain="[('school_id', '=', school_id), ('state', '=', 'open'), ('academic_year_id', '=?', academic_year_id)]"
                             />
                     </group>
                 </page>
                 <page name="teaching" string="Teaching">
+                    <div
+                            class="alert alert-warning"
+                            role="alert"
+                            attrs="{'invisible': [('group_count_warning', '=', False)]}"
+                        >
+                        <field name="group_count_warning" nolabel="1" />
+                    </div>
+                    <button
+                            name="action_reload_student_count"
+                            type="object"
+                            string="Reload from Enrollment"
+                            attrs="{'invisible': ['|', '|', ('state', '!=', 'draft'), ('school_id', '=', False), ('academic_year_id', '=', False)]}"
+                        />
                     <field name="teaching_ids" nolabel="1">
                         <tree editable="bottom">
                             <field
@@ -166,15 +180,31 @@
                                     attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
                                 />
                             <field
+                                    name="load_basis"
+                                    attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
+                                />
+                            <field
                                     name="grade_class_ids"
                                     widget="many2many_tags"
                                     options="{'no_create': True}"
                                     domain="[('school_id', '=', parent.school_id), ('grade_id', '=', grade_id)]"
-                                    attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
+                                    attrs="{'readonly': ['|', '|', ('load_basis', '=', 'group'), ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
                                 />
                             <field
                                     name="weekly_hours"
                                     attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
+                                />
+                            <field
+                                    name="student_count"
+                                    attrs="{'readonly': [('load_basis', '!=', 'group')]}"
+                                />
+                            <field
+                                    name="group_capacity"
+                                    attrs="{'readonly': [('load_basis', '!=', 'group')]}"
+                                />
+                            <field
+                                    name="group_count"
+                                    attrs="{'readonly': [('load_basis', '!=', 'group')]}"
                                 />
                             <field name="total_class" />
                             <field name="total_weekly_hours" sum="Total" />
@@ -194,6 +224,12 @@
                             <field name="job_id" optional="hide" />
                             <field name="notes" optional="hide" />
                             <field
+                                    name="study_group_ids"
+                                    widget="many2many_tags"
+                                    options="{'no_create': True}"
+                                    readonly="1"
+                                />
+                            <field
                                     name="teaching_assignment_line_ids"
                                     widget="many2many_tags"
                                     options="{'no_create': True}"
@@ -211,14 +247,30 @@
                                         attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
                                     />
                                 <field
+                                        name="load_basis"
+                                        attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
+                                    />
+                                <field
                                         name="grade_class_ids"
                                         widget="many2many_tags"
                                         domain="[('school_id', '=', parent.school_id), ('grade_id', '=', grade_id)]"
-                                        attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
+                                        attrs="{'readonly': ['|', '|', ('load_basis', '=', 'group'), ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
                                     />
                                 <field
                                         name="weekly_hours"
                                         attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
+                                    />
+                                <field
+                                        name="student_count"
+                                        attrs="{'readonly': [('load_basis', '!=', 'group')]}"
+                                    />
+                                <field
+                                        name="group_capacity"
+                                        attrs="{'readonly': [('load_basis', '!=', 'group')]}"
+                                    />
+                                <field
+                                        name="group_count"
+                                        attrs="{'readonly': [('load_basis', '!=', 'group')]}"
                                     />
                                 <field name="total_class" />
                                 <field name="total_weekly_hours" />
@@ -234,6 +286,12 @@
                                     />
                                 <field name="is_vacant" />
                                 <field name="job_id" />
+                                <field
+                                        name="study_group_ids"
+                                        widget="many2many_tags"
+                                        options="{'no_create': True}"
+                                        readonly="1"
+                                    />
                                 <field
                                         name="teaching_assignment_line_ids"
                                         widget="many2many_tags"

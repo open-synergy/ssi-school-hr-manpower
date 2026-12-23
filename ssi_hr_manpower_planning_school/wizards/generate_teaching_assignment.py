@@ -13,7 +13,9 @@ class GenerateTeachingAssignment(models.TransientModel):
     term from the teaching lines of a done school manpower planning.
     Each teacher of a line gets one draft teaching assignment in the
     term, with one main line per class of the plan line, and the
-    co-teacher gets assistant lines in the same way. A teacher that has
+    co-teacher gets assistant lines in the same way. A Subject Class
+    Group line gets one main line per group of the subject and grade that
+    has no main teacher yet, up to its number of groups. A teacher that has
     an assignment in the term that is not a draft is skipped, and so is
     a homeroom and subject that already has a main teacher. The lines
     made are linked to the plan line, so running the wizard again adds
@@ -161,7 +163,49 @@ class GenerateTeachingAssignment(models.TransientModel):
             "academic_term_id": self.academic_term_id.id,
         }
 
-    def _prepare_assignment_line_data(self, assignment, homeroom, plan_line, role):
+    def _get_study_group_criteria(self, plan_line):
+        """Build the domain of the subject class groups of a plan line.
+
+        Extension point: override to narrow or widen the groups.
+
+        :param plan_line: a ``manpower_planning_teaching`` record
+        :return: search domain of the groups of the subject and grade in
+            the selected term and the school of the planning, not
+            cancelled
+        """
+        self.ensure_one()
+        return [
+            ("subject_id", "=", plan_line.subject_id.id),
+            ("grade_id", "=", plan_line.grade_id.id),
+            ("academic_term_id", "=", self.academic_term_id.id),
+            ("school_id", "=", self.planning_id.school_id.id),
+            ("state", "!=", "cancel"),
+        ]
+
+    def _has_main_teacher(self, study_group):
+        """Tell whether a subject class group has an active main teacher.
+
+        :param study_group: a ``school_study_group`` record
+        :return: True when a line that is not ended, of an assignment
+            that is not terminated, is the main line of the group
+        """
+        self.ensure_one()
+        return bool(
+            self.env["school_teaching_assignment_line"]
+            .sudo()
+            .search_count(
+                [
+                    ("study_group_id", "=", study_group.id),
+                    ("role", "=", "main"),
+                    ("ended", "=", False),
+                    ("assignment_id.state", "!=", "terminate"),
+                ]
+            )
+        )
+
+    def _prepare_assignment_line_data(
+        self, assignment, homeroom, plan_line, role, study_group=None
+    ):
         """Build the values of one teaching assignment line.
 
         Extension point: override to carry extra fields.
@@ -170,16 +214,22 @@ class GenerateTeachingAssignment(models.TransientModel):
         :param homeroom: the ``school_homeroom`` record taught
         :param plan_line: the ``manpower_planning_teaching`` record
         :param role: ``main`` or ``assistant``
+        :param study_group: the ``school_study_group`` record taught; it
+            replaces the homeroom
         :return: dict of ``school_teaching_assignment_line`` values
         """
         self.ensure_one()
-        return {
+        result = {
             "assignment_id": assignment.id,
-            "homeroom_id": homeroom.id,
             "subject_id": plan_line.subject_id.id,
             "role": role,
             "weekly_hours": plan_line.weekly_hours,
         }
+        if study_group:
+            result["study_group_id"] = study_group.id
+        else:
+            result["homeroom_id"] = homeroom.id
+        return result
 
     def _generate_teaching_assignment(self):
         """Make the teaching assignments of the planning for the term.
@@ -218,6 +268,7 @@ year, and an academic term of that year
                 )
                 continue
             self._generate_plan_line(plan_line, report)
+        self._report_groups_without_plan(report)
         body = self._render_report(report)
         self.write({"result_summary": body})
         self.planning_id.message_post(body=body)
@@ -239,6 +290,9 @@ year, and an academic term of that year
         :return: nothing
         """
         self.ensure_one()
+        if plan_line.load_basis == "group":
+            self._generate_group_plan_line(plan_line, report)
+            return
         for grade_class in plan_line.grade_class_ids:
             homeroom = self.env["school_homeroom"].search(
                 self._get_homeroom_criteria(grade_class), limit=1
@@ -254,7 +308,99 @@ year, and an academic term of that year
                     plan_line, homeroom, plan_line.co_employee_id, "assistant", report
                 )
 
-    def _generate_assignment_line(self, plan_line, homeroom, employee, role, report):
+    def _generate_group_plan_line(self, plan_line, report):
+        """Make the assignment lines of a Subject Class Group plan line.
+
+        The groups already linked to the plan line count toward its
+        number of groups. The groups without a main teacher are then taken
+        by name until the number is reached; the missing ones are
+        reported as not formed yet.
+
+        :param plan_line: a ``manpower_planning_teaching`` record with a
+            teacher and load basis ``group``
+        :param report: the report dict that collects the result
+        :return: nothing
+        """
+        self.ensure_one()
+        groups = self.env["school_study_group"].search(
+            self._get_study_group_criteria(plan_line)
+        )
+        linked = plan_line.teaching_assignment_line_ids.filtered(
+            lambda x: x.role == "main" and x.study_group_id in groups
+        ).mapped("study_group_id")
+        free = (groups - linked).filtered(lambda x: not self._has_main_teacher(x))
+        needed = max(plan_line.group_count - len(linked), 0)
+        selected = free.sorted(lambda x: (x.name or "", x.id))[:needed]
+        if len(selected) < needed:
+            self._add_report(
+                report,
+                "not_formed",
+                "%s / %s: %s"
+                % (
+                    plan_line.subject_id.name,
+                    plan_line.grade_id.name,
+                    needed - len(selected),
+                ),
+            )
+        no_homeroom = self.env["school_homeroom"]
+        for study_group in linked | selected:
+            self._generate_assignment_line(
+                plan_line,
+                no_homeroom,
+                plan_line.employee_id,
+                "main",
+                report,
+                study_group=study_group,
+            )
+            if plan_line.co_employee_id:
+                self._generate_assignment_line(
+                    plan_line,
+                    no_homeroom,
+                    plan_line.co_employee_id,
+                    "assistant",
+                    report,
+                    study_group=study_group,
+                )
+
+    def _report_groups_without_plan(self, report):
+        """Report the groups of the term that the planning does not plan.
+
+        For every subject and grade, the number of groups beyond the sum of
+        the number of groups of its Subject Class Group lines is reported,
+        by the name of the groups that still have no main teacher.
+
+        :param report: the report dict that collects the result
+        :return: nothing
+        """
+        self.ensure_one()
+        planned = {}
+        for line in self.planning_id.teaching_ids.filtered(
+            lambda x: x.load_basis == "group"
+        ):
+            key = (line.subject_id.id, line.grade_id.id)
+            planned[key] = planned.get(key, 0) + line.group_count
+        groups = self.env["school_study_group"].search(
+            [
+                ("academic_term_id", "=", self.academic_term_id.id),
+                ("school_id", "=", self.planning_id.school_id.id),
+                ("state", "!=", "cancel"),
+            ]
+        )
+        keys = {(x.subject_id.id, x.grade_id.id) for x in groups}
+        for subject_id, grade_id in sorted(keys):
+            matching = groups.filtered(
+                lambda x: x.subject_id.id == subject_id and x.grade_id.id == grade_id
+            )
+            surplus = len(matching) - planned.get((subject_id, grade_id), 0)
+            if surplus <= 0:
+                continue
+            free = matching.filtered(lambda x: not self._has_main_teacher(x))
+            for study_group in free.sorted(lambda x: (x.name or "", x.id))[-surplus:]:
+                self._add_report(report, "without_plan", study_group.display_name)
+
+    def _generate_assignment_line(
+        self, plan_line, homeroom, employee, role, report, study_group=None
+    ):
         """Make one assignment line for a teacher, a homeroom and a role.
 
         The line is skipped, with a report entry, when the teacher has
@@ -263,15 +409,20 @@ year, and an academic term of that year
         line already links is skipped without any report entry.
 
         :param plan_line: the ``manpower_planning_teaching`` record
-        :param homeroom: the ``school_homeroom`` record taught
+        :param homeroom: the ``school_homeroom`` record taught, empty for
+            a subject class group
         :param employee: the ``hr.employee`` record that teaches
         :param role: ``main`` or ``assistant``
         :param report: the report dict that collects the result
+        :param study_group: the ``school_study_group`` record taught
         :return: nothing
         """
         self.ensure_one()
+        study_group = study_group or self.env["school_study_group"]
         done = plan_line.teaching_assignment_line_ids.filtered(
-            lambda x: x.homeroom_id == homeroom and x.role == role
+            lambda x: x.homeroom_id == homeroom
+            and x.study_group_id == study_group
+            and x.role == role
         )
         if done:
             return
@@ -285,11 +436,17 @@ year, and an academic term of that year
                 report, "skipped_teacher", "%s (%s)" % (teacher.name, state_label)
             )
             return
-        if self._is_taken(teacher, homeroom, plan_line.subject_id, role):
+        if self._is_taken(
+            teacher, homeroom, plan_line.subject_id, role, study_group=study_group
+        ):
             self._add_report(
                 report,
                 "taken",
-                "%s / %s" % (homeroom.display_name, plan_line.subject_id.name),
+                "%s / %s"
+                % (
+                    (study_group or homeroom).display_name,
+                    plan_line.subject_id.name,
+                ),
             )
             return
         new_ids = report.setdefault("new_assignment_ids", [])
@@ -302,9 +459,14 @@ year, and an academic term of that year
         elif assignment.id not in new_ids:
             self._add_report(report, "added", teacher.name)
         line = self.env["school_teaching_assignment_line"].create(
-            self._prepare_assignment_line_data(assignment, homeroom, plan_line, role)
+            self._prepare_assignment_line_data(
+                assignment, homeroom, plan_line, role, study_group=study_group
+            )
         )
-        plan_line.write({"teaching_assignment_line_ids": [(4, line.id)]})
+        values = {"teaching_assignment_line_ids": [(4, line.id)]}
+        if study_group:
+            values["study_group_ids"] = [(4, study_group.id)]
+        plan_line.write(values)
 
     def _get_or_create_teacher(self, employee, report):
         """Find the school teacher of an employee, or make one.
@@ -325,8 +487,8 @@ year, and an academic term of that year
             self._add_report(report, "new_teacher", teacher.name)
         return teacher
 
-    def _is_taken(self, teacher, homeroom, subject, role):
-        """Tell whether a homeroom and subject cannot take the new line.
+    def _is_taken(self, teacher, homeroom, subject, role, study_group=None):
+        """Tell whether a homeroom or group and subject cannot take a line.
 
         A main line is refused when the homeroom and subject already
         have a main teacher in the term, and any line is refused when
@@ -338,12 +500,18 @@ year, and an academic term of that year
         :param homeroom: the ``school_homeroom`` record
         :param subject: the ``school_subject`` record
         :param role: ``main`` or ``assistant``
+        :param study_group: the ``school_study_group`` record, which
+            replaces the homeroom
         :return: True when the line cannot be made
         """
         self.ensure_one()
         line_model = self.env["school_teaching_assignment_line"].sudo()
+        if study_group:
+            target = ("study_group_id", "=", study_group.id)
+        else:
+            target = ("homeroom_id", "=", homeroom.id)
         base = [
-            ("homeroom_id", "=", homeroom.id),
+            target,
             ("subject_id", "=", subject.id),
             ("assignment_id.state", "!=", "terminate"),
             ("ended", "=", False),
@@ -379,6 +547,8 @@ year, and an academic term of that year
             ("skipped_teacher", _("Teachers skipped, assignment not in draft")),
             ("no_homeroom", _("Classes skipped, no homeroom in the term")),
             ("taken", _("Homerooms and subjects skipped, already taken")),
+            ("not_formed", _("Groups not formed yet")),
+            ("without_plan", _("Groups without plan")),
             ("new_teacher", _("Teachers made from employees")),
             ("vacant", _("Vacant lines skipped")),
         ]

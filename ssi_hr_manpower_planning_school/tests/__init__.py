@@ -6,6 +6,8 @@ from . import test_manpower_planning_assignment_type  # noqa: F401
 from . import test_manpower_planning_generate_curriculum  # noqa: F401
 from . import test_manpower_planning_school  # noqa: F401
 from . import test_manpower_planning_school_setting  # noqa: F401
+from . import test_curriculum_migration  # noqa: F401
+from . import test_manpower_planning_subject_class_group  # noqa: F401
 from . import test_manpower_planning_teaching  # noqa: F401
 from . import test_generate_teaching_assignment  # noqa: F401
 from . import test_generate_teaching_assignment_action  # noqa: F401

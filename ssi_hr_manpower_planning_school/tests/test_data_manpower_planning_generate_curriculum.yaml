@@ -136,6 +136,7 @@ setup:
         title: "MPP Context Curriculum"
         school_id: "REC: school.id"
         academic_year_id: "REC: year.id"
+        grade_id: "REC: grade_x.id"
         effective_start: 2026-07-01
         effective_end: 2027-06-30
         user_id: "REF: base.user_admin"
@@ -149,12 +150,24 @@ setup:
         grade_id: "REC: grade_x.id"
         intracurricular_yearly_hours: 144
         total_class: 2
+    - step: "Create the draft curriculum of grade XI of the school"
+      action: "create"
+      model: "school_curriculum"
+      save_as: "curriculum_xi"
+      values:
+        title: "MPP Context Curriculum XI"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        grade_id: "REC: grade_xi.id"
+        effective_start: 2026-07-01
+        effective_end: 2027-06-30
+        user_id: "REF: base.user_admin"
     - step: "Curriculum line of history on grade XI, a grade without class"
       action: "create"
       model: "school_curriculum_line"
       save_as: "curriculum_line_history"
       values:
-        curriculum_id: "REC: curriculum.id"
+        curriculum_id: "REC: curriculum_xi.id"
         subject_id: "REC: subject_history.id"
         grade_id: "REC: grade_xi.id"
         intracurricular_yearly_hours: 108
@@ -189,6 +202,26 @@ setup:
         state:
           type: "value"
           expected: "open"
+    - step: "Confirm the curriculum of grade XI"
+      action: "call"
+      target: "curriculum_xi"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the curriculum of grade XI, which opens it"
+      action: "call"
+      target: "curriculum_xi"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
 
 scenarios:
   - name: "Generate Teaching - A line per curriculum line with classes and no teacher"
@@ -203,7 +236,11 @@ scenarios:
           date_end: 2027-06-30
           school_id: "REC: school.id"
           academic_year_id: "REC: year.id"
-          curriculum_id: "REC: curriculum.id"
+          curriculum_ids:
+            - - 6
+              - 0
+              - - "REC: curriculum.id"
+                - "REC: curriculum_xi.id"
       - step: "Generate the teaching lines from the curriculum"
         action: "call"
         target: "planning"
@@ -261,7 +298,11 @@ scenarios:
           date_start: 2026-07-01
           date_end: 2027-06-30
           school_id: "REC: school.id"
-          curriculum_id: "REC: curriculum.id"
+          curriculum_ids:
+            - - 6
+              - 0
+              - - "REC: curriculum.id"
+                - "REC: curriculum_xi.id"
       - step: "Generate the teaching lines the first time"
         action: "call"
         target: "planning"
@@ -295,7 +336,11 @@ scenarios:
           date_start: 2026-07-01
           date_end: 2027-06-30
           school_id: "REC: school.id"
-          curriculum_id: "REC: curriculum.id"
+          curriculum_ids:
+            - - 6
+              - 0
+              - - "REC: curriculum.id"
+                - "REC: curriculum_xi.id"
           teaching_ids:
             - - 0
               - 0
@@ -343,7 +388,11 @@ scenarios:
           date_start: 2026-07-01
           date_end: 2027-06-30
           school_id: "REC: school.id"
-          curriculum_id: "REC: curriculum.id"
+          curriculum_ids:
+            - - 6
+              - 0
+              - - "REC: curriculum.id"
+                - "REC: curriculum_xi.id"
       - step: "Generate the teaching lines from the curriculum"
         action: "call"
         target: "planning"
@@ -383,7 +432,11 @@ scenarios:
           date_start: 2026-07-01
           date_end: 2027-06-30
           school_id: "REC: school.id"
-          curriculum_id: "REC: curriculum.id"
+          curriculum_ids:
+            - - 6
+              - 0
+              - - "REC: curriculum.id"
+                - "REC: curriculum_xi.id"
       - step: "Confirm the planning"
         action: "call"
         target: "planning"
@@ -419,3 +472,310 @@ scenarios:
         expect_error:
           type: "UserError"
           message_contains: "not in draft or has no curriculum"
+
+  - name: "Generate Teaching - Three curriculums give a line per grade"
+    steps:
+      - step: "Create a class of grade XI of the school"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_xi"
+        values:
+          name: "MPP Context XI-1"
+          code: "/"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_xi.id"
+      - step: "Create grade XII"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade_xii"
+        values:
+          name: "MPP Context Grade XII"
+          code: "/"
+          sequence: 30
+          type_id: "REC: grade_type.id"
+      - step: "Create a class of grade XII of the school"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_xii"
+        values:
+          name: "MPP Context XII-1"
+          code: "/"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_xii.id"
+      - step: "Create geography taught on grade XII"
+        action: "create"
+        model: "school_subject"
+        save_as: "subject_geography"
+        values:
+          name: "MPP Context Geography"
+          code: "/"
+          grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade_xii.id"
+      - step: "Create the draft curriculum of grade XII"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum_xii"
+        values:
+          title: "MPP Context Curriculum XII"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          grade_id: "REC: grade_xii.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - subject_id: "REC: subject_geography.id"
+                grade_id: "REC: grade_xii.id"
+                intracurricular_yearly_hours: 72
+                total_class: 1
+      - step: "Confirm the curriculum of grade XII"
+        action: "call"
+        target: "curriculum_xii"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the curriculum of grade XII, which opens it"
+        action: "call"
+        target: "curriculum_xii"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create a draft planning that follows the three curriculums"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: department.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          school_id: "REC: school.id"
+          curriculum_ids:
+            - - 6
+              - 0
+              - - "REC: curriculum.id"
+                - "REC: curriculum_xi.id"
+                - "REC: curriculum_xii.id"
+      - step: "Generate the teaching lines from the curriculums"
+        action: "call"
+        target: "planning"
+        method: "action_generate_teaching_from_curriculum"
+      - step: "Grade X, grade XI and grade XII each have their line"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - [
+              "grade_id",
+              "in",
+              ["REC: grade_x.id", "REC: grade_xi.id", "REC: grade_xii.id"],
+            ]
+        save_as: "lines"
+        expect_count: 3
+      - step: "Generate the teaching lines again"
+        action: "call"
+        target: "planning"
+        method: "action_generate_teaching_from_curriculum"
+      - step: "Still three lines"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+        save_as: "lines_again"
+        expect_count: 3
+
+  - name: "Generate Teaching - Weekly hours over all the effective weeks"
+    steps:
+      - step: "Create grade A"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade_a"
+        values:
+          name: "MPP Weeks Grade A"
+          code: "/"
+          sequence: 40
+          type_id: "REC: grade_type.id"
+      - step: "Create a class of grade A"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_a"
+        values:
+          name: "MPP Weeks Class A"
+          code: "/"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_a.id"
+      - step: "Create grade B"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade_b"
+        values:
+          name: "MPP Weeks Grade B"
+          code: "/"
+          sequence: 50
+          type_id: "REC: grade_type.id"
+      - step: "Create a class of grade B"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_b"
+        values:
+          name: "MPP Weeks Class B"
+          code: "/"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_b.id"
+      - step: "Create subject Practice"
+        action: "create"
+        model: "school_subject"
+        save_as: "subject_practice"
+        values:
+          name: "MPP Weeks Practice"
+          code: "/"
+          grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade_a.id"
+      - step: "Create subject Project"
+        action: "create"
+        model: "school_subject"
+        save_as: "subject_project"
+        values:
+          name: "MPP Weeks Project"
+          code: "/"
+          grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade_b.id"
+      - step: "Create subject Plain"
+        action: "create"
+        model: "school_subject"
+        save_as: "subject_plain"
+        values:
+          name: "MPP Weeks Plain"
+          code: "/"
+          grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade_b.id"
+      - step: "Create the curriculum A"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum_a"
+        values:
+          title: "MPP Weeks Curriculum A"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          grade_id: "REC: grade_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          effective_weeks: 32
+          line_ids:
+            - - 0
+              - 0
+              - subject_id: "REC: subject_practice.id"
+                grade_id: "REC: grade_a.id"
+                intracurricular_yearly_hours: 736
+                total_class: 1
+                block_weekly_hours: 46
+      - step: "Create the curriculum B"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum_b"
+        values:
+          title: "MPP Weeks Curriculum B"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          grade_id: "REC: grade_b.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          effective_week_ids:
+            - - 0
+              - 0
+              - grade_id: "REC: grade_b.id"
+                effective_weeks: 36
+                intracurricular_effective_weeks: 27
+          line_ids:
+            - - 0
+              - 0
+              - subject_id: "REC: subject_project.id"
+                grade_id: "REC: grade_b.id"
+                intracurricular_yearly_hours: 270
+                total_class: 1
+            - - 0
+              - 0
+              - subject_id: "REC: subject_plain.id"
+                grade_id: "REC: grade_b.id"
+                intracurricular_yearly_hours: 72
+                total_class: 1
+      - step: "Create a draft planning that follows both curriculums"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: department.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          school_id: "REC: school.id"
+          curriculum_ids:
+            - - 6
+              - 0
+              - - "REC: curriculum_a.id"
+                - "REC: curriculum_b.id"
+      - step: "Generate the teaching lines from the curriculums"
+        action: "call"
+        target: "planning"
+        method: "action_generate_teaching_from_curriculum"
+      - step: "Find the line of the practice subject"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["subject_id", "=", "REC: subject_practice.id"]
+        save_as: "line_practice"
+        expect_count: 1
+      - step: "The practice line has 23 weekly hours"
+        action: "assert"
+        target: "line_practice"
+        asserts:
+          weekly_hours:
+            type: "value"
+            expected: 23
+      - step: "Find the line of the project subject"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["subject_id", "=", "REC: subject_project.id"]
+        save_as: "line_project"
+        expect_count: 1
+      - step: "The project line has 8 weekly hours"
+        action: "assert"
+        target: "line_project"
+        asserts:
+          weekly_hours:
+            type: "value"
+            expected: 8
+      - step: "Find the line of the plain subject"
+        action: "search"
+        model: "manpower_planning_teaching"
+        domain:
+          - ["planning_id", "=", "REC: planning.id"]
+          - ["subject_id", "=", "REC: subject_plain.id"]
+        save_as: "line_plain"
+        expect_count: 1
+      - step: "The plain line has 2 weekly hours"
+        action: "assert"
+        target: "line_plain"
+        asserts:
+          weekly_hours:
+            type: "value"
+            expected: 2

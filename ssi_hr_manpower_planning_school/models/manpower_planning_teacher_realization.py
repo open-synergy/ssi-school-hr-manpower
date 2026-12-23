@@ -69,9 +69,11 @@ class ManpowerPlanningTeacherRealization(models.Model):
             "state",
         ],
         "school_teaching_assignment": ["state", "teacher_id"],
+        "school_study_group": ["school_id", "academic_term_id", "state"],
         "school_teaching_assignment_line": [
             "assignment_id",
             "homeroom_id",
+            "study_group_id",
             "role",
             "weekly_hours",
             "ended",
@@ -272,6 +274,7 @@ class ManpowerPlanningTeacherRealization(models.Model):
         return [
             self._get_teaching_plan_query(),
             self._get_teaching_realization_query(),
+            self._get_study_group_realization_query(),
             self._get_assignment_plan_query(),
             self._get_homeroom_plan_query(),
             self._get_homeroom_realization_query(),
@@ -350,6 +353,53 @@ class ManpowerPlanningTeacherRealization(models.Model):
             AND h.state != 'cancel'
         JOIN school_teaching_assignment_line l
             ON l.homeroom_id = h.id
+            AND l.role = 'main'
+            AND l.ended IS NOT TRUE
+        JOIN school_teaching_assignment a
+            ON a.id = l.assignment_id
+            AND a.state NOT IN ('terminate', 'cancel')
+        JOIN school_teacher te ON te.id = a.teacher_id
+        WHERE rp.school_id IS NOT NULL
+            AND rp.academic_year_id IS NOT NULL
+            AND te.employee_id IS NOT NULL
+        """
+
+    @api.model
+    def _get_study_group_realization_query(self):
+        """Return the source query of the teaching hours of the groups.
+
+        The weekly hours of the active main lines of the subject class
+        groups of the school, per term of the academic year of the
+        planning, with the same active definition as the homeroom lines.
+
+        :return: SQL SELECT string following the hook contract
+        :rtype: str
+        """
+        return """
+        SELECT
+            rp.id AS planning_id,
+            g.academic_term_id AS academic_term_id,
+            te.employee_id AS employee_id,
+            0::float AS teaching_plan_hours,
+            COALESCE(l.weekly_hours, 0)::float
+                AS teaching_realization_hours,
+            0::float AS homeroom_plan_hours,
+            0::float AS homeroom_realization_hours,
+            0::float AS picket_plan_hours,
+            0::float AS picket_realization_hours,
+            0::float AS extracurricular_plan_hours,
+            0::float AS extracurricular_realization_hours,
+            0::float AS binpres_plan_hours,
+            0::float AS binpres_realization_hours,
+            0::float AS other_plan_hours
+        FROM manpower_planning rp
+        JOIN school_academic_term rterm ON rterm.year_id = rp.academic_year_id
+        JOIN school_study_group g
+            ON g.academic_term_id = rterm.id
+            AND g.school_id = rp.school_id
+            AND g.state != 'cancel'
+        JOIN school_teaching_assignment_line l
+            ON l.study_group_id = g.id
             AND l.role = 'main'
             AND l.ended IS NOT TRUE
         JOIN school_teaching_assignment a

@@ -9,10 +9,10 @@
 
 ## Additional Fields
 
-- The **School**, **Academic Year** and **Curriculum** fields of the **School** tab, and
-  the lines of the **Teaching** and **Additional Assignments** tabs, can be changed only
-  while the planning is **Draft**. Their fields are described in the Create Manpower
-  Planning work instruction of this module.
+- The **School**, **Academic Year** and **Curriculums** fields of the **School** tab,
+  and the lines of the **Teaching** and **Additional Assignments** tabs, can be changed
+  only while the planning is **Draft**. Their fields are described in the Create
+  Manpower Planning work instruction of this module.
 
 - The **Teaching Assignment Lines** tags of a **Teaching** line, filled by the import
   from a teaching assignment, can be changed like the other columns of the line.

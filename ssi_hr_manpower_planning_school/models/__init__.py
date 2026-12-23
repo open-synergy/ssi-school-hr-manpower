@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from . import school  # noqa: F401
+from . import school_curriculum_line  # noqa: F401
 from . import manpower_planning_assignment_type  # noqa: F401
 from . import manpower_planning  # noqa: F401
 from . import manpower_planning_teaching  # noqa: F401

@@ -42,9 +42,11 @@ class ManpowerPlanningSubjectRealization(models.Model):
         "school_academic_term": ["year_id"],
         "school_homeroom": ["school_id", "academic_term_id", "state"],
         "school_teaching_assignment": ["state"],
+        "school_study_group": ["school_id", "academic_term_id", "state"],
         "school_teaching_assignment_line": [
             "assignment_id",
             "homeroom_id",
+            "study_group_id",
             "subject_id",
             "role",
             "weekly_hours",
@@ -211,7 +213,8 @@ class ManpowerPlanningSubjectRealization(models.Model):
         The inner query unions the plan rows, the teaching lines copied
         into every term of the academic year of the planning, and the
         realization rows, the active main assignment lines of the
-        school in a term of that year. The outer query sums them per
+        school in a term of that year, of homerooms and of subject class
+        groups. The outer query sums them per
         planning, term and subject, so a subject that is only planned or
         only assigned still has its row. The assignments that are
         terminated or cancelled, the ended lines, the co-teaching lines
@@ -255,6 +258,29 @@ class ManpowerPlanningSubjectRealization(models.Model):
                 AND a.state NOT IN ('terminate', 'cancel')
             WHERE rp.school_id IS NOT NULL
                 AND rp.academic_year_id IS NOT NULL
+            UNION ALL
+            SELECT
+                gp.id AS planning_id,
+                g.academic_term_id AS academic_term_id,
+                gl.subject_id AS subject_id,
+                0::float AS plan_hours,
+                COALESCE(gl.weekly_hours, 0)::float AS realization_hours
+            FROM manpower_planning gp
+            JOIN school_academic_term gterm
+                ON gterm.year_id = gp.academic_year_id
+            JOIN school_study_group g
+                ON g.academic_term_id = gterm.id
+                AND g.school_id = gp.school_id
+                AND g.state != 'cancel'
+            JOIN school_teaching_assignment_line gl
+                ON gl.study_group_id = g.id
+                AND gl.role = 'main'
+                AND gl.ended IS NOT TRUE
+            JOIN school_teaching_assignment ga
+                ON ga.id = gl.assignment_id
+                AND ga.state NOT IN ('terminate', 'cancel')
+            WHERE gp.school_id IS NOT NULL
+                AND gp.academic_year_id IS NOT NULL
         ) w
         JOIN manpower_planning p ON p.id = w.planning_id
         LEFT JOIN school s ON s.id = p.school_id

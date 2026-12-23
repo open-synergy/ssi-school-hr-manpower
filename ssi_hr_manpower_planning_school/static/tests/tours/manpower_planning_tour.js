@@ -294,7 +294,7 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
                     },
                 },
 
-                // Post-Condition -- the Curriculum was filled from the
+                // Post-Condition -- the Curriculums were filled from the
                 // School on the School tab.
                 {
                     content: "Open the School tab",
@@ -302,13 +302,12 @@ odoo.define("ssi_hr_manpower_planning_school.manpower_planning_tour", function (
                     extra_trigger: ".o_form_view.o_form_readonly",
                 },
                 {
-                    content: "The Curriculum is filled from the School",
-                    // The m2o shows the document number of the curriculum
+                    content: "The Curriculums are filled from the School",
+                    // A tag shows the document number of the curriculum
                     // (name_get of the transaction mixin), not its title, and
                     // the sequence is not rolled back between tests. So the
-                    // gate is "filled and pointing at a school curriculum".
-                    trigger:
-                        ".o_field_widget[name='curriculum_id'][href*='model=school_curriculum']:not(.o_field_empty)",
+                    // gate is "at least one tag is shown".
+                    trigger: ".o_field_many2manytags[name='curriculum_ids'] .badge",
                     run: function () {
                         // Assertion only.
                     },

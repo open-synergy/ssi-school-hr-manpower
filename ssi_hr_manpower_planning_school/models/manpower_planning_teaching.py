@@ -2,6 +2,8 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+import math
+
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
@@ -11,7 +13,8 @@ class ManpowerPlanningTeaching(models.Model):
     Detail line of a school manpower planning that plans the teaching of
     one subject on one grade: the classes taught, the weekly hours per
     class, the teacher and the co-teacher. A line without a teacher is
-    vacant.
+    vacant. A line of load basis Subject Class Group counts groups of
+    students who chose the subject instead of classes.
     """
 
     _name = "manpower_planning_teaching"
@@ -36,11 +39,13 @@ class ManpowerPlanningTeaching(models.Model):
     job_id = fields.Many2one(
         string="Job Position",
         comodel_name="hr.job",
-        related="planning_id.school_id.manpower_teacher_job_id",
+        compute="_compute_job_id",
         store=True,
         compute_sudo=True,
-        help="Teacher job position of the school of the manpower "
-        "planning. It follows the school setting.",
+        help="Job position of the line, taken from the school of the "
+        "manpower planning: the special needs teacher job position for "
+        "a subject class group chosen by individual students, when the "
+        "school has one, otherwise the teacher job position.",
     )
     subject_id = fields.Many2one(
         string="Subject",
@@ -68,6 +73,48 @@ class ManpowerPlanningTeaching(models.Model):
         default=1,
         help="Lesson hours per week taught in each class. It must be at " "least 1.",
     )
+    load_basis = fields.Selection(
+        string="Load Basis",
+        selection=[
+            ("class", "Class Group"),
+            ("group", "Subject Class Group"),
+        ],
+        required=True,
+        default="class",
+        help="What the weekly hours are multiplied by: the classes "
+        "selected on the line, or the number of subject class groups.",
+    )
+    student_count = fields.Integer(
+        string="Students",
+        default=0,
+        help="Projected number of students taking the subject. Used by "
+        "a Subject Class Group line. It can be overwritten.",
+    )
+    group_capacity = fields.Integer(
+        string="Group Capacity",
+        default=0,
+        help="Most students of one subject class group. 0 means all the "
+        "students are in one group. It cannot be negative.",
+    )
+    group_count = fields.Integer(
+        string="Number of Groups",
+        compute="_compute_group_count",
+        compute_sudo=True,
+        store=True,
+        readonly=False,
+        help="Students divided by the group capacity, rounded up. It can "
+        "be overwritten until the students or the capacity change.",
+    )
+    study_group_ids = fields.Many2many(
+        string="Subject Class Groups",
+        comodel_name="school_study_group",
+        relation="manpower_planning_teaching_study_group_rel",
+        column1="teaching_id",
+        column2="study_group_id",
+        copy=False,
+        help="Subject class groups the teaching assignments of this line "
+        "were generated for.",
+    )
     total_class = fields.Integer(
         string="Total Classes",
         compute="_compute_total_class",
@@ -80,7 +127,8 @@ class ManpowerPlanningTeaching(models.Model):
         compute="_compute_total_weekly_hours",
         compute_sudo=True,
         store=True,
-        help="Weekly hours per class multiplied by the number of classes.",
+        help="Weekly hours per class multiplied by the number of classes, "
+        "or by the number of groups for a Subject Class Group line.",
     )
     correction_weekly_hours = fields.Integer(
         string="Correction Hours",
@@ -150,12 +198,70 @@ class ManpowerPlanningTeaching(models.Model):
             result = len(record.grade_class_ids)
             record.total_class = result
 
-    @api.depends("weekly_hours", "total_class")
+    @api.depends("weekly_hours", "total_class", "load_basis", "group_count")
     def _compute_total_weekly_hours(self):
-        """Multiply the weekly hours per class by the number of classes."""
+        """Multiply the weekly hours by the classes or by the groups."""
         for record in self:
-            result = record.weekly_hours * record.total_class
+            if record.load_basis == "group":
+                result = record.weekly_hours * record.group_count
+            else:
+                result = record.weekly_hours * record.total_class
             record.total_weekly_hours = result
+
+    @api.depends("student_count", "group_capacity")
+    def _compute_group_count(self):
+        """Count the groups needed for the students of the line."""
+        for record in self:
+            if record.student_count <= 0:
+                result = 0
+            elif record.group_capacity <= 0:
+                result = 1
+            else:
+                result = int(math.ceil(record.student_count / record.group_capacity))
+            record.group_count = result
+
+    @api.depends(
+        "load_basis",
+        "subject_id",
+        "grade_id",
+        "curriculum_line_id",
+        "planning_id.school_id.manpower_teacher_job_id",
+        "planning_id.school_id.manpower_special_needs_job_id",
+    )
+    def _compute_job_id(self):
+        """Take the job position of the line from the school."""
+        for record in self:
+            school = record.planning_id.school_id
+            result = school.manpower_teacher_job_id
+            if (
+                record.load_basis == "group"
+                and school.manpower_special_needs_job_id
+                and record._get_curriculum_rule().selection_basis == "individual"
+            ):
+                result = school.manpower_special_needs_job_id
+            record.job_id = result
+
+    def _get_curriculum_rule(self):
+        """Return the curriculum category rule that applies to the line.
+
+        The rule of the curriculum line the plan line was generated from
+        is used; a manual line takes the line of the curriculums of the
+        planning with the same subject and grade.
+
+        :return: the ``school_curriculum_category_rule``, empty when
+            there is none
+        :rtype: recordset
+        """
+        self.ensure_one()
+        line = self.curriculum_line_id
+        if not line:
+            line = self.planning_id.curriculum_ids.mapped("line_ids").filtered(
+                lambda r: r.subject_id == self.subject_id
+                and r.grade_id == self.grade_id
+            )[:1]
+        if not line:
+            return self.env["school_curriculum_category_rule"]
+        return line._get_category_rule()
 
     @api.depends("total_weekly_hours", "correction_weekly_hours")
     def _compute_final_weekly_hours(self):
@@ -301,7 +407,28 @@ Solution: Select another co-teacher or leave the co-teacher empty
             ("id", "!=", self.id),
         ]
 
-    @api.constrains("subject_id", "grade_class_ids", "planning_id")
+    @api.constrains("group_capacity")
+    def _check_group_capacity(self):
+        """Reject lines whose group capacity is negative.
+
+        :raises ValidationError: when the capacity is below zero
+        """
+        for record in self.sudo():
+            if record.group_capacity < 0:
+                error_message = (
+                    _(
+                        """
+Context: Create or update a teaching assignment plan line
+Database ID: %s
+Problem: The group capacity is lower than zero
+Solution: Set the group capacity to 0 or more
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    @api.constrains("subject_id", "grade_class_ids", "planning_id", "load_basis")
     def _check_class_unique(self):
         """Reject a class used by two lines of one subject in a planning.
 
@@ -323,10 +450,13 @@ Solution: Remove the class from this line or from the other line
     def _check_class_unique_condition(self):
         """Tell whether no class is shared with another line of the subject.
 
+        A Subject Class Group line does not use classes, so it is always
+        valid.
+
         :return: True when valid; never raises
         """
         self.ensure_one()
-        if not self.grade_class_ids:
+        if self.load_basis == "group" or not self.grade_class_ids:
             return True
         criteria = self._get_class_duplicate_criteria()
         return self.search_count(criteria) == 0

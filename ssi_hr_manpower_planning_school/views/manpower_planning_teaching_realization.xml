@@ -45,6 +45,11 @@
                     domain="[('realization_state', '=', 'hours_changed')]"
                 />
             <filter
+                    name="state_group_count_changed"
+                    string="Group Count Changed"
+                    domain="[('realization_state', '=', 'group_count_changed')]"
+                />
+            <filter
                     name="state_match"
                     string="Match"
                     domain="[('realization_state', '=', 'match')]"
@@ -86,7 +91,7 @@
     <field name="arch" type="xml">
         <tree
                 decoration-danger="realization_state in ('not_realized', 'teacher_changed')"
-                decoration-warning="realization_state in ('hours_changed', 'unplanned')"
+                decoration-warning="realization_state in ('hours_changed', 'group_count_changed', 'unplanned')"
             >
             <field name="academic_term_id" />
             <field name="subject_id" />
@@ -97,6 +102,8 @@
             <field name="plan_weekly_hours" sum="Total" />
             <field name="realization_weekly_hours" sum="Total" />
             <field name="difference_weekly_hours" sum="Total" />
+            <field name="plan_group_count" />
+            <field name="realization_group_count" />
             <field name="realization_state" />
         </tree>
     </field>
