@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="manpower_planning_view_form" model="ir.ui.view">
+    <field name="name">manpower_planning - form - sub subject</field>
+    <field name="model">manpower_planning</field>
+    <field
+            name="inherit_id"
+            ref="ssi_hr_manpower_planning_school.manpower_planning_view_form"
+        />
+    <field name="arch" type="xml">
+        <xpath
+                expr="//field[@name='teaching_ids']/tree/field[@name='subject_id']"
+                position="after"
+            >
+            <field
+                    name="sub_subject_id"
+                    options="{'no_create': True}"
+                    attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
+                />
+        </xpath>
+        <xpath
+                expr="//field[@name='teaching_ids']/form//field[@name='subject_id']"
+                position="after"
+            >
+            <field
+                    name="sub_subject_id"
+                    options="{'no_create': True}"
+                    attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
+                />
+        </xpath>
+    </field>
+</record>
+</odoo>
