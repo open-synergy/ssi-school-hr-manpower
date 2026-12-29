@@ -1,0 +1,95 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_hr_manpower_planning_school_sub_subject
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_hr_manpower_planning_school_sub_subject
+#: code:addons/ssi_hr_manpower_planning_school_sub_subject/models/manpower_planning_teaching.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a teaching assignment plan line\n"
+"Database ID: %s\n"
+"Problem: The sub subject does not belong to the subject of the line\n"
+"Solution: Select a sub subject of the subject of the line or leave it empty\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school_sub_subject
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_generate_teaching_assignment__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_manpower_planning__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_manpower_planning_teaching__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_manpower_planning_teaching_realization__display_name
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_school_curriculum_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school_sub_subject
+#: model:ir.model,name:ssi_hr_manpower_planning_school_sub_subject.model_generate_teaching_assignment
+msgid "Generate Teaching Assignment from Manpower Planning"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school_sub_subject
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_generate_teaching_assignment__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_manpower_planning__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_manpower_planning_teaching__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_manpower_planning_teaching_realization__id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_school_curriculum_line__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school_sub_subject
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_generate_teaching_assignment____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_manpower_planning____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_manpower_planning_teaching____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_manpower_planning_teaching_realization____last_update
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_school_curriculum_line____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school_sub_subject
+#: model:ir.model,name:ssi_hr_manpower_planning_school_sub_subject.model_manpower_planning
+msgid "Manpower Planning"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school_sub_subject
+#: model:ir.model,name:ssi_hr_manpower_planning_school_sub_subject.model_manpower_planning_teaching_realization
+msgid "Manpower Planning Teaching Realization"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school_sub_subject
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school_sub_subject.field_manpower_planning_teaching__sub_subject_id
+msgid ""
+"Part of the subject planned by this line. It must belong to the subject. "
+"Leave empty when the subject is not divided into sub subjects."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school_sub_subject
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school_sub_subject.field_manpower_planning_teaching_realization__sub_subject_id
+msgid "Part of the subject that is planned or actually taught."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school_sub_subject
+#: model:ir.model,name:ssi_hr_manpower_planning_school_sub_subject.model_school_curriculum_line
+msgid "School Curriculum Line"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school_sub_subject
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_manpower_planning_teaching__sub_subject_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school_sub_subject.field_manpower_planning_teaching_realization__sub_subject_id
+msgid "Sub Subject"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school_sub_subject
+#: model:ir.model,name:ssi_hr_manpower_planning_school_sub_subject.model_manpower_planning_teaching
+msgid "Teaching Assignment Plan"
+msgstr ""
