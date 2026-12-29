@@ -2,7 +2,7 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import models
+from odoo import api, models
 
 
 class ManpowerPlanning(models.Model):
@@ -111,4 +111,35 @@ class ManpowerPlanning(models.Model):
                 "weekly_hours": hours,
             }
         )
+        return result
+
+    @api.depends("teaching_ids.sub_subject_id")
+    def _compute_group_count_warning(self):
+        """Recompute the warning also when a sub subject changes."""
+        super()._compute_group_count_warning()
+
+    def _get_group_count_planned(self, lines):
+        """Count the groups once for a subject planned per sub subject.
+
+        The sub subjects of a subject share its subject class groups. The
+        lines of each subject, grade and sub subject are summed, and the
+        subject and grade takes the largest of those sums. Lines without
+        a sub subject are counted by the parent.
+
+        :param lines: ``manpower_planning_teaching`` records of the load
+            basis Subject Class Group, already filtered by the caller
+        :return: planned number of groups per subject and grade; empty
+            when there is no line
+        :rtype: dict
+        """
+        result = super()._get_group_count_planned(
+            lines.filtered(lambda r: not r.sub_subject_id)
+        )
+        sub_planned = {}
+        for line in lines.filtered("sub_subject_id"):
+            key = (line.subject_id, line.grade_id, line.sub_subject_id)
+            sub_planned[key] = sub_planned.get(key, 0) + line.group_count
+        for (subject, grade, _sub_subject), count in sub_planned.items():
+            key = (subject, grade)
+            result[key] = max(result.get(key, 0), count)
         return result

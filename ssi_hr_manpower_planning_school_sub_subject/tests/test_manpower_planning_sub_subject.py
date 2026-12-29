@@ -12,7 +12,11 @@ class TestManpowerPlanningSubSubject(YamlTransactionCase):
     """Cover the manpower planning of subjects with sub subjects."""
 
     def test_manpower_planning_sub_subject(self):
-        """Run the generation, assignment, recap and group scenarios."""
+        """Run the generation, assignment, recap and group scenarios.
+
+        The group scenarios include the group count warning of the
+        planning.
+        """
         self.run_yaml_scenario("test_data_manpower_planning_sub_subject.yaml")
 
     def test_split_manpower_weekly_hours(self):
