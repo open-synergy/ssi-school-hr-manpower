@@ -1148,3 +1148,259 @@ scenarios:
           realization_state:
             type: "value"
             expected: "vacant"
+  - name: "Group warning - Sub subjects count the groups once, 3 exist"
+    steps:
+      - step: "Create a draft planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+      - step: "Plan the group line 1"
+        action: "create"
+        model: "manpower_planning_teaching"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: economics.id"
+          sub_subject_id: "REC: theory.id"
+          grade_id: "REC: grade_xi.id"
+          load_basis: "group"
+          weekly_hours: 2
+          group_count: 2
+      - step: "Plan the group line 2"
+        action: "create"
+        model: "manpower_planning_teaching"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: economics.id"
+          sub_subject_id: "REC: accounting.id"
+          grade_id: "REC: grade_xi.id"
+          load_basis: "group"
+          weekly_hours: 3
+          group_count: 2
+      - step: "Create the group 1"
+        action: "create"
+        model: "school_study_group"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_xi.id"
+          subject_id: "REC: economics.id"
+      - step: "Create the group 2"
+        action: "create"
+        model: "school_study_group"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_xi.id"
+          subject_id: "REC: economics.id"
+      - step: "Create the group 3"
+        action: "create"
+        model: "school_study_group"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_xi.id"
+          subject_id: "REC: economics.id"
+      - step: "Check the group count warning"
+        action: "assert"
+        target: "planning"
+        asserts:
+          group_count_warning:
+            type: "value"
+            operator: "contains"
+            expected: "3 groups exist, 2 planned"
+  - name: "Group warning - Sub subjects within the plan, 2 exist"
+    steps:
+      - step: "Create a draft planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+      - step: "Plan the group line 1"
+        action: "create"
+        model: "manpower_planning_teaching"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: economics.id"
+          sub_subject_id: "REC: theory.id"
+          grade_id: "REC: grade_xi.id"
+          load_basis: "group"
+          weekly_hours: 2
+          group_count: 2
+      - step: "Plan the group line 2"
+        action: "create"
+        model: "manpower_planning_teaching"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: economics.id"
+          sub_subject_id: "REC: accounting.id"
+          grade_id: "REC: grade_xi.id"
+          load_basis: "group"
+          weekly_hours: 3
+          group_count: 2
+      - step: "Create the group 1"
+        action: "create"
+        model: "school_study_group"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_xi.id"
+          subject_id: "REC: economics.id"
+      - step: "Create the group 2"
+        action: "create"
+        model: "school_study_group"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_xi.id"
+          subject_id: "REC: economics.id"
+      - step: "Check the group count warning"
+        action: "assert"
+        target: "planning"
+        asserts:
+          group_count_warning:
+            type: "value"
+            operator: "is_falsy"
+  - name: "Group warning - Lines without sub subject are still summed"
+    steps:
+      - step: "Create a draft planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+      - step: "Plan the group line 1"
+        action: "create"
+        model: "manpower_planning_teaching"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: math.id"
+          grade_id: "REC: grade_x.id"
+          load_basis: "group"
+          weekly_hours: 2
+          group_count: 1
+      - step: "Plan the group line 2"
+        action: "create"
+        model: "manpower_planning_teaching"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: math.id"
+          grade_id: "REC: grade_x.id"
+          load_basis: "group"
+          weekly_hours: 3
+          group_count: 1
+      - step: "Create the group 1"
+        action: "create"
+        model: "school_study_group"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_x.id"
+          subject_id: "REC: math.id"
+      - step: "Create the group 2"
+        action: "create"
+        model: "school_study_group"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_x.id"
+          subject_id: "REC: math.id"
+      - step: "Create the group 3"
+        action: "create"
+        model: "school_study_group"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_x.id"
+          subject_id: "REC: math.id"
+      - step: "Check the group count warning"
+        action: "assert"
+        target: "planning"
+        asserts:
+          group_count_warning:
+            type: "value"
+            operator: "contains"
+            expected: "3 groups exist, 2 planned"
+  - name: "Group warning - The largest sub subject count is the plan"
+    steps:
+      - step: "Create a draft planning"
+        action: "create"
+        model: "manpower_planning"
+        save_as: "planning"
+        values:
+          department_id: "REC: department.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+      - step: "Plan the group line 1"
+        action: "create"
+        model: "manpower_planning_teaching"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: economics.id"
+          sub_subject_id: "REC: theory.id"
+          grade_id: "REC: grade_xi.id"
+          load_basis: "group"
+          weekly_hours: 2
+          group_count: 2
+      - step: "Plan the group line 2"
+        action: "create"
+        model: "manpower_planning_teaching"
+        values:
+          planning_id: "REC: planning.id"
+          subject_id: "REC: economics.id"
+          sub_subject_id: "REC: accounting.id"
+          grade_id: "REC: grade_xi.id"
+          load_basis: "group"
+          weekly_hours: 3
+          group_count: 3
+      - step: "Create the group 1"
+        action: "create"
+        model: "school_study_group"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_xi.id"
+          subject_id: "REC: economics.id"
+      - step: "Create the group 2"
+        action: "create"
+        model: "school_study_group"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_xi.id"
+          subject_id: "REC: economics.id"
+      - step: "Create the group 3"
+        action: "create"
+        model: "school_study_group"
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term_1.id"
+          grade_id: "REC: grade_xi.id"
+          subject_id: "REC: economics.id"
+      - step: "Check the group count warning"
+        action: "assert"
+        target: "planning"
+        asserts:
+          group_count_warning:
+            type: "value"
+            operator: "is_falsy"
