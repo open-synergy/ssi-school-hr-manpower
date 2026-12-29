@@ -224,13 +224,34 @@ class ManpowerPlanning(models.Model):
                 result = "\n".join(messages)
             record.group_count_warning = result
 
+    def _get_group_count_planned(self, lines):
+        """Count the planned groups of each subject and grade.
+
+        Extension point: override to change how the planned groups are
+        counted. Each key of the result is a tuple of the
+        ``school_subject`` record and the ``school_grade`` record; each
+        value is the planned number of groups of that key, by default the
+        sum of the number of groups of the lines.
+
+        :param lines: ``manpower_planning_teaching`` records of the load
+            basis Subject Class Group, already filtered by the caller
+        :return: planned number of groups per subject and grade; empty
+            when there is no line
+        :rtype: dict
+        """
+        self.ensure_one()
+        planned = {}
+        for line in lines:
+            key = (line.subject_id, line.grade_id)
+            planned[key] = planned.get(key, 0) + line.group_count
+        return planned
+
     def _get_group_count_warning_messages(self):
         """Build the warning lines of the groups beyond the plan.
 
-        The planned groups of a subject and grade are the sum of the
-        number of groups of the Subject Class Group lines. They are
-        compared with the number of groups that are not cancelled of each
-        semester of the academic year.
+        The planned groups of each subject and grade, taken from the
+        Subject Class Group lines, are compared with the number of groups
+        that are not cancelled of each semester of the academic year.
 
         :return: one translated sentence per subject, grade and semester
             with more groups than planned; empty when there is none
@@ -240,10 +261,7 @@ class ManpowerPlanning(models.Model):
         lines = self.teaching_ids.filtered(lambda r: r.load_basis == "group")
         if not (self.school_id and self.academic_year_id and lines):
             return []
-        planned = {}
-        for line in lines:
-            key = (line.subject_id, line.grade_id)
-            planned[key] = planned.get(key, 0) + line.group_count
+        planned = self._get_group_count_planned(lines)
         groups = (
             self.env["school_study_group"]
             .sudo()
