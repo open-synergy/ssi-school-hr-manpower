@@ -12,6 +12,7 @@ setuptools.setup(
         'odoo14-addon-ssi_hr_manpower_planning_school_duty_roster',
         'odoo14-addon-ssi_hr_manpower_planning_school_extracurricular',
         'odoo14-addon-ssi_hr_manpower_planning_school_recruitment',
+        'odoo14-addon-ssi_hr_manpower_planning_school_sub_subject',
         'odoo14-addon-ssi_hr_manpower_planning_school_talent_development',
     ],
     classifiers=[
