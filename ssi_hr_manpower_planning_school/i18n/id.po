@@ -126,6 +126,28 @@ msgstr ""
 "Solusi: Atur kapasitas kelompok belajar menjadi 0 atau lebih\n"
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_teaching.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Create or update a homeroom teacher plan line\n"
+#| "Database ID: %s\n"
+#| "Problem: The term is not a term of the academic year of the planning\n"
+#| "Solution: Select a term of the academic year of the manpower planning\n"
+msgid ""
+"\n"
+"Context: Create or update a teaching assignment plan line\n"
+"Database ID: %s\n"
+"Problem: The sub subject does not belong to the subject of the line\n"
+"Solution: Select a sub subject of the subject of the line or leave it empty\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau mengubah baris rencana wali kelas\n"
+"ID Basis Data: %s\n"
+"Masalah: Semester bukan semester pada tahun ajaran perencanaan\n"
+"Solusi: Pilih semester pada tahun ajaran perencanaan tenaga kerja\n"
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_assignment.py:0
 #, python-format
 msgid ""
@@ -2104,6 +2126,20 @@ msgid "Other Plan Hours"
 msgstr "Jam Rencana Lainnya"
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__sub_subject_id
+msgid ""
+"Part of the subject planned by this line. It must belong to the subject. "
+"Leave empty when the subject is not divided into sub subjects."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__sub_subject_id
+#, fuzzy
+#| msgid "Subject that is planned or actually taught."
+msgid "Part of the subject that is planned or actually taught."
+msgstr "Mata pelajaran yang direncanakan atau benar-benar diajarkan."
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_assignment_type__hour_basis__day
 msgid "Per Day"
 msgstr "Per Hari"
@@ -2529,6 +2565,14 @@ msgid ""
 msgstr ""
 "Jumlah siswa dibagi kapasitas kelompok belajar, dibulatkan ke atas. Dapat "
 "ditimpa sampai jumlah siswa atau kapasitasnya berubah."
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__sub_subject_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__sub_subject_id
+#, fuzzy
+#| msgid "Subject"
+msgid "Sub Subject"
+msgstr "Mata Pelajaran"
 
 #. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/reports/report_ssi_hr_manpower_planning_manpower_planning_summary_xlsx.py:0
