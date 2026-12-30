@@ -78,7 +78,7 @@ odoo.define(
 
         // IK: docs/manpower_planning/30-generate-sub-subject-teaching.md
         tour.register(
-            "ssi_hr_manpower_planning_school_sub_subject_manpower_planning_generate",
+            "ssi_hr_manpower_planning_school_manpower_planning_generate_sub_subject",
             {
                 test: true,
                 url: "/web",
