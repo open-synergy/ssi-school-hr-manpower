@@ -83,6 +83,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_teaching.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a teaching assignment plan line\n"
+"Database ID: %s\n"
+"Problem: The sub subject does not belong to the subject of the line\n"
+"Solution: Select a sub subject of the subject of the line or leave it empty\n"
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: code:addons/ssi_hr_manpower_planning_school/models/manpower_planning_assignment.py:0
 #, python-format
 msgid ""
@@ -1891,6 +1902,18 @@ msgid "Other Plan Hours"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__sub_subject_id
+msgid ""
+"Part of the subject planned by this line. It must belong to the subject. "
+"Leave empty when the subject is not divided into sub subjects."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,help:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__sub_subject_id
+msgid "Part of the subject that is planned or actually taught."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
 #: model:ir.model.fields.selection,name:ssi_hr_manpower_planning_school.selection__manpower_planning_assignment_type__hour_basis__day
 msgid "Per Day"
 msgstr ""
@@ -2272,6 +2295,12 @@ msgstr ""
 msgid ""
 "Students divided by the group capacity, rounded up. It can be overwritten "
 "until the students or the capacity change."
+msgstr ""
+
+#. module: ssi_hr_manpower_planning_school
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching__sub_subject_id
+#: model:ir.model.fields,field_description:ssi_hr_manpower_planning_school.field_manpower_planning_teaching_realization__sub_subject_id
+msgid "Sub Subject"
 msgstr ""
 
 #. module: ssi_hr_manpower_planning_school
