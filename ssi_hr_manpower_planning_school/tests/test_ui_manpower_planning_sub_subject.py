@@ -162,6 +162,6 @@ class TestUiManpowerPlanningSubSubject(HttpSavepointCase):
         """
         self.start_tour(
             "/web",
-            "ssi_hr_manpower_planning_school_sub_subject_manpower_planning_generate",
+            "ssi_hr_manpower_planning_school_manpower_planning_generate_sub_subject",
             login="admin",
         )

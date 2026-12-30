@@ -10,12 +10,14 @@ class ManpowerPlanningTeachingRealization(models.Model):
     Read-only SQL view that compares the teaching plan of a school
     manpower planning with the teaching actually assigned. One row is
     one planning, one academic term of the academic year of the
-    planning, one subject and one class, or, for subject class groups,
-    one subject and one grade. The plan side comes from the
+    planning, one subject, sub subject and class, or, for subject class
+    groups, one subject, sub subject and grade. The plan side comes from the
     teaching lines of the planning; the realization side comes from the
     active main lines of the school teaching assignments of the same
     school and term. The planning stays a plan: this view only reads
-    the assignments and never writes back to the planning.
+    the assignments and never writes back to the planning. The plan and
+    the realization match on the subject and on the sub subject, an empty
+    sub subject matching an empty sub subject.
     """
 
     _name = "manpower_planning_teaching_realization"
@@ -35,6 +37,7 @@ class ManpowerPlanningTeachingRealization(models.Model):
         "manpower_planning_teaching": [
             "planning_id",
             "subject_id",
+            "sub_subject_id",
             "grade_id",
             "grade_class_ids",
             "weekly_hours",
@@ -63,6 +66,7 @@ class ManpowerPlanningTeachingRealization(models.Model):
             "homeroom_id",
             "study_group_id",
             "subject_id",
+            "sub_subject_id",
             "role",
             "weekly_hours",
             "ended",
@@ -87,6 +91,12 @@ class ManpowerPlanningTeachingRealization(models.Model):
         comodel_name="school_subject",
         readonly=True,
         help="Subject that is planned or actually taught.",
+    )
+    sub_subject_id = fields.Many2one(
+        string="Sub Subject",
+        comodel_name="school_sub_subject",
+        readonly=True,
+        help="Part of the subject that is planned or actually taught.",
     )
     grade_id = fields.Many2one(
         string="Grade",
@@ -226,9 +236,13 @@ class ManpowerPlanningTeachingRealization(models.Model):
     def _table_query(self):
         """Return the SQL query that backs this view model.
 
+        The sub subject is part of the row order so that the ``id`` of the
+        rows of one subject and class stays stable.
+
         :return: SQL string selecting one row per planning, term,
-            subject and class, followed by one row per planning, term,
-            subject and grade of the subject class groups
+            subject, sub subject and class, followed by one row per
+            planning, term, subject, sub subject and grade of the subject
+            class groups
         """
         query = """
         SELECT
@@ -237,6 +251,7 @@ class ManpowerPlanningTeachingRealization(models.Model):
                     u.planning_id,
                     u.academic_term_id,
                     u.subject_id,
+                    u.sub_subject_id,
                     u.grade_class_id,
                     u.grade_id,
                     u.realization_line_id
@@ -293,7 +308,8 @@ class ManpowerPlanningTeachingRealization(models.Model):
             p.school_id AS school_id,
             p.academic_year_id AS academic_year_id,
             p.user_id AS user_id,
-            p.state AS state
+            p.state AS state,
+            COALESCE(pl.sub_subject_id, re.sub_subject_id) AS sub_subject_id
         """
         return select_str % {
             "rel_table": "manpower_planning_teaching_assignment_line_rel",
@@ -325,9 +341,10 @@ class ManpowerPlanningTeachingRealization(models.Model):
         term of the academic year of the planning. The realization side
         has one row per active main assignment line of the school and
         the terms of that academic year. Both sides are joined on the
-        planning, term, subject and class, keeping the rows that have
-        no counterpart. The name of the table of the classes relation
-        is read from the field, not guessed.
+        planning, term, subject, sub subject and class, keeping the rows
+        that have no counterpart; 0 stands for an empty sub subject. The
+        name of the table of the classes relation is read from the field,
+        not guessed.
 
         :return: SQL fragment joining the plan and the realization
         """
@@ -339,6 +356,7 @@ class ManpowerPlanningTeachingRealization(models.Model):
                 term.id AS academic_term_id,
                 t.id AS plan_teaching_id,
                 t.subject_id AS subject_id,
+                t.sub_subject_id AS sub_subject_id,
                 t.grade_id AS grade_id,
                 cls.%(col2)s AS grade_class_id,
                 t.employee_id AS plan_employee_id,
@@ -357,6 +375,7 @@ class ManpowerPlanningTeachingRealization(models.Model):
                 rp.id AS planning_id,
                 h.academic_term_id AS academic_term_id,
                 l.subject_id AS subject_id,
+                l.sub_subject_id AS sub_subject_id,
                 h.grade_id AS grade_id,
                 h.grade_class_id AS grade_class_id,
                 l.id AS line_id,
@@ -383,6 +402,8 @@ class ManpowerPlanningTeachingRealization(models.Model):
             ON re.planning_id = pl.planning_id
             AND re.academic_term_id = pl.academic_term_id
             AND re.subject_id = pl.subject_id
+            AND COALESCE(re.sub_subject_id, 0)
+                = COALESCE(pl.sub_subject_id, 0)
             AND re.grade_class_id = pl.grade_class_id
         JOIN manpower_planning p
             ON p.id = COALESCE(pl.planning_id, re.planning_id)
@@ -411,10 +432,11 @@ class ManpowerPlanningTeachingRealization(models.Model):
         """Return the query of the subject class group rows.
 
         The plan side sums the Subject Class Group lines of a planning
-        per term, subject and grade. The realization side counts the
-        groups of the term that have an active main assignment line, with
-        the same active definition as the class rows. The members of the
-        groups are not read, so a group of several classes is one row.
+        per term, subject, sub subject and grade. The realization side
+        counts the groups of the term that have an active main assignment
+        line, with the same active definition as the class rows. The
+        members of the groups are not read, so a group of several classes
+        is one row.
 
         :return: SQL SELECT string with the columns of the class query,
             in the same order
@@ -467,12 +489,14 @@ class ManpowerPlanningTeachingRealization(models.Model):
             p.school_id AS school_id,
             p.academic_year_id AS academic_year_id,
             p.user_id AS user_id,
-            p.state AS state
+            p.state AS state,
+            COALESCE(pl.sub_subject_id, re.sub_subject_id) AS sub_subject_id
         FROM (
             SELECT
                 t.planning_id AS planning_id,
                 term.id AS academic_term_id,
                 t.subject_id AS subject_id,
+                t.sub_subject_id AS sub_subject_id,
                 t.grade_id AS grade_id,
                 MIN(t.id) AS plan_teaching_id,
                 ARRAY_AGG(t.id) AS teaching_ids,
@@ -490,13 +514,15 @@ class ManpowerPlanningTeachingRealization(models.Model):
                 AND tp.academic_year_id IS NOT NULL
                 AND t.load_basis = 'group'
                 AND t.group_count > 0
-            GROUP BY t.planning_id, term.id, t.subject_id, t.grade_id
+            GROUP BY t.planning_id, term.id, t.subject_id, t.sub_subject_id,
+                t.grade_id
         ) pl
         FULL OUTER JOIN (
             SELECT
                 rp.id AS planning_id,
                 g.academic_term_id AS academic_term_id,
                 l.subject_id AS subject_id,
+                l.sub_subject_id AS sub_subject_id,
                 g.grade_id AS grade_id,
                 MIN(l.id) AS line_id,
                 ARRAY_AGG(l.id) AS line_ids,
@@ -522,11 +548,14 @@ class ManpowerPlanningTeachingRealization(models.Model):
             JOIN school_teacher te ON te.id = a.teacher_id
             WHERE rp.school_id IS NOT NULL
                 AND rp.academic_year_id IS NOT NULL
-            GROUP BY rp.id, g.academic_term_id, l.subject_id, g.grade_id
+            GROUP BY rp.id, g.academic_term_id, l.subject_id,
+                l.sub_subject_id, g.grade_id
         ) re
             ON re.planning_id = pl.planning_id
             AND re.academic_term_id = pl.academic_term_id
             AND re.subject_id = pl.subject_id
+            AND COALESCE(re.sub_subject_id, 0)
+                = COALESCE(pl.sub_subject_id, 0)
             AND re.grade_id = pl.grade_id
         JOIN manpower_planning p
             ON p.id = COALESCE(pl.planning_id, re.planning_id)

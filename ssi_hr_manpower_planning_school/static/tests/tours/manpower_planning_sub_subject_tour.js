@@ -3,7 +3,7 @@
 // License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 odoo.define(
-    "ssi_hr_manpower_planning_school_sub_subject.manpower_planning_tour",
+    "ssi_hr_manpower_planning_school.manpower_planning_sub_subject_tour",
     function (require) {
         "use strict";
 
@@ -78,7 +78,7 @@ odoo.define(
 
         // IK: docs/manpower_planning/30-generate-sub-subject-teaching.md
         tour.register(
-            "ssi_hr_manpower_planning_school_sub_subject_manpower_planning_generate",
+            "ssi_hr_manpower_planning_school_manpower_planning_generate_sub_subject",
             {
                 test: true,
                 url: "/web",

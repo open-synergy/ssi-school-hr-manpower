@@ -17,6 +17,10 @@
                 type="text/javascript"
                 src="/ssi_hr_manpower_planning_school/static/tests/tours/manpower_planning_tour.js"
             />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_manpower_planning_school/static/tests/tours/manpower_planning_sub_subject_tour.js"
+            />
         </xpath>
     </template>
 </odoo>

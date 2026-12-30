@@ -1,6 +1,6 @@
 # Generate Sub Subject Teaching and Teaching Assignments
 
-> **Module:** `ssi_hr_manpower_planning_school_sub_subject`\
+> **Module:** `ssi_hr_manpower_planning_school`\
 > **Model:** `manpower_planning`\
 > **Menu:** Human Resource > Manpower Planning > Manpower Plannings\
 > **Actor:** user in group _Manpower Planning: User_ who may approve the planning and is
@@ -18,7 +18,6 @@
   the class in a term of the academic year.
 - **Data:** An employee exists for each sub subject that will be taught.
 - **Config:** The approval and policy configuration of the manpower planning is set up.
-- **Module:** `ssi_hr_manpower_planning_school_sub_subject` is installed.
 - **Access:** user in groups _Manpower Planning: User_ and _School Teaching Assignment:
   User_, with the right to approve the planning.
 

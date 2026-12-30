@@ -14,7 +14,8 @@ class ManpowerPlanningTeaching(models.Model):
     one subject on one grade: the classes taught, the weekly hours per
     class, the teacher and the co-teacher. A line without a teacher is
     vacant. A line of load basis Subject Class Group counts groups of
-    students who chose the subject instead of classes.
+    students who chose the subject instead of classes. A subject that is
+    divided into sub subjects is planned with one line per sub subject.
     """
 
     _name = "manpower_planning_teaching"
@@ -53,6 +54,15 @@ class ManpowerPlanningTeaching(models.Model):
         required=True,
         ondelete="restrict",
         help="Subject that is taught. It must be applicable to the grade.",
+    )
+    sub_subject_id = fields.Many2one(
+        string="Sub Subject",
+        comodel_name="school_sub_subject",
+        ondelete="restrict",
+        domain="[('subject_id', '=', subject_id)]",
+        help="Part of the subject planned by this line. It must belong to "
+        "the subject. Leave empty when the subject is not divided into "
+        "sub subjects.",
     )
     grade_id = fields.Many2one(
         string="Grade",
@@ -279,6 +289,10 @@ class ManpowerPlanningTeaching(models.Model):
                 result = False
             record.is_vacant = result
 
+    @api.onchange("subject_id")
+    def onchange_sub_subject_id(self):
+        self.sub_subject_id = False
+
     @api.constrains("subject_id", "grade_id")
     def _check_subject_grade(self):
         """Reject lines whose subject is not applicable to the grade.
@@ -397,7 +411,7 @@ Solution: Select another co-teacher or leave the co-teacher empty
         Extension point: override to widen or narrow the duplicate scope.
 
         :return: search domain of the lines of the same planning and
-            subject that share a class with this line
+            and sub subject that share a class with this line
         """
         self.ensure_one()
         return [
@@ -405,6 +419,7 @@ Solution: Select another co-teacher or leave the co-teacher empty
             ("subject_id", "=", self.subject_id.id),
             ("grade_class_ids", "in", self.grade_class_ids.ids),
             ("id", "!=", self.id),
+            ("sub_subject_id", "=", self.sub_subject_id.id),
         ]
 
     @api.constrains("group_capacity")
@@ -428,9 +443,17 @@ Solution: Set the group capacity to 0 or more
                 )
                 raise ValidationError(error_message)
 
-    @api.constrains("subject_id", "grade_class_ids", "planning_id", "load_basis")
+    @api.constrains(
+        "subject_id",
+        "grade_class_ids",
+        "planning_id",
+        "load_basis",
+        "sub_subject_id",
+    )
     def _check_class_unique(self):
         """Reject a class used by two lines of one subject in a planning.
+
+        Lines of different sub subjects of the subject may share a class.
 
         :raises ValidationError: when the condition method returns False
         """
@@ -460,3 +483,35 @@ Solution: Remove the class from this line or from the other line
             return True
         criteria = self._get_class_duplicate_criteria()
         return self.search_count(criteria) == 0
+
+    @api.constrains("subject_id", "sub_subject_id")
+    def _check_sub_subject_subject(self):
+        """Reject a sub subject of another subject.
+
+        :raises ValidationError: when the sub subject does not belong to
+            the subject of the line
+        """
+        for record in self.sudo():
+            if not record._check_sub_subject_subject_condition():
+                raise ValidationError(
+                    _(
+                        """
+Context: Create or update a teaching assignment plan line
+Database ID: %s
+Problem: The sub subject does not belong to the subject of the line
+Solution: Select a sub subject of the subject of the line or leave it empty
+"""
+                    )
+                    % (record.id,)
+                )
+
+    def _check_sub_subject_subject_condition(self):
+        """Tell whether the sub subject belongs to the subject.
+
+        :return: True when there is no sub subject or it belongs to the
+            subject of the line
+        :rtype: bool
+        """
+        self.ensure_one()
+        sub_subject = self.sub_subject_id
+        return not sub_subject or sub_subject.subject_id == self.subject_id

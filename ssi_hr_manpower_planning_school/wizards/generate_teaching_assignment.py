@@ -185,22 +185,28 @@ class GenerateTeachingAssignment(models.TransientModel):
     def _has_main_teacher(self, study_group):
         """Tell whether a subject class group has an active main teacher.
 
+        The context key ``manpower_sub_subject_id`` narrows the check to
+        one sub subject.
+
         :param study_group: a ``school_study_group`` record
         :return: True when a line that is not ended, of an assignment
-            that is not terminated, is the main line of the group
+            that is not terminated, is the main line of the group; under a
+            sub subject only the lines of that sub subject or of none
+            count
+        :rtype: bool
         """
         self.ensure_one()
+        sub_subject_id = self.env.context.get("manpower_sub_subject_id")
+        criteria = [
+            ("study_group_id", "=", study_group.id),
+            ("role", "=", "main"),
+            ("ended", "=", False),
+            ("assignment_id.state", "!=", "terminate"),
+        ]
+        if sub_subject_id:
+            criteria.append(("sub_subject_id", "in", [sub_subject_id, False]))
         return bool(
-            self.env["school_teaching_assignment_line"]
-            .sudo()
-            .search_count(
-                [
-                    ("study_group_id", "=", study_group.id),
-                    ("role", "=", "main"),
-                    ("ended", "=", False),
-                    ("assignment_id.state", "!=", "terminate"),
-                ]
-            )
+            self.env["school_teaching_assignment_line"].sudo().search_count(criteria)
         )
 
     def _prepare_assignment_line_data(
@@ -229,6 +235,8 @@ class GenerateTeachingAssignment(models.TransientModel):
             result["study_group_id"] = study_group.id
         else:
             result["homeroom_id"] = homeroom.id
+        if plan_line.sub_subject_id:
+            result["sub_subject_id"] = plan_line.sub_subject_id.id
         return result
 
     def _generate_teaching_assignment(self):
@@ -284,27 +292,35 @@ year, and an academic term of that year
     def _generate_plan_line(self, plan_line, report):
         """Make the assignment lines of one teaching line of the plan.
 
+        A line with a sub subject runs under the context key
+        ``manpower_sub_subject_id``.
+
         :param plan_line: a ``manpower_planning_teaching`` record with a
             teacher
         :param report: the report dict that collects the result
         :return: nothing
         """
         self.ensure_one()
+        record = self
+        if plan_line.sub_subject_id:
+            record = self.with_context(
+                manpower_sub_subject_id=plan_line.sub_subject_id.id
+            )
         if plan_line.load_basis == "group":
-            self._generate_group_plan_line(plan_line, report)
+            record._generate_group_plan_line(plan_line, report)
             return
         for grade_class in plan_line.grade_class_ids:
-            homeroom = self.env["school_homeroom"].search(
-                self._get_homeroom_criteria(grade_class), limit=1
+            homeroom = record.env["school_homeroom"].search(
+                record._get_homeroom_criteria(grade_class), limit=1
             )
             if not homeroom:
-                self._add_report(report, "no_homeroom", grade_class.name)
+                record._add_report(report, "no_homeroom", grade_class.name)
                 continue
-            self._generate_assignment_line(
+            record._generate_assignment_line(
                 plan_line, homeroom, plan_line.employee_id, "main", report
             )
             if plan_line.co_employee_id:
-                self._generate_assignment_line(
+                record._generate_assignment_line(
                     plan_line, homeroom, plan_line.co_employee_id, "assistant", report
                 )
 
@@ -365,9 +381,10 @@ year, and an academic term of that year
     def _report_groups_without_plan(self, report):
         """Report the groups of the term that the planning does not plan.
 
-        For every subject and grade, the number of groups beyond the sum of
-        the number of groups of its Subject Class Group lines is reported,
-        by the name of the groups that still have no main teacher.
+        The planned number of groups is the sum of the number of groups of
+        the Subject Class Group lines per subject, sub subject and grade.
+        The groups beyond it are reported by the name of the groups that
+        still have no main teacher of that sub subject.
 
         :param report: the report dict that collects the result
         :return: nothing
@@ -377,7 +394,7 @@ year, and an academic term of that year
         for line in self.planning_id.teaching_ids.filtered(
             lambda x: x.load_basis == "group"
         ):
-            key = (line.subject_id.id, line.grade_id.id)
+            key = (line.subject_id.id, line.sub_subject_id.id, line.grade_id.id)
             planned[key] = planned.get(key, 0) + line.group_count
         groups = self.env["school_study_group"].search(
             [
@@ -391,12 +408,36 @@ year, and an academic term of that year
             matching = groups.filtered(
                 lambda x: x.subject_id.id == subject_id and x.grade_id.id == grade_id
             )
-            surplus = len(matching) - planned.get((subject_id, grade_id), 0)
-            if surplus <= 0:
-                continue
-            free = matching.filtered(lambda x: not self._has_main_teacher(x))
-            for study_group in free.sorted(lambda x: (x.name or "", x.id))[-surplus:]:
-                self._add_report(report, "without_plan", study_group.display_name)
+            sub_subject_ids = sorted(
+                {k[1] for k in planned if k[0] == subject_id and k[2] == grade_id},
+                key=int,
+            ) or [False]
+            for sub_subject_id in sub_subject_ids:
+                key = (subject_id, sub_subject_id, grade_id)
+                surplus = len(matching) - planned.get(key, 0)
+                if surplus > 0:
+                    self._report_surplus_groups(
+                        report, matching, sub_subject_id, surplus
+                    )
+
+    def _report_surplus_groups(self, report, matching, sub_subject_id, surplus):
+        """Report the surplus groups of one sub subject.
+
+        :param report: the report dict that collects the result
+        :param matching: the groups of one subject and grade
+        :param sub_subject_id: id of the sub subject, False for none
+        :param int surplus: number of groups beyond the plan
+        :return: nothing
+        """
+        self.ensure_one()
+        record = self.with_context(manpower_sub_subject_id=sub_subject_id)
+        free = matching.filtered(lambda x: not record._has_main_teacher(x))
+        sub_subject = self.env["school_sub_subject"].browse(sub_subject_id or [])
+        for study_group in free.sorted(lambda x: (x.name or "", x.id))[-surplus:]:
+            text = study_group.display_name
+            if sub_subject:
+                text = "%s / %s" % (text, sub_subject.name)
+            self._add_report(report, "without_plan", text)
 
     def _generate_assignment_line(
         self, plan_line, homeroom, employee, role, report, study_group=None
@@ -494,7 +535,9 @@ year, and an academic term of that year
         have a main teacher in the term, and any line is refused when
         the teacher already teaches that subject in the homeroom, as
         the teaching assignment would refuse them. Lines of terminated
-        assignments and ended lines do not count.
+        assignments and ended lines do not count. Under the context key
+        ``manpower_sub_subject_id`` only the lines of that sub subject or
+        of the whole subject count.
 
         :param teacher: the ``school_teacher`` record
         :param homeroom: the ``school_homeroom`` record
@@ -516,6 +559,9 @@ year, and an academic term of that year
             ("assignment_id.state", "!=", "terminate"),
             ("ended", "=", False),
         ]
+        sub_subject_id = self.env.context.get("manpower_sub_subject_id")
+        if sub_subject_id:
+            base.append(("sub_subject_id", "in", [sub_subject_id, False]))
         if role == "main" and line_model.search_count(base + [("role", "=", "main")]):
             return True
         return bool(line_model.search_count(base + [("teacher_id", "=", teacher.id)]))

@@ -25,7 +25,6 @@ addon | version | maintainers | summary
 [ssi_hr_manpower_planning_school_duty_roster](ssi_hr_manpower_planning_school_duty_roster/) | 14.0.1.1.1 |  | HR - Manpower Planning - School - Duty Roster
 [ssi_hr_manpower_planning_school_extracurricular](ssi_hr_manpower_planning_school_extracurricular/) | 14.0.1.1.2 |  | HR - Manpower Planning - School - Extracurricular
 [ssi_hr_manpower_planning_school_recruitment](ssi_hr_manpower_planning_school_recruitment/) | 14.0.1.0.4 |  | HR - Manpower Planning - School - Recruitment
-[ssi_hr_manpower_planning_school_sub_subject](ssi_hr_manpower_planning_school_sub_subject/) | 14.0.1.0.2 |  | HR - Manpower Planning - School - Sub Subject
 [ssi_hr_manpower_planning_school_talent_development](ssi_hr_manpower_planning_school_talent_development/) | 14.0.1.1.2 |  | HR - Manpower Planning - School - Talent Development
 
 [//]: # (end addons)
