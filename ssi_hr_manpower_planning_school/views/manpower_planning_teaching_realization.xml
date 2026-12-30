@@ -10,6 +10,7 @@
         <search>
             <field name="planning_id" />
             <field name="subject_id" />
+            <field name="sub_subject_id" />
             <field name="grade_class_id" />
             <field name="plan_employee_id" />
             <field name="realization_employee_id" />
@@ -95,6 +96,7 @@
             >
             <field name="academic_term_id" />
             <field name="subject_id" />
+            <field name="sub_subject_id" />
             <field name="grade_id" />
             <field name="grade_class_id" />
             <field name="plan_employee_id" />

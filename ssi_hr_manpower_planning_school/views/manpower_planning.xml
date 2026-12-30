@@ -175,6 +175,11 @@
                                     attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
                                 />
                             <field
+                                    name="sub_subject_id"
+                                    options="{'no_create': True}"
+                                    attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
+                                />
+                            <field
                                     name="grade_id"
                                     options="{'no_create': True}"
                                     attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
@@ -240,6 +245,11 @@
                             <group name="teaching_group_1">
                                 <field
                                         name="subject_id"
+                                        attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
+                                    />
+                                <field
+                                        name="sub_subject_id"
+                                        options="{'no_create': True}"
                                         attrs="{'readonly': ['|', ('teaching_assignment_line_ids', '!=', []), ('curriculum_line_id', '!=', False)]}"
                                     />
                                 <field
